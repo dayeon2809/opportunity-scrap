@@ -1,7 +1,8 @@
 import unittest
+from datetime import datetime, timezone
 
 from core.dedupe import dedupe_run, probable_duplicate
-from core.normalize import canonicalize_url, normalize_opportunity, normalize_title
+from core.normalize import canonicalize_url, compute_lifecycle_status, normalize_opportunity, normalize_title
 from core.validate import validate_opportunity
 from crawlers.artnuri import parse_dates
 
@@ -23,6 +24,25 @@ class PipelineTests(unittest.TestCase):
     def test_validation_holds_missing_application_url(self):
         row = normalize_opportunity({"source": "artnuri", "external_id": "1", "title": "지원", "organization": "기관", "source_url": "https://example.com/1", "application_start_at": "2026-08-01T00:00:00+09:00", "deadline": "2026-08-31T23:59:00+09:00"})
         self.assertIn("invalid:application_url", validate_opportunity(row))
+
+    def test_lifecycle_status_closed_when_deadline_passed(self):
+        now = datetime(2026, 12, 4, tzinfo=timezone.utc)
+        self.assertEqual(compute_lifecycle_status("2026-01-01T00:00:00+09:00", "2026-01-31T23:59:00+09:00", now=now), "closed")
+
+    def test_lifecycle_status_open_when_within_range(self):
+        now = datetime(2026, 12, 4, tzinfo=timezone.utc)
+        self.assertEqual(compute_lifecycle_status("2026-11-01T00:00:00+09:00", "2026-12-31T23:59:00+09:00", now=now), "open")
+
+    def test_lifecycle_status_upcoming_when_not_started(self):
+        now = datetime(2026, 12, 4, tzinfo=timezone.utc)
+        self.assertEqual(compute_lifecycle_status("2027-01-01T00:00:00+09:00", "2027-01-31T23:59:00+09:00", now=now), "upcoming")
+
+    def test_lifecycle_status_undated_without_deadline(self):
+        self.assertEqual(compute_lifecycle_status(None, None), "undated")
+
+    def test_normalize_opportunity_sets_lifecycle_status(self):
+        row = normalize_opportunity({"source": "artnuri", "external_id": "9", "title": "지원", "organization": "기관", "source_url": "https://example.com/9", "application_url": "https://apply.example.com/9", "deadline": "2000-01-01T00:00:00+09:00"})
+        self.assertEqual(row["lifecycle_status"], "closed")
 
 
 if __name__ == "__main__":
