@@ -62,7 +62,6 @@ class PipelineTests(unittest.TestCase):
     def test_normalize_opportunity_sets_lifecycle_status(self):
         row = normalize_opportunity({"source": "artnuri", "external_id": "9", "title": "지원", "organization": "기관", "source_url": "https://example.com/9", "application_url": "https://apply.example.com/9", "deadline": "2000-01-01T00:00:00+09:00"})
         self.assertEqual(row["lifecycle_status"], "closed")
->>>>>>> ops/lifecycle-status-recompute
 
 
 if __name__ == "__main__":
