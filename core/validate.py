@@ -30,7 +30,10 @@ def validate_opportunity(row: dict) -> list[str]:
         reasons.append("invalid:source_url")
     if not _valid_url(row.get("application_url") or row.get("original_publisher_url")):
         reasons.append("invalid:application_url")
-    for key in ("application_start_at", "deadline"):
+    # 채용(job) 공고는 실제로 "접수 시작일"이 없는 경우가 대부분이다(예: 아트모아 — 접수마감일만
+    # 명시, 상시/즉시 접수). 지원사업(grant) 등 신청기간이 있는 유형만 시작일을 필수로 본다.
+    required_date_keys = ("deadline",) if row.get("opportunity_type") == "job" else ("application_start_at", "deadline")
+    for key in required_date_keys:
         if not _valid_date(row.get(key)):
             reasons.append(f"invalid:{key}")
     if _valid_date(row.get("application_start_at")) and _valid_date(row.get("deadline")):

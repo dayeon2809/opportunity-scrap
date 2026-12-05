@@ -6,7 +6,8 @@ MUTABLE_COLUMNS = (
     "source_url", "canonical_source_url", "original_publisher_url", "title", "normalized_title",
     "organization", "normalized_organization", "opportunity_type", "target_audience", "art_genres",
     "region", "summary", "description", "application_method", "application_url", "contact",
-    "thumbnail_url", "published_at", "application_start_at", "deadline", "last_scraped_at", "raw_data",
+    "thumbnail_url", "published_at", "application_start_at", "deadline", "lifecycle_status",
+    "last_scraped_at", "raw_data",
 )
 
 
