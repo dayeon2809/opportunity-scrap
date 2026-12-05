@@ -63,6 +63,22 @@ class PipelineTests(unittest.TestCase):
         row = normalize_opportunity({"source": "artnuri", "external_id": "9", "title": "지원", "organization": "기관", "source_url": "https://example.com/9", "application_url": "https://apply.example.com/9", "deadline": "2000-01-01T00:00:00+09:00"})
         self.assertEqual(row["lifecycle_status"], "closed")
 
+    def test_lifecycle_status_date_only_deadline_means_end_of_day_kst_not_midnight_utc(self):
+        # 실제 버그(2026-12-05 수정): 마감일이 "2026-12-21"처럼 날짜만 있으면 예전 코드는
+        # 이를 UTC 자정으로 간주해 한국시간 오전 9시에 이미 마감된 것으로 잘못 판정했다.
+        # 마감일 당일 한국시간 낮(예: 오후 3시)에는 아직 "open"이어야 한다.
+        now_deadline_afternoon_kst = datetime(2026, 12, 21, 6, 0, tzinfo=timezone.utc)  # = 2026-12-21 15:00 KST
+        self.assertEqual(compute_lifecycle_status("2026-12-01T00:00:00+09:00", "2026-12-21", now=now_deadline_afternoon_kst), "open")
+
+        # 마감일 다음날 한국시간 자정 직후에는 확실히 closed여야 한다.
+        now_next_day_kst = datetime(2026, 12, 21, 15, 0, tzinfo=timezone.utc)  # = 2026-12-22 00:00 KST
+        self.assertEqual(compute_lifecycle_status("2026-12-01T00:00:00+09:00", "2026-12-21", now=now_next_day_kst), "closed")
+
+    def test_lifecycle_status_date_only_application_start_is_not_shifted_to_end_of_day(self):
+        # 시작일에는 "그날 23:59까지 밀기" 보정을 적용하면 안 된다 — 마감일에만 해당하는 보정.
+        now_start_day_morning_kst = datetime(2026, 11, 30, 23, 0, tzinfo=timezone.utc)  # = 2026-12-01 08:00 KST
+        self.assertEqual(compute_lifecycle_status("2026-12-01", "2026-12-31", now=now_start_day_morning_kst), "open")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,10 +1,12 @@
 import re
 import unicodedata
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 TRACKING_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"}
 TITLE_PREFIX = re.compile(r"^\s*(?:\[\s*(?:공고|모집|채용|지원사업|오디션)\s*\]|(?:공고|모집)\s*[:：-])\s*", re.I)
+
+KST = timezone(timedelta(hours=9))
 
 
 def _parse_iso(value):
@@ -16,6 +18,27 @@ def _parse_iso(value):
         return None
 
 
+def _is_date_only(value) -> bool:
+    """시각 없이 날짜만 있는 문자열인지("2026-12-21") — 시각이 있으면("2026-12-21T18:00") False."""
+    return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value).strip()))
+
+
+def _parse_deadline_kst(value):
+    """⚠️ 실제 버그 수정(2026-12-05): 마감일을 시각/타임존 없이 그대로 UTC로 간주하면, 날짜만
+    적힌 마감일("2026-12-21")이 자정(UTC)=오전 9시(KST)에 이미 마감된 것으로 잘못 판정된다.
+    이 프로젝트가 다루는 공고는 전부 한국 기관이 한국 시간으로 공시하므로, 타임존이 없는
+    값은 KST로 간주하고, 날짜만 있으면 "그날 23:59:59 KST까지 유효"로 해석한다(접수 마감일은
+    보통 그날 자정이 아니라 그날이 끝나는 시점을 의미한다)."""
+    dt = _parse_iso(value)
+    if dt is None:
+        return None
+    if dt.tzinfo is not None:
+        return dt
+    if _is_date_only(value):
+        dt = dt.replace(hour=23, minute=59, second=59)
+    return dt.replace(tzinfo=KST)
+
+
 def compute_lifecycle_status(application_start_at, deadline, now=None) -> str:
     """deadline/application_start_at 기준으로 공고의 생애주기를 판정한다.
 
@@ -25,17 +48,16 @@ def compute_lifecycle_status(application_start_at, deadline, now=None) -> str:
     고치기 위해, 매 정규화/동기화 시점마다 이 값을 새로 계산해 덮어쓴다.
     """
     reference = now or datetime.now(timezone.utc)
-    deadline_dt = _parse_iso(deadline)
+    deadline_dt = _parse_deadline_kst(deadline)
     if deadline_dt is None:
         return "undated"
-    if deadline_dt.tzinfo is None:
-        deadline_dt = deadline_dt.replace(tzinfo=timezone.utc)
     if deadline_dt < reference:
         return "closed"
     start_dt = _parse_iso(application_start_at)
     if start_dt is not None:
         if start_dt.tzinfo is None:
-            start_dt = start_dt.replace(tzinfo=timezone.utc)
+            # 시작일은 "그날 끝까지 밀기" 보정이 필요 없다(마감일과 다름) — 타임존만 KST로 간주.
+            start_dt = start_dt.replace(tzinfo=KST)
         if start_dt > reference:
             return "upcoming"
     return "open"
