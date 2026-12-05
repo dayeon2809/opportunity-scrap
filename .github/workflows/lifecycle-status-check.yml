@@ -1,0 +1,40 @@
+name: lifecycle_status 정기 점검 (dry-run)
+
+# 2026-12-05: "마감일 기준 상태(lifecycle_status)를 정기적으로 갱신하는 방법"을 마련하되,
+# 운영 Supabase에 대한 자동 쓰기는 별도 승인 없이 수행하지 않는다 — 기본은 수동 실행(dry-run,
+# --apply 없이)으로 "지금 몇 건이 stale한지"만 보고한다. 실제 운영 DB 반영(--apply)은 사람이
+# 아래 workflow_dispatch 입력에서 명시적으로 apply=true를 선택했을 때만 실행된다.
+#
+# 자동 스케줄(cron)은 아직 비활성화 상태다(주석 처리) — 이 워크플로가 동작하려면 저장소
+# Settings > Secrets에 SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY를 먼저 등록해야 하고,
+# 매일 자동으로 운영 DB를 읽는 것(읽기 전용이라도)을 CEO가 승인한 뒤에 cron 주석을 해제한다.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "true로 지정하면 실제 Supabase에 반영(--apply). 기본은 dry-run만."
+        required: false
+        default: "false"
+  # schedule:
+  #   - cron: "0 0 * * *" # 매일 09:00 KST — 승인 후 주석 해제
+
+jobs:
+  recompute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: dry-run 또는 apply 실행
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.apply }}" = "true" ]; then
+            python scripts/recompute_lifecycle_status.py --apply
+          else
+            python scripts/recompute_lifecycle_status.py
+          fi
