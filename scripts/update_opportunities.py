@@ -14,12 +14,15 @@ from core.sqlite_store import save_rows
 from core.supabase_sync import sync_rows
 from core.validate import validate_opportunity
 
-SOURCES = ("artnuri", "artmore")
+PUBLISHERS = {"kams": "예술경영지원센터", "arko": "한국문화예술위원회"}
+SOURCES = ("artnuri", "artmore", *PUBLISHERS)
 
 
 def run_source(source: str, args) -> dict:
-    module = importlib.import_module(f"crawlers.{source}")
-    raw_rows = module.fetch_opportunities(max_pages=args.max_pages, max_items=args.limit, delay=args.delay)
+    crawler = "artnuri" if source in PUBLISHERS else source
+    module = importlib.import_module(f"crawlers.{crawler}")
+    options = {"publisher": PUBLISHERS[source]} if source in PUBLISHERS else {}
+    raw_rows = module.fetch_opportunities(max_pages=args.max_pages, max_items=args.limit, delay=args.delay, **options)
     normalized, raw_by_key, errors_by_key = [], {}, {}
     for raw in raw_rows:
         row = normalize_opportunity(raw)
