@@ -82,16 +82,18 @@ def parse_detail(html: str, item: dict) -> dict:
     }
 
 
-def fetch_opportunities(max_pages=1, max_items=20, delay=0.8) -> list[dict]:
+def fetch_opportunities(max_pages=1, max_items=20, delay=0.8, publisher=None) -> list[dict]:
     client = session()
     discovered = {}
     for page in range(1, max_pages + 1):
         url = f"{LIST_URL}&pageIndex={page}"
+        if publisher:
+            url += "&" + urlencode({"sw": publisher})
         page_rows = parse_list(fetch_text(client, url, delay=delay if page > 1 else 0))
-        before = len(discovered)
         for row in page_rows:
-            discovered[row["external_id"]] = row
-        if not page_rows or len(discovered) == before or len(discovered) >= max_items:
+            if publisher is None or publisher in row["organization"]:
+                discovered[row["external_id"]] = row
+        if not page_rows or len(discovered) >= max_items:
             break
     results = []
     for index, item in enumerate(list(discovered.values())[:max_items]):
