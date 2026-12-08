@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, time, timedelta, timezone
 from functools import partial
+from hashlib import sha256
 from pathlib import Path
 
 from core.global_dates import KST, deadline_instant, deadline_parts, lifecycle, timezone_for
@@ -30,8 +31,9 @@ FORM_CLOSED = re.compile(
     r"no longer accepting (?:responses|submissions|applications)|this form is (?:currently )?closed|"
     r"the application period (?:has )?ended|no longer available for submissions", re.I,
 )
+PORTALS = {"filmfreeway.com", "eventotron.com"}
 FORM_HINTS = re.compile(r"(?:jotform|forms\.gle|docs\.google\.com/(?:forms|document)|tally\.so|slideroom|submittable|"
-                        r"forms\.cloud\.microsoft|/forms?/|filmfreeway|zfrmz\.eu|fluxx\.io)", re.I)
+                        r"forms\.cloud\.microsoft|/forms?/|filmfreeway|zfrmz\.eu|fluxx\.io|airtable\.com|eventotron\.com|cognitoforms\.com)", re.I)
 STOP = {"the", "for", "and", "open", "call", "art", "artist", "application", "residency", "program", "international"}
 BAD_TITLE = re.compile(r"^\s*(?:access denied|just a moment|page not found|forbidden|sign in|error 404)", re.I)
 
@@ -136,7 +138,8 @@ def _check_application(http, document, page, rules, errors):
                 return {"status": "closed", "url": result.url}
             if not visible or BAD_TITLE.search(title):
                 raise CrawlError("empty, sign-in or error page")
-            return {"status": "reachable", "url": result.url}
+            status = "portal_reachable" if rules.get("application_portal") or site(result.url) in PORTALS else "reachable"
+            return {"status": status, "url": result.url}
         except (CrawlError, ValueError, RequestException, PdfReadError) as error:
             errors.append({"stage": "application", "state": _failure(error), "reason": str(error)})
     text = clean_text(page["text"])
@@ -208,7 +211,8 @@ def inspect_opportunity(row, entry, config, http, now):
         "is_official_source": previous["is_official_source"], "language": page["language"],
         "thumbnail_url": page["thumbnail_url"], "organization": rules.get("organizer") or previous["organizer"],
         "country": rules.get("country") or previous["country"] or entry.get("host_country"),
-        "region": previous["region"], "city": previous["city"], "default_type": previous["opportunity_type"],
+        "region": rules.get("region") or previous["region"] or entry.get("host_region"),
+        "city": previous["city"], "default_type": previous["opportunity_type"],
         "rolling_pattern": entry.get("rolling_pattern"),
     }
     detail = normalize_global(raw, entry, now=now)["global_details"]
@@ -217,6 +221,18 @@ def inspect_opportunity(row, entry, config, http, now):
         status = "unknown"
         errors.append({"stage": "application", "reason": "application form closed while notice appears active"})
     metadata = matching_fields(text, document.url, eligibility_text=eligibility, curated=rules.get("facts"))
+    localization = rules.get("localization", {})
+    localized = localization if localization.get("pattern") and _scope(text, localization["pattern"]) else {}
+    # Keep the normalized notice hash locally so the next audit can report edits without storing full text.
+    content_hash = sha256(clean_text(text).encode("utf-8")).hexdigest()
+    genres = metadata["eligible_genres"]
+    if not genres and previous["is_official_source"]:
+        genres = sorted(entry.get("genres", [])) or None
+    result.update(
+        title_ko=localized.get("title_ko"), summary_ko=localized.get("summary_ko"),
+        city=localized.get("city") or detail["city"], region=detail["region"], genres=genres,
+        last_verified_date=now.astimezone(KST).date().isoformat(), content_hash=content_hash,
+    )
     result.update(status=status, title=detail["title_original"], country=detail["country"],
                   organizer=detail["organizer"], type=rules.get("type") or detail["opportunity_type"],
                   schedule=schedule, schedule_evidence=evidence, matching=metadata)

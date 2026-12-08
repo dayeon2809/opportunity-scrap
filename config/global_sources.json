@@ -2037,5 +2037,423 @@
     "verified_date": "2026-12-08",
     "verified_samples": 1,
     "priority": 0
+  },
+  {
+    "id": "summerworks",
+    "name": "SummerWorks Performance Festival",
+    "country": "CA",
+    "region": "North America",
+    "url": "https://summerworks.ca/2027-summerworks-call-for-sub/",
+    "title": "SummerWorks Performance Festival 2027 & 2028 Call for Submissions",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "theatre",
+      "dance",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "CA",
+    "application_label": "Apply Now",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "bnfn",
+    "name": "Baltic Nordic Fringe Network",
+    "country": "SE",
+    "region": "Europe",
+    "url": "https://www.balticnordicfringenetwork.com/artist-call.html",
+    "title": "Baltic Nordic Fringe Network 2027 Artist Call",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "theatre",
+      "dance",
+      "circus",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "application_label": "Apply via Eventotron",
+    "host_region": "Europe",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "dublin_fringe",
+    "name": "Dublin Fringe Festival",
+    "country": "IE",
+    "region": "Europe",
+    "url": "https://www.fringefest.com/news/dublin-fringe-festival-2027-how-to-apply",
+    "title": "Dublin Fringe Festival 2027 Applications",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "theatre",
+      "dance",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "IE",
+    "application_label": "begin your application|start your 2027 application",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "tanzpol",
+    "name": "Tanzpol Berlin",
+    "country": "DE",
+    "region": "Europe",
+    "url": "https://tanzpol-berlin.de/open-call-2027/",
+    "title": "tanzpol Festival 2027 Open Call",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "dance",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "DE",
+    "application_label": "bewerbungsformular|application form|apply now",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "rampenlichter",
+    "name": "Rampenlichter Festival",
+    "country": "DE",
+    "region": "Europe",
+    "url": "https://rampenlichter.com/english/",
+    "title": "Rampenlichter Festival 2027 Call for Productions",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "theatre",
+      "dance",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "DE",
+    "application_label": "application form|online application|apply",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "borderlight",
+    "name": "BorderLight Fringe Festival",
+    "country": "US",
+    "region": "North America",
+    "url": "https://www.borderlightcle.org/2027artist/",
+    "title": "BorderLight Fringe Festival 2027 Call for Artists",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "theatre",
+      "dance",
+      "circus",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "US",
+    "application_label": "apply|eventotron",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "boom_performance",
+    "name": "Boom Festival",
+    "country": "PT",
+    "region": "Europe",
+    "url": "https://www.boomfestival.org/news/applications-to-join-boom-festival-2027",
+    "title": "Boom Festival 2027 Performance Arts & Circus Open Call",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "circus",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "PT",
+    "application_label": "apply|application form",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "fujairah_monodrama",
+    "name": "Fujairah International Monodrama Festival",
+    "country": "AE",
+    "region": "Middle East",
+    "url": "https://fimf.ae.org/participation-en-2027-uuid787896765454577/",
+    "title": "Fujairah International Monodrama Festival 2027 Call",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "theatre",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "AE",
+    "application_label": "Start Application",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "tropfest",
+    "name": "Tropfest",
+    "country": "AU",
+    "region": "Oceania",
+    "url": "https://www.tropfest.com/enter",
+    "title": "Tropfest 2027 Short Film Call",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "AU",
+    "application_label": "submit|enter on|filmfreeway",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "docedge_pitch",
+    "name": "Doc Edge",
+    "country": "NZ",
+    "region": "Oceania",
+    "url": "https://docedge.nz/whats-on/industry/pitch/",
+    "title": "Doc Edge Pitch 2027 Call for Projects",
+    "method": "html_detail",
+    "default_type": "showcase",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "NZ",
+    "application_label": "submit|apply|filmchief",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "cccl_festival",
+    "name": "CCCL Film Festival",
+    "country": "TH",
+    "region": "Asia",
+    "url": "https://www.ccclfilmfestival.com/en/submit",
+    "title": "CCCL Film Festival 2027 Call for Entries",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "TH",
+    "application_label": "submit|apply|filmfreeway",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "hkaiiff",
+    "name": "Hong Kong AI International Film Festival",
+    "country": "HK",
+    "region": "Asia",
+    "url": "https://www.hkaiiff.org/en/festival/2027/documents/entry-guide",
+    "title": "HKAIIFF 2027 Entry Guide",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts",
+      "art_technology",
+      "interactive_art"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "HK",
+    "application_label": "Enter 2027|official entry platform",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "jpiff",
+    "name": "Japan International Film Festival",
+    "country": "JP",
+    "region": "Asia",
+    "url": "https://www.jpiff.com/",
+    "title": "Japan International Film Festival 2027 Call for Entries",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "JP",
+    "application_label": "submit.*film|filmfreeway",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "mint_film",
+    "name": "MINT Chinese Film Festival",
+    "country": "GB",
+    "region": "Europe",
+    "url": "https://www.unicornscreening.com/submissions-2027",
+    "title": "MINT Chinese Film Festival 2027 Call for Entries",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "GB",
+    "application_label": "submit|filmfreeway",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "annecy_mifa",
+    "name": "Annecy Festival / Mifa",
+    "country": "FR",
+    "region": "Europe",
+    "url": "https://www.annecyfestival.com/sites/default/files/2026-11/Mifa_Pitches_2027_Submissions_and_Regulations.pdf",
+    "title": "Annecy Mifa Pitches 2027 Submissions and Regulations",
+    "method": "pdf",
+    "default_type": "showcase",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "host_country": "FR",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "play_with_food",
+    "name": "Play with Food",
+    "country": "IT",
+    "region": "Europe",
+    "host_country": "IT",
+    "url": "https://www.playwithfood.it/open-call-per-ledizione-2027-del-festival-scadenza-10-gennaio-2027/",
+    "title": "Play with Food 2027 Open Call",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "theatre",
+      "dance",
+      "performance",
+      "circus"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "hidden_door_theatre",
+    "name": "Hidden Door",
+    "country": "GB",
+    "region": "Europe",
+    "host_country": "GB",
+    "url": "https://hiddendoorarts.org/theatre-open-call-for-hidden-door-2027/",
+    "title": "Hidden Door 2027 Theatre Open Call",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "theatre",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "turn_manchester",
+    "name": "Turn Dance Platform",
+    "country": "GB",
+    "region": "Europe",
+    "host_country": "GB",
+    "url": "https://turnmcr.posthaven.com/",
+    "title": "Turn 2027 Manchester Dance Open Call",
+    "method": "html_detail",
+    "default_type": "performance_call",
+    "genres": [
+      "dance",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "dance_festival_malta",
+    "name": "Dance Festival Malta",
+    "country": "MT",
+    "region": "Europe",
+    "host_country": "MT",
+    "url": "https://www.festivals.mt/post/dfm2027-future-manifest-a-collective-dance-theatre-creation",
+    "title": "Dance Festival Malta 2027 Future Manifest Call",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "dance",
+      "theatre"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "very_important_public",
+    "name": "Berliner Bürgerstiftung",
+    "country": "DE",
+    "region": "Europe",
+    "host_country": "DE",
+    "url": "https://www.bbk-berlin.de/sites/default/files/tender/upload/2026-11/BB-Stiftung_OpenCall_VeryImportantPublic_2027_DE-EN.pdf",
+    "title": "VERY IMPORTANT PUBLIC 2027 Open Call",
+    "method": "pdf",
+    "default_type": "exhibition",
+    "genres": [
+      "performance",
+      "visual_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
   }
 ]

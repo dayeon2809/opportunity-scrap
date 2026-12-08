@@ -2,6 +2,8 @@
 
 POPOK에 공급할 국내 예술 공고와 해외 페스티벌, 공연, 공동제작, 레지던시 등을 수집하는 Python 파이프라인입니다.
 
+2026-12-08 10:20 KST 기준으로 국내 33건을 보관하고 해외 고유 공고 154건을 검토했습니다. 해외 고유 공식 모집 중 공고는 60건이며 한국 예술가 지원 가능 19건, 조건부 6건입니다. 해외 수집처 58곳에서 공고를 가져왔습니다. [실수집 결과와 공고 링크](docs/global-expansion-2026-12-08.md)
+
 ## 설치와 실행
 
 Python 3.11 환경에서 설치합니다.
@@ -33,9 +35,17 @@ python scripts/update_opportunities.py --list-sources
 python scripts/update_opportunities.py --source global --enrich --enrichment-limit 30
 ```
 
+## 일일 수집과 점검
+
+```bash
+python scripts/run_daily.py --max-pages 2 --limit 24 --workers 4
+```
+
+국내와 해외를 수집하고 실패 소스를 한 차례 다시 실행합니다. 저장된 해외 공고의 공식 원문과 신청 상태를 재검증한 뒤, 일일 요약과 변경 목록을 `reports/daily/`에 남깁니다. 작업은 같은 SQLite를 대상으로 동시에 실행되지 않으며, 실행이 끝나면 `latest.json`을 교체합니다. [운영 실행 및 충돌 점검](docs/global-pipeline.md#일일-운영)
+
 ## 로컬 SQLite
 
-기본 저장 경로는 `data/opportunities.sqlite`입니다. 다른 파일을 쓰려면 `.env`의 `SQLITE_PATH`를 설정합니다. `opportunities` 테이블은 출처별 원본과 정규화 결과를 보관하고, 해외 수집 보고서는 여러 출처에 올라온 같은 공고를 한 건으로 집계합니다. SQLite 파일은 Git 추적 대상에서 제외됩니다.
+기본 저장 경로는 `data/opportunities.sqlite`입니다. 다른 파일을 쓰려면 `.env`의 `SQLITE_PATH`를 설정합니다. `opportunities` 테이블은 출처별 원본과 정규화 결과를 보관하고, 해외 수집 보고서는 여러 출처에 올라온 같은 공고를 한 건으로 집계합니다. SQLite 본체·저널과 원문 보고서는 Git 추적 대상에서 제외됩니다.
 
 ```bash
 sqlite3 data/opportunities.sqlite 'SELECT source, count(*) AS collected FROM opportunities GROUP BY source;'
@@ -89,7 +99,7 @@ sqlite3 data/opportunities.sqlite 'SELECT source, count(*) AS collected FROM opp
 | US | [International Society for the Performing Arts](https://www.ispa.org/page/pitch) | `ispa` | HTML 상세 |
 | ZA | [Artist in Residence South Africa](https://artistinresidence.co.za/wp-content/uploads/2026/11/2027-Tankwa-Artscape-Residency-Application-Process.pdf) | `tankwa` | 공개 PDF |
 
-비활성 후보와 검증 상태는 [소스 레지스트리](config/global_sources.json) 또는 `--list-sources`에서 확인할 수 있습니다.
+신규 소스와 지역별 실제 실행 결과는 [최신 실수집 보고서](docs/global-expansion-2026-12-08.md)에 있습니다. 전체 후보 및 검증 상태는 [소스 레지스트리](config/global_sources.json) 또는 `--list-sources`에서 확인할 수 있습니다.
 
 ## 해외 공고 검증과 JSON 내보내기
 
@@ -103,7 +113,7 @@ python scripts/export_global.py --format staging-plan --output reports/global-st
 
 ## Supabase 적재 준비
 
-POPOK의 기존 `opportunities` 테이블은 국내 수집 소스와 수동 입력을 수용합니다. 수집 명령의 `--apply`는 그 국내 적재 경로에 적용됩니다. 해외 공고는 별도 스테이징 계약으로 준비합니다. 가동 승인 전에는 로컬 dry-run과 배치 파일로 확인합니다.
+POPOK의 기존 `opportunities` 테이블은 국내 수집 소스와 수동 입력을 수용합니다. 수집 명령의 `--apply`는 그 국내 적재 경로에 적용됩니다. 해외 공고는 별도 스테이징 계약으로 준비합니다. 가동 승인 전에는 로컬 dry-run과 배치 파일로 확인합니다. 스테이징 계획과 배치에는 내보내기 시점에 모집 중인 공식 고유 공고가 포함됩니다.
 
 ```bash
 python scripts/export_global.py --format staging-batch --output reports/global-staging-batch.json

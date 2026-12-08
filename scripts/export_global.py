@@ -27,7 +27,7 @@ def main():
     _, report = load_audit(args.audit_id)
     if not report:
         parser.error("No matching local audit. Run scripts/validate_global.py first.")
-    export = export_audit(report, active_only=args.active_only)
+    export = export_audit(report, active_only=args.active_only or args.format != "json")
     schema = ROOT / "schemas" / "global-opportunities.v1.schema.json"
     Draft202012Validator(json.loads(schema.read_text(encoding="utf-8")), format_checker=FormatChecker()).validate(export)
     if args.format == "staging-plan":

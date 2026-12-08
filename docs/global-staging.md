@@ -14,12 +14,13 @@ POPOK의 기회 기능 브랜치 SQL에서 `public.opportunities.source`는 `man
 | --- | --- |
 | 출처 ID와 외부 ID | `source`, `external_id` |
 | 공식 공고와 회차 | `official_url`, `official_key` |
-| 원문 제목, 주최기관, 국가, 공고 유형 | `title`, `organizer`, `country`, `type` |
+| 원문·한국어 제목, 요약, 유형 | `title`, `title_ko`, `summary_ko`, `type` |
+| 주최기관, 해외 범위, 국가·도시·지역·장르 | `organizer`, `scope`, `country`, `city`, `region`, `genres` |
 | 공식 원문, 신청 링크 상태와 일정 | `official_url`, `application`, `status`, `schedule`, `schedule_evidence` |
 | 지원 단위와 작품 조건 | `matching.application_units`, `eligible_genres`, `work_format`, `work_duration`, `performer_count`, `technical_requirements`, `premiere_requirement`, `touring_available` |
 | 한국 지원 가능성과 근거 | `matching.korea_eligibility`, `eligibility_evidence` |
-| 재정 지원과 신청비 | `matching.funding_amount`, `travel_support`, `airfare_support`, `accommodation_support`, `performance_fee`, `application_fee` |
-| 감사 시각과 검수 | `validated_at`, `review_status` |
+| 재정 지원과 신청비 | `matching.funding_amount`, `travel_support`, `airfare_support`, `accommodation_support`, `performance_fee`, `performance_fee_amount`, `production_support`, `production_budget`, `application_fee` |
+| 감사 시각, KST 기준 확인일과 검수 | `validated_at`, `last_verified_date`, `review_status` |
 | 구조화된 상세 정보 | `payload` 안의 내보내기 레코드 전체 |
 
 시간대 없는 날짜는 원문 날짜로 보관합니다. 원문이 특정 날짜 종료 시점을 명시한 경우에만 다음 날 00:00을 배타적 경계로 계산합니다. 신청 링크의 `reachable`은 공개 GET 성공을 뜻합니다. 접수 완료나 제출 성공을 보장하는 지표로 사용하지 않습니다. 공고에 적힌 신청 링크를 읽을 수 없거나 사이트에서 방어 정책으로 제한하면 해당 상태를 그대로 기록합니다.
@@ -35,10 +36,23 @@ python scripts/export_global.py --format staging-batch --output reports/global-s
 python scripts/export_global.py --active-only --output reports/global-active.json
 ```
 
-`--existing`에 별도로 확보한 스테이징 JSON 스냅샷을 전달하면 신규, 동일, 재검증, 갱신, 오래된 변경, 키 충돌로 구분합니다. 전체 인터페이스는 로컬에서 실행되며 [버전 1 JSON Schema](../schemas/global-opportunities.v1.schema.json)로 구조를 확인합니다.
+`--existing`에 별도로 확보한 스테이징 JSON 스냅샷을 전달하면 신규, 동일, 재검증, 갱신, 오래된 변경, 키 충돌로 구분합니다. 계획과 배치에는 내보내기 시점의 모집 중 공고만 포함됩니다. 운영 인터페이스는 로컬에서 실행되며 [버전 1 JSON Schema](../schemas/global-opportunities.v1.schema.json)로 구조를 확인합니다.
 
 [스테이징 SQL](../supabase/migrations/202612080001_global_opportunity_staging.sql)은 트랜잭션에서 별도 테이블과 서비스 롤 전용 upsert 함수를 추가합니다. 기본 키는 `(source, external_id)`이고 공식 URL과 회차에서 계산한 `official_key`에도 유일 제약을 적용합니다. 동일 타임스탬프 재실행은 멱등입니다. 더 최근 검증만 필드를 갱신하며 검수 상태와 최초 생성 시각은 그대로 유지합니다. 다른 출처 키에 공식 키가 이미 있으면 충돌을 반환하고 해당 SQL 배치를 롤백합니다.
 
 운영 적용 전에는 실제 테이블 계약과 권한을 대조하고 스테이징 스냅샷을 저장합니다. 승인된 적용은 작은 배치로 나눠 반환 행 수와 오류를 기록합니다. 실패한 배치는 SQL 트랜잭션에서 자동 복구됩니다. 부분 적용 후 복구가 필요한 경우 배치별 출처 키를 기준으로 승인된 이전 스냅샷과 대조해 스테이징 행만 복원합니다. 기존 `opportunities` 행을 복구 대상으로 삼을 필요는 없습니다.
 
 격리 테스트는 POPOK 원본 마이그레이션과 위 SQL을 실행해 기존 제약, 권한, 신규 삽입, 재시도, 최신성, 검수 보호, 중복 시 롤백 및 기존 행 보존을 확인합니다. [실행 코드](../tests/verify_staging.mjs)
+
+## POPOK 기회 탭 필터 매핑
+
+| 필터 | 예정 데이터 |
+| --- | --- |
+| 국내·해외 | 기존 국내 행과 해외 `payload.scope = international` |
+| 국가·장르 | `payload.country`, `payload.genres` |
+| 개인·단체·작품 | `payload.matching.application_units` |
+| 항공·숙박·공연료 | 각각 `airfare_support`, `accommodation_support`, `performance_fee`의 명시적 `true` |
+| 한국 지원 가능 | `korea_eligibility = eligible` 또는 별도로 표시할 `conditional` |
+| 마감 임박 | `schedule.deadline_at` 우선. 시각 미확인 건은 원문 날짜 정밀도로 처리 |
+
+현재 공개 기회 탭은 기존 테이블과 공개 정책을 사용합니다. 향후 연결 시 신규 스테이징 행을 검수한 뒤 게시하고, 표시할 때 현재 마감 시각을 다시 비교합니다. 스테이징 배치 생략은 기존 행의 삭제 명령이 아니므로 운영에 연결할 때에는 종료 상태를 반영할 경로와 검증 유효기간도 정해야 합니다.

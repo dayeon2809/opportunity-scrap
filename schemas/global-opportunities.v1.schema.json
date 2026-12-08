@@ -75,6 +75,34 @@
           },
           "matching": {
             "$ref": "#/$defs/matching"
+          },
+          "scope": {
+            "const": "international"
+          },
+          "title_ko": {
+            "type": "string"
+          },
+          "summary_ko": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "genres": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "last_verified_date": {
+            "type": "string",
+            "format": "date"
           }
         },
         "required": [
@@ -451,6 +479,70 @@
           "additionalProperties": {
             "$ref": "#/$defs/evidence"
           }
+        },
+        "production_support": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "performance_fee_amount": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/money"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/money"
+                      }
+                    }
+                  },
+                  "required": [
+                    "options"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "production_budget": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/money"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/money"
+                      }
+                    }
+                  },
+                  "required": [
+                    "options"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -551,12 +643,14 @@
             "performance_fee",
             "prize",
             "application_fee",
-            "work_fee"
+            "work_fee",
+            "production"
           ]
         },
         "basis": {
           "enum": [
             "stated",
+            "minimum",
             "maximum"
           ]
         },

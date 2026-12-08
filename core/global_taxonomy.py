@@ -3,6 +3,7 @@ import re
 GENRES = {
     "dance": ("무용", "Dance", r"danc(?:e|ers|ing)|choreograph\w*|danse|tanz|舞踊|舞蹈|무용"),
     "theatre": ("연극", "Theatre", r"theat(?:re|er)|drama|dramaturg\w*|théâtre|演劇|戲劇|연극"),
+    "circus": ("서커스", "Circus", r"circus|cirque|circo|서커스"),
     "music": ("음악", "Music", r"music(?:ians?)?|musique|musik|音楽|音樂|음악"),
     "traditional_arts": ("전통예술", "Traditional arts", r"traditional arts?|folk arts?|traditionelle kunst|伝統芸能|전통예술"),
     "musical_theatre": ("뮤지컬", "Musical theatre", r"musicals?|music theat(?:re|er)|ミュージカル|뮤지컬"),

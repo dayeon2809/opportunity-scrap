@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from datetime import datetime, timezone
+from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -11,9 +12,11 @@ from jsonschema import Draft202012Validator, FormatChecker
 from core.global_audit import _revalidated_schedule, audit_rows, inspect_opportunity, summarize
 from core.global_opportunity import normalize_global
 from core.global_quality import MATCH_FIELDS, matching_fields
+from core.global_reporting import active_summary, audit_changes
 from core.global_stage import export_audit, staging_batch, staging_plan
 from core.global_store import init_global, load_audit, save_audit
 from crawlers.public_http import CrawlError
+from scripts.run_daily import daily
 from test_global_pipeline import ENTRY, MemoryHTTP, raw
 
 NOW = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
@@ -121,6 +124,69 @@ class GlobalQualityTests(unittest.TestCase):
         self.assertEqual(staging_plan(latest, existing=existing)["counts"], {"refresh": 1})
         collision = [{**existing[0], "external_id": "former-id"}]
         self.assertEqual(staging_plan(export, existing=collision)["counts"], {"conflict": 1})
+
+
+    def test_official_locale_requires_current_evidence(self):
+        config = {"official_sources": {}, "rules": {OFFICIAL: {"localization": {
+            "pattern": "performance projects in Example City", "title_ko": "공연 공모",
+            "summary_ko": "공연 작품을 모집합니다.", "city": "Example City",
+        }}}}
+        text = ("<h1>Festival Open Call 2027</h1><p>We seek performance projects in Example City. "
+                "The application deadline is 18 December 2026 at 20:30 CET.</p>")
+        a = inspect({OFFICIAL: text}, config=config)
+        b = inspect({OFFICIAL: text.replace("Example City", "another city")}, config=config)
+        self.assertEqual(a["title_ko"], "공연 공모")
+        self.assertEqual(a["city"], "Example City")
+        self.assertIsNone(b["title_ko"])
+        first = {"checked_at": NOW.isoformat(), "records": [a]}
+        second = {**first, "records": [b]}
+        self.assertEqual(audit_changes(first, second)[0]["fields"], ["official_content"])
+        self.assertEqual(audit_changes(second, {**first, "records": []})[0]["fields"], ["verification_lost"])
+
+    def test_same_official_key_with_conflicting_closure_is_held(self):
+        pages = {OFFICIAL: "<h1>Festival Open Call 2027</h1><p>Open to all nationalities. "
+                           "The application deadline is 18 December 2026 at 20:30 CET.</p>"}
+        active = inspect(pages)
+        self.assertEqual(active["status"], "open")
+        closed = {**active, "source": "directory", "external_id": "2", "status": "closed"}
+        report = {"checked_at": NOW.isoformat(), "records": [closed, active]}
+        self.assertFalse(export_audit(report, active_only=True, now=NOW)["records"])
+        self.assertEqual(export_audit(report, now=NOW)["records"][0]["status"], "unknown")
+
+    def test_economic_support_excludes_prizes_and_application_fees(self):
+        empty = matching_fields("", OFFICIAL)
+        fee = {"amount": "20", "currency": "EUR", "basis": "stated", "kind": "application_fee"}
+        rows = [{"matching": {**empty, "application_fee": fee,
+                              "funding_amount": {**fee, "kind": "prize"}},
+                 "application": {"status": "unknown"}},
+                {"matching": {**empty, "airfare_support": True,
+                              "funding_amount": {**fee, "kind": "grant"}},
+                 "application": {"status": "reachable"}}]
+        self.assertEqual(active_summary(rows)["economic_support"], 1)
+
+
+    def test_submission_portal_is_distinct_from_a_reachable_form(self):
+        portal = "https://filmfreeway.com/ExampleFestival2027"
+        pages = {OFFICIAL: f"<h1>Festival Open Call 2027</h1><p>Open to all nationalities. "
+                           f"The deadline is 18 December 2026 at 20:30 CET.</p>"
+                           f"<a href='{portal}'>Apply now</a>",
+                 portal: "<html><title>Portal</title>Festival submission information.</html>"}
+        self.assertEqual(inspect(pages)["application"], {"status": "portal_reachable", "url": portal})
+
+
+    def test_daily_retries_failed_source_then_audits(self):
+        failed = {"reports": [], "global": {"sources": [{"source": "host", "outcome": "failed"}]}}
+        recovered = {"reports": [], "global": {"sources": [{"source": "host", "outcome": "collected"}]}}
+        audit = {"checked_at": NOW.isoformat(), "summary": {"reviewed": 0}, "records": []}
+        limits = SimpleNamespace(max_pages=1, limit=2, workers=1)
+        with tempfile.TemporaryDirectory() as folder, patch("core.sqlite_store.SQLITE_PATH", Path(folder) / "test.sqlite"), patch(
+            "scripts.run_daily.run_step", side_effect=[(1, failed), (0, recovered), (0, audit)],
+        ) as step, patch("scripts.run_daily.source_states", return_value={"host": {"outcome": "collected"}}):
+            report = daily(limits, Path(folder), NOW)
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["failed_sources"], [])
+        self.assertIn("--retry-failed", step.call_args_list[1].args)
+        self.assertEqual(step.call_args_list[2].args[1], "audit")
 
 
 if __name__ == "__main__":

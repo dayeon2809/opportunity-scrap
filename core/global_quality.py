@@ -11,9 +11,10 @@ MATCH_FIELDS = (
     "eligible_genres", "work_format", "work_duration", "performer_count", "technical_requirements",
     "premiere_requirement", "touring_available", "korea_eligibility", "eligibility_evidence",
     "funding_amount", "travel_support", "accommodation_support", "application_fee",
+    "production_support", "performance_fee_amount", "production_budget",
 )
 CURRENCY = {"€": "EUR", "£": "GBP", "US$": "USD", "CA$": "CAD", "A$": "AUD", "NT$": "TWD", "¥": None}
-CODE = r"EUR|USD|GBP|CAD|AUD|TWD|JPY|HKD|SGD|NZD|CHF|THB|MYR|ZAR|BRL|MXN"
+CODE = r"EUR|USD|GBP|CAD|AUD|TWD|JPY|HKD|SGD|NZD|CHF|THB|MYR|ZAR|BRL|MXN|AED"
 AMOUNT = r"\d+(?:,\d{3})*(?:\.\d{1,2})?(?![\d.,])"
 MONEY = re.compile(
     rf"(?P<prefix>US\$|CA\$|NT\$|A\$|[€£¥]|\b(?:{CODE})\b)\s*(?P<first>{AMOUNT})"
@@ -165,6 +166,7 @@ def matching_fields(text, url, *, eligibility_text=None, curated=None):
         "travel_support": r"travel (?:costs|expenses|and accommodation)|round.trip (?:transport|travel)|airfares?",
         "accommodation_support": r"accommodation|lodging|housing",
         "performance_fee": r"performance fees?",
+        "production_support": r"production costs?|production expens(?:e|es)|production budgets?",
     }.items():
         value, quote = _support(text, concept)
         assign(field, value, quote)
@@ -177,6 +179,12 @@ def matching_fields(text, url, *, eligibility_text=None, curated=None):
             assign("application_fee", {"amount": "0", "currency": None, "basis": "stated", "kind": "application_fee"}, quote)
         else:
             assign("application_fee", money_from_quote(quote, category="application_fee"), quote)
+    for field, category, label in (
+        ("performance_fee_amount", "performance_fee", r"performance fee"),
+        ("production_budget", "production", r"production (?:grant|funding)|(?:receive|provides?|offers?) (?:a )?production budget"),
+    ):
+        if quote := _capture(rf"(?:{label})\s*(?:of|is|:)?\s*[^.;]{{1,45}}", text):
+            assign(field, money_from_quote(quote, category=category), quote)
     for category, label in (("grant", r"project grant|(?:artist |production )?stipend|project funding|production support"),
                             ("performance_fee", r"performance fee"), ("prize", r"grand prize|prize money")):
         if quote := _capture(rf"(?:{label})\s*(?:of|is|:)?\s*[^.;]{{1,45}}", text):

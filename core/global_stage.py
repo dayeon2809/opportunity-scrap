@@ -4,7 +4,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from hashlib import sha256
 
-from core.global_dates import lifecycle
+from core.global_dates import KST, lifecycle
 from core.global_dedupe import edition_key
 from core.global_opportunity import ACTIVE
 from core.normalize import canonicalize_url
@@ -40,27 +40,34 @@ def export_audit(report, *, active_only=False, now=None):
         if row["official"]["status"] != "verified":
             continue
         status = _current_status(row, now)
-        if active_only and status not in ACTIVE:
-            continue
         official_key = _official_key(row)
         candidate = {
             "source": row["source"], "external_id": row["external_id"], "title": row["title"],
             "organizer": row["organizer"], "type": row["type"], "country": row["country"],
             "official_url": row["official"]["url"], "status": status,
             "application": row["application"], "schedule": row["schedule"],
+            "scope": "international", "title_ko": row.get("title_ko") or "unknown",
+            "summary_ko": row.get("summary_ko") or "unknown", "city": row.get("city") or "unknown",
+            "region": row.get("region") or "unknown", "genres": row.get("genres"),
+            "last_verified_date": row.get("last_verified_date") or (
+                datetime.fromisoformat(report["checked_at"]).astimezone(KST).date().isoformat()
+            ),
             "schedule_evidence": row.get("schedule_evidence", {}), "matching": row["matching"],
         }
-        # Prefer the record that exposes a usable, independently checked application route.
-        if official_key not in selected or (
-            selected[official_key]["application"]["status"] != "reachable"
-            and candidate["application"]["status"] == "reachable"
-        ):
-            if official_key in selected:
-                identity = selected[official_key]
-                candidate.update(source=identity["source"], external_id=identity["external_id"])
+        previous = selected.get(official_key)
+        if previous is None:
             selected[official_key] = candidate
+            continue
+        # Keep the incumbent key and the most usable application route across duplicate records.
+        if previous["application"]["status"] != "reachable" and candidate["application"]["status"] == "reachable":
+            candidate.update(source=previous["source"], external_id=previous["external_id"])
+            selected[official_key] = candidate
+        # If verified copies disagree about whether applications are open, hold the merged record.
+        if previous["status"] != status and not {previous["status"], status} <= ACTIVE:
+            selected[official_key]["status"] = "unknown"
     return {"schema_version": 1, "checked_at": report["checked_at"], "as_of": now.isoformat(),
-            "records": [{"official_key": key, **item} for key, item in selected.items()]}
+            "records": [{"official_key": key, **item} for key, item in selected.items()
+                        if not active_only or item["status"] in ACTIVE]}
 
 
 def staging_batch(export):
@@ -78,12 +85,12 @@ def staging_plan(export, *, existing=None):
         key = (incoming["source"], incoming["external_id"])
         collision = by_official.get(incoming["official_key"])
         previous = by_key.get(key)
-        if collision is not None and collision != key:
+        if previous and datetime.fromisoformat(previous["validated_at"]) >= datetime.fromisoformat(incoming["validated_at"]):
+            outcome = "unchanged" if previous["payload"] == item else "stale"
+        elif collision is not None and collision != key:
             outcome = "conflict"
         elif previous is None:
             outcome = "insert"
-        elif datetime.fromisoformat(previous["validated_at"]) >= datetime.fromisoformat(incoming["validated_at"]):
-            outcome = "unchanged" if previous["payload"] == item else "stale"
         else:
             outcome = "refresh" if previous["payload"] == item else "update"
         operations.append({"operation": outcome, "source": key[0], "external_id": key[1]})
