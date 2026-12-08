@@ -12,7 +12,7 @@ from core.normalize import canonicalize_url
 
 
 def _official_key(record):
-    url = canonicalize_url(record["official"]["url"])
+    url = canonicalize_url(record.get("official_identity") or record["official"]["url"])
     years, editions = edition_key(record["title"])
     # A page can be reused annually. Deduplication should not depend on a deadline extension.
     schedule = record["schedule"] or {}
@@ -54,7 +54,7 @@ def export_audit(report, *, active_only=False, now=None):
                 datetime.fromisoformat(report["checked_at"]).astimezone(KST).date().isoformat()
             ),
             "schedule_evidence": row.get("schedule_evidence", {}), "matching": row["matching"],
-            **({"readiness": row["readiness"]} if "readiness" in row else {}),
+            **{field: row[field] for field in ("readiness", "closure_evidence") if field in row},
         }
         previous = selected.get(official_key)
         if previous is None:

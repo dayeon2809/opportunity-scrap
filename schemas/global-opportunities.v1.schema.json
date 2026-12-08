@@ -237,6 +237,9 @@
               "qualifications"
             ],
             "additionalProperties": false
+          },
+          "closure_evidence": {
+            "$ref": "#/$defs/evidence"
           }
         },
         "required": [
