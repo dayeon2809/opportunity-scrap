@@ -1,0 +1,534 @@
+{
+  "official_sources": {
+    "https://magpie.cool/listing/air-insilo-residency-2027": "https://in-silo.com/open_call_2027_stage_1",
+    "https://magpie.cool/listing/unravel-gawthorpe-btb-residencies-2027": "https://britishtextilebiennial.co.uk/wp-content/uploads/2026/11/Unravel_-Open-Call-Brief.pdf",
+    "https://magpie.cool/listing/adirondack-experience-artist-in-residence-2027": "https://www.theadkx.org/adirondack-experience-artist-in-residence/",
+    "https://magpie.cool/listing/haystack-open-studio-residency-2027": "https://www.haystack-mtn.org/open-studio-residency",
+    "https://magpie.cool/listing/bien-textile-art-biennial-2027": "https://layer.si/bien/en/kr/open-call-2027/",
+    "https://on-the-move.org/news/textile-art-biennial-bien-2027-slovenia": "https://layer.si/bien/en/kr/open-call-2027/",
+    "https://magpie.cool/listing/zku-berlin-residency-open-call-2027": "https://www.zku-berlin.org/open-call/",
+    "https://magpie.cool/listing/frankfurt-moves-residency-performing-arts-2027": "https://frankfurt-lab.de/wp-content/uploads/2026/10/Open-Call_Frankfurt-Moves_EN_2027.pdf",
+    "https://magpie.cool/listing/raro-bogota-residency-full-scholarship-2027": "https://www.esraro.com/bogota"
+  },
+  "rules": {
+    "https://freight.cargo.site/m/R3162891580689822697206769725524/PRISMA_2027_International_Open_Call.pdf": {
+      "application_urls": [
+        "https://docs.google.com/forms/d/e/1FAIpQLSe7PdKPcX6BeIzW3X8CD8k6_sKDjXz2e1YvGJ6pkQU3Yetllw/viewform"
+      ],
+      "type": "festival_call",
+      "schedule": {
+        "deadline_date": {
+          "pattern": "end of December 31, 2026 \\(12:00 midnight, Panama time\\)",
+          "value": "2026-12-31",
+          "time": null,
+          "timezone": "America/Panama",
+          "boundary": "end_of_day"
+        }
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "Open Call for international creators to participate",
+          "value": "eligible"
+        },
+        "work_format": {
+          "pattern": "interested in performing in person at PRISMA Festival",
+          "value": [
+            "live_performance"
+          ]
+        },
+        "eligible_genres": {
+          "pattern": "International Contemporary Dance Festival",
+          "value": [
+            "dance"
+          ]
+        },
+        "work_duration": {
+          "pattern": "minimum duration of 20 minutes and a maximum duration of 60 minutes",
+          "value": {
+            "minimum": 20,
+            "maximum": 60
+          }
+        },
+        "application_units": {
+          "pattern": "Companies, dance groups, and independent choreographers interested in performing[^.]{0,100}submit their proposals",
+          "value": [
+            "individual",
+            "group",
+            "work"
+          ]
+        },
+        "performance_fee": {
+          "pattern": "Professional fees / performance fee \\(established by the Festival\\)",
+          "value": true
+        },
+        "accommodation_support": {
+          "pattern": "Accommodation \\(3 hotel nights[^)]*\\)",
+          "value": true
+        },
+        "funding_amount": {
+          "pattern": "will not exceed US\\$4,500 \\(for group works of 4 people or more\\)",
+          "value": {
+            "amount": "4500",
+            "currency": "USD",
+            "kind": "performance_fee",
+            "basis": "maximum"
+          }
+        }
+      }
+    },
+    "https://dancehouselefkosia.com/blog/on-bodies-festival-2027-open-call/": {
+      "facts": {
+        "work_format": {
+          "pattern": "Works between 20-40 minutes.{1,120}the main stage",
+          "value": [
+            "live_performance"
+          ]
+        },
+        "travel_support": {
+          "pattern": "L-DH will cover accommodation, per diem and tickets up to 250 euros per person/traveling artist",
+          "value": true
+        },
+        "accommodation_support": {
+          "pattern": "L-DH will cover accommodation, per diem and tickets up to 250 euros per person/traveling artist",
+          "value": true
+        },
+        "performance_fee": {
+          "pattern": "as well as a fee of 500 euros per artist",
+          "value": true
+        },
+        "application_units": {
+          "pattern": "Dance House Lefkosia invites artists working with movement[^.]{0,120}",
+          "value": [
+            "work"
+          ]
+        },
+        "work_duration": {
+          "pattern": "Works between 20-40 minutes.{0,900}Works between 10-25 minutes",
+          "value": {
+            "options": [
+              {
+                "minimum": 20,
+                "maximum": 40,
+                "category": "main_stage"
+              },
+              {
+                "minimum": 10,
+                "maximum": 25,
+                "category": "garden"
+              }
+            ]
+          }
+        },
+        "korea_eligibility": {
+          "pattern": "INTERNATIONAL PROJECTS: L-DH will cover accommodation",
+          "value": "eligible"
+        }
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Application Deadline: Sunday 13th of December 2026"
+        }
+      },
+      "application_urls": [
+        "https://forms.gle/rCUbFz8Z2UtN5CCy8"
+      ]
+    },
+    "https://www.fft-duesseldorf.de/files/Enact_OpenCall_en_accessible.pdf": {
+      "application_urls": [
+        "https://tally.so/r/Z90WN0"
+      ],
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Deadline for applications: 22th January 2027",
+          "value": "2027-01-22"
+        }
+      },
+      "facts": {
+        "travel_support": {
+          "pattern": "A travel and accommodation budget of up to €2,000",
+          "value": true
+        },
+        "accommodation_support": {
+          "pattern": "A travel and accommodation budget of up to €2,000",
+          "value": true
+        },
+        "funding_amount": {
+          "pattern": "11,000 €, enabling a duration of 3 to 12 weeks",
+          "value": {
+            "amount": "11000",
+            "currency": "EUR",
+            "kind": "grant",
+            "basis": "stated"
+          }
+        }
+      }
+    },
+    "https://www.gnration.pt/en/event/2026/binario-opencall/?noredirect=en_US": {
+      "type": "coproduction",
+      "facts": {
+        "work_format": {
+          "pattern": "in a performative or hybrid \\(performative/installation\\) context",
+          "value": [
+            "live_performance",
+            "installation"
+          ]
+        },
+        "eligible_genres": {
+          "pattern": "sound, light, moving image, digital technologies or computational art in a performative or hybrid",
+          "value": [
+            "performance",
+            "media_arts",
+            "art_technology"
+          ]
+        },
+        "premiere_requirement": {
+          "pattern": "must plan to premiere in 2027",
+          "value": "premiere_required"
+        },
+        "funding_amount": {
+          "pattern": "€10,000 \\(ten thousand euros\\) in financial support",
+          "value": {
+            "amount": "10000",
+            "currency": "EUR",
+            "kind": "grant",
+            "basis": "stated"
+          }
+        },
+        "application_units": {
+          "pattern": "Emerging professional artists and collectives, meaning those who have created",
+          "value": [
+            "individual",
+            "group",
+            "work"
+          ]
+        }
+      }
+    },
+    "https://currentsnewmedia.org/artist-submission-form-2027/": {
+      "form_on_official_page": "Submission Fee Price: Submit",
+      "schedule": {
+        "deadline_date": {
+          "pattern": "deadline for submissions is December 8, 2026 / 11:59pm MST \\(UTC-7\\)"
+        }
+      }
+    },
+    "https://sado-art.com/en/news/4499/": {
+      "type": "festival_call",
+      "facts": {
+        "eligible_genres": {
+          "pattern": "Site-Specific Events & Performances Music, dance, theater, sound art, or perf\\w+",
+          "value": [
+            "music",
+            "dance",
+            "theatre",
+            "sound_art",
+            "performance"
+          ]
+        },
+        "work_format": {
+          "pattern": "Site-Specific Events & Performances Music, dance, theater, sound art, or perf\\w+",
+          "value": [
+            "installation",
+            "live_performance"
+          ]
+        },
+        "korea_eligibility": {
+          "pattern": "Open to all nationalities\\. Applicants must be 18 years of age or older",
+          "value": "eligible"
+        },
+        "application_fee": {
+          "pattern": "Fee Amount: ¥1,500 JPY per project proposal",
+          "value": {
+            "amount": "1500",
+            "currency": "JPY",
+            "kind": "application_fee",
+            "basis": "stated"
+          }
+        },
+        "application_units": {
+          "pattern": "(?:artists|individuals) or groups can submit a maximum of two proposals",
+          "value": [
+            "individual",
+            "group",
+            "work"
+          ]
+        }
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "December 22, 2026(?: \\(Tue\\) by|,) 17:00 JST \\(UTC\\+9\\)"
+        }
+      }
+    },
+    "https://open-call.clab.org.tw/template/fvl-2027/assets/docs/guideline-en.pdf": {
+      "type": "media_call",
+      "facts": {
+        "eligible_genres": {
+          "pattern": "Eligible genres include[^.]{0,190}AI.generated content[^.]{0,85}",
+          "value": [
+            "media_arts",
+            "ai_art",
+            "xr"
+          ]
+        },
+        "work_format": {
+          "pattern": "screen.based works only \\(no live performance elements\\)",
+          "value": [
+            "screen_based",
+            "fulldome"
+          ]
+        },
+        "work_duration": {
+          "pattern": "Minimum duration: 10 minutes",
+          "value": {
+            "minimum": 10,
+            "maximum": null
+          }
+        },
+        "technical_requirements": {
+          "pattern": "all screening content must be encoded using the HAP codec",
+          "value": [
+            "HAP codec for screening content"
+          ]
+        },
+        "korea_eligibility": {
+          "pattern": "without limitation of age and nationality",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "open to individuals \\(joint creation allowed\\) without limitation of age and nationality, and to registered groups",
+          "value": [
+            "individual",
+            "group",
+            "work"
+          ]
+        },
+        "travel_support": {
+          "pattern": "C-LAB will not pay any other expenses for any reason",
+          "value": false
+        },
+        "accommodation_support": {
+          "pattern": "C-LAB will not pay any other expenses for any reason",
+          "value": false
+        },
+        "funding_amount": {
+          "pattern": "New Work: NT\\$90,000 per work \\(2\\)\\. Existing Work: NT\\$40,000 per work",
+          "value": {
+            "options": [
+              {
+                "amount": "90000",
+                "currency": "TWD",
+                "kind": "work_fee",
+                "basis": "stated",
+                "category": "new_work"
+              },
+              {
+                "amount": "40000",
+                "currency": "TWD",
+                "kind": "work_fee",
+                "basis": "stated",
+                "category": "existing_work"
+              }
+            ]
+          }
+        }
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "until Monday, January 4, 2027, 17:00 \\(GMT\\+8, Taiwan Time\\)"
+        }
+      },
+      "application_urls": [
+        "https://open-call.clab.org.tw/brd/fvl-2027/"
+      ]
+    },
+    "https://www.in-situ.info/open-call-3": {
+      "facts": {
+        "premiere_requirement": {
+          "pattern": "have not yet premiered or toured but are further progressed than the ideas stage",
+          "value": "prior_premiere_excluded"
+        },
+        "application_units": {
+          "pattern": "open call is for projects which",
+          "value": [
+            "work"
+          ]
+        }
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "9 December 2026 at 12am CET \\(by the end of the day on December 9, at midnight\\)",
+          "value": "2026-12-09",
+          "time": null,
+          "timezone": "CET",
+          "boundary": "end_of_day"
+        }
+      }
+    },
+    "https://docsbarcelona.com/wp-content/uploads/Forum-XPND-2027_v1.pdf": {
+      "type": "showcase",
+      "facts": {
+        "application_units": {
+          "pattern": "Projects must show artistic ambition and international appeal",
+          "value": [
+            "work"
+          ]
+        }
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "deadline is 20 January 2027 at 23:59 CET \\(GMT\\+1\\)"
+        }
+      }
+    },
+    "https://fivars.net/": {
+      "application_urls": [
+        "https://filmfreeway.com/FIVARS"
+      ],
+      "schedule": {
+        "deadline_date": {
+          "pattern": "January 24, 2027 Extended Deadline"
+        }
+      }
+    },
+    "https://www.haystack-mtn.org/open-studio-residency": {
+      "parse": {
+        "application_selector": "a[href*='slideroom.com']"
+      }
+    },
+    "https://www.esraro.com/bogota": {
+      "parse": {
+        "application_label": "postula aquí|aplica aquí"
+      },
+      "record_section": "6ta Edición R\\.A\\.R\\.O\\. Bogotá.{1,580}?(?=R\\.A\\.R\\.O\\. es un programa)"
+    },
+    "https://layer.si/bien/en/kr/open-call-2027/": {
+      "organizer": "Textile Art Biennial BIEN",
+      "country": "SI",
+      "type": "exhibition",
+      "application_urls": [
+        "https://bien2027.fillout.com/t/vftqX98wYrus"
+      ]
+    },
+    "https://in-silo.com/open_call_2027_stage_1": {
+      "organizer": "AIR InSILo",
+      "country": "AT",
+      "type": "residency",
+      "facts": {
+        "travel_support": {
+          "pattern": "Coverage of travel \\(up to 400 Euros\\)",
+          "value": true
+        }
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "deadline for Stage 1 of the open call is December 30 \\(23:00 CET\\)",
+          "value": "2026-12-30",
+          "time": "23:00:00",
+          "timezone": "CET"
+        }
+      }
+    },
+    "https://kuopiodancefestival.fi/en/open-call-international-performance-proposals-for-gala-2027-2/": {
+      "organizer": "Kuopio Dance Festival",
+      "country": "FI",
+      "type": "performance_call",
+      "facts": {
+        "work_format": {
+          "pattern": "proposed piece and the recording must be between 8-20 minutes",
+          "value": [
+            "live_performance"
+          ]
+        },
+        "work_duration": {
+          "pattern": "proposed piece and the recording must be between 8-20 minutes",
+          "value": {
+            "minimum": 8,
+            "maximum": 20
+          }
+        },
+        "performer_count": {
+          "pattern": "can have any number of performers on stage",
+          "value": {
+            "minimum": null,
+            "maximum": null,
+            "unrestricted": true
+          }
+        },
+        "touring_available": {
+          "pattern": "entire performance crew is available for touring",
+          "value": true
+        },
+        "technical_requirements": {
+          "pattern": "technically adaptable to a shared bill and doesn.t involve scenography or props that require long buildup or take down times",
+          "value": [
+            "Adaptable to a shared bill; no long set-up or strike."
+          ]
+        },
+        "application_units": {
+          "pattern": "looking for international high.quality performance proposals",
+          "value": [
+            "work"
+          ]
+        },
+        "eligible_genres": {
+          "pattern": "any style of dance",
+          "value": [
+            "dance"
+          ]
+        }
+      }
+    },
+    "https://www.tokyoartsandspace.jp/en/archive/application/2026/20260430-319.html": {
+      "schedule": {
+        "closed": {
+          "pattern": "\\bClosed\\s+(?:Curator Residency Program|International Creator Residency Program|Research Residency Program|Tokyo Arts and Space|TOKAS-Emerging)",
+          "value": true
+        }
+      }
+    },
+    "https://www.tokyoartsandspace.jp/en/archive/application/2026/20260430-317.html": {
+      "schedule": {
+        "closed": {
+          "pattern": "\\bClosed\\s+(?:Curator Residency Program|International Creator Residency Program|Research Residency Program|Tokyo Arts and Space|TOKAS-Emerging)",
+          "value": true
+        }
+      }
+    },
+    "https://www.tokyoartsandspace.jp/en/archive/application/2026/20260430-321.html": {
+      "schedule": {
+        "closed": {
+          "pattern": "\\bClosed\\s+(?:Curator Residency Program|International Creator Residency Program|Research Residency Program|Tokyo Arts and Space|TOKAS-Emerging)",
+          "value": true
+        }
+      }
+    },
+    "https://www.tokyoartsandspace.jp/en/archive/application/2026/20260219-316.html": {
+      "schedule": {
+        "closed": {
+          "pattern": "\\bClosed\\s+(?:Curator Residency Program|International Creator Residency Program|Research Residency Program|Tokyo Arts and Space|TOKAS-Emerging)",
+          "value": true
+        }
+      }
+    },
+    "https://www.tokyoartsandspace.jp/en/archive/application/2026/20260616-329.html": {
+      "schedule": {
+        "closed": {
+          "pattern": "\\bClosed\\s+(?:Curator Residency Program|International Creator Residency Program|Research Residency Program|Tokyo Arts and Space|TOKAS-Emerging)",
+          "value": true
+        }
+      }
+    },
+    "https://www.kac.or.jp/en/news/20250515/": {
+      "schedule": {
+        "closed": {
+          "pattern": "this open call has been closed",
+          "value": true
+        }
+      }
+    },
+    "https://kiruna.se/2029": {
+      "require_text": "(?:call for (?:artistic projects|early ideas)|ansökan om konstnärliga projekt)"
+    }
+  }
+}

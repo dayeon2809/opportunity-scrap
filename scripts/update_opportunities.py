@@ -2,71 +2,147 @@ import argparse
 import importlib
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from core.config import OPENAI_API_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL
 from core.dedupe import dedupe_run
+from core.global_pipeline import run_global
+from core.global_store import finish_source, init_global, source_states
 from core.normalize import normalize_opportunity
 from core.sqlite_store import save_rows
 from core.supabase_sync import sync_rows
-from core.validate import validate_opportunity
+from core.validate import domestic_instant, validate_opportunity
+from crawlers.global_sources import registry
 
-SOURCES = ("artnuri", "artmore")
+DOMESTIC_SOURCES = (
+    {"id": "artnuri", "name": "아트누리", "url": "https://www.artnuri.or.kr/crawler/info/search.do?key=2301170002"},
+    {"id": "artmore", "name": "아트모아", "url": "https://artmore.kr/sub/recruit/search_list.do"},
+)
+SOURCES = tuple(source["id"] for source in DOMESTIC_SOURCES)
 
 
-def run_source(source: str, args) -> dict:
+def run_source(source, args):
     module = importlib.import_module(f"crawlers.{source}")
     raw_rows = module.fetch_opportunities(max_pages=args.max_pages, max_items=args.limit, delay=args.delay)
     normalized, raw_by_key, errors_by_key = [], {}, {}
     for raw in raw_rows:
         row = normalize_opportunity(raw)
         key = (row["source"], row["external_id"])
-        raw_by_key[key] = raw
-        errors_by_key[key] = validate_opportunity(row)
+        if key not in raw_by_key:
+            raw_by_key[key] = raw
+            errors_by_key[key] = validate_opportunity(row)
         normalized.append(row)
     normalized = dedupe_run(normalized)
     save_rows(normalized, raw_by_key, errors_by_key)
     valid = [row for row in normalized if not errors_by_key[(row["source"], row["external_id"])]]
-    sync = sync_rows(valid, dry_run=not args.apply)
+    now = datetime.now(timezone.utc)
     return {
-        "source": source,
-        "fetched": len(raw_rows),
-        "normalized": len(normalized),
-        "valid": len(valid),
+        "source": source, "fetched": len(raw_rows), "normalized": len(normalized), "valid": len(valid),
+        "active": sum(domestic_instant(row["deadline"]) > now for row in valid),
         "held_for_review": len(normalized) - len(valid),
         "validation_errors": [
             {"external_id": row["external_id"], "reasons": errors_by_key[(row["source"], row["external_id"])]}
             for row in normalized if errors_by_key[(row["source"], row["external_id"])]
         ],
-        "supabase": sync,
+        "supabase": sync_rows(valid, dry_run=not args.apply),
     }
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Crawl opportunity sources and safely synchronize reviewed drafts.")
-    parser.add_argument("--source", choices=(*SOURCES, "all"), default="all")
+    entries = registry()
+    parser = argparse.ArgumentParser(description="Collect domestic and international arts opportunities.")
+    parser.add_argument("--source", choices=("all", "domestic", "global", *SOURCES, *entries), default="all")
+    parser.add_argument("--country", type=str.upper, help="Filter sources by two-letter country code.")
     parser.add_argument("--max-pages", type=int, default=1)
-    parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--limit", type=int, default=20, help="Maximum details per source.")
     parser.add_argument("--delay", type=float, default=0.8)
-    parser.add_argument("--apply", action="store_true", help="Write valid rows to Supabase as draft/needs_review.")
+    parser.add_argument("--workers", type=int, default=4, help="Concurrent independent global sources.")
+    parser.add_argument("--apply", action="store_true", help="Write validated domestic rows to the legacy POPOK table.")
+    parser.add_argument("--dry-run", action="store_true", help="Use SQLite and report planned database changes (default).")
+    parser.add_argument("--status-only", action="store_true", help="Recompute known global statuses without scraping.")
+    parser.add_argument("--retry-failed", action="store_true", help="Only rerun sources that previously failed.")
+    parser.add_argument("--enrich", action="store_true", help="Translate and extract facts with the configured OpenAI key.")
+    parser.add_argument("--enrichment-limit", type=int, default=50, help="Cap new OpenAI requests for this run.")
+    parser.add_argument("--list-sources", action="store_true", help="Print the registry and recent source health.")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if not 1 <= args.max_pages <= 20 or not 1 <= args.limit <= 200 or args.delay < 0.2:
-        parser.error("Safety limits: max-pages 1..20, limit 1..200, delay >= 0.2")
-    sources = SOURCES if args.source == "all" else (args.source,)
+    if (not 1 <= args.max_pages <= 20 or not 1 <= args.limit <= 200 or not 0.2 <= args.delay <= 60
+            or not 1 <= args.workers <= 8 or not 0 <= args.enrichment_limit <= 1000):
+        parser.error("Invalid page, item, worker, delay or enrichment limit.")
+    if args.apply and args.dry_run:
+        parser.error("--apply and --dry-run are mutually exclusive.")
+    if args.apply and not (
+        args.source in ("all", "domestic", *SOURCES) and args.country in (None, "KR") and not args.status_only
+    ):
+        parser.error("The POPOK opportunities table only accepts legacy sources. Use export_global.py for the global staging plan.")
+    if args.apply and not (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY):
+        parser.error("--apply requires Supabase credentials.")
+    if args.enrich and not OPENAI_API_KEY:
+        parser.error("--enrich requires OPENAI_API_KEY.")
+    if args.country and (len(args.country) != 2 or not args.country.isascii() or not args.country.isalpha()):
+        parser.error("--country must be a two-letter country code.")
+    init_global()
+    health = source_states()
+    if args.list_sources:
+        domestic_registry = [
+            {**entry, "country": "KR", "region": "Asia", "method": "html_list",
+             "enabled": True, "verification": "collected", "priority": 1, "genres": []}
+            for entry in DOMESTIC_SOURCES
+        ]
+        listing = [
+            {**entry, "health": health.get(entry["id"])}
+            for entry in [*domestic_registry, *entries.values()]
+            if not args.country or entry["country"] == args.country
+        ]
+        print(json.dumps(listing, ensure_ascii=False, indent=2))
+        return
+    if args.source in entries and not entries[args.source]["enabled"]:
+        parser.error("The selected source is disabled. See --list-sources for its verification state.")
+
+    domestic = args.source in ("all", "domestic", *SOURCES) and args.country in (None, "KR")
+    sources = (args.source,) if args.source in SOURCES else SOURCES
     reports = []
-    for source in sources:
-        try:
-            reports.append(run_source(source, args))
-        except Exception as error:
-            reports.append({"source": source, "error": f"{type(error).__name__}: {error}"})
-    print(json.dumps({"mode": "apply" if args.apply else "dry-run", "reports": reports}, ensure_ascii=False, indent=2))
-    if any("error" in report for report in reports):
+    if domestic and not args.status_only:
+        for source in sources:
+            if args.retry_failed and not health.get(source, {}).get("consecutive_failures"):
+                continue
+            try:
+                report = run_source(source, args)
+                reports.append(report)
+                outcome = "collected" if report["fetched"] else "failed"
+                finish_source(source, outcome, report["fetched"], "no domestic rows matched" if outcome == "failed" else None)
+                if outcome == "failed":
+                    report["error"] = "no domestic rows matched"
+            except Exception as error:
+                problem = f"{type(error).__name__}: {error}"
+                finish_source(source, "failed", error=problem)
+                reports.append({"source": source, "error": problem})
+
+    selected = sorted(
+        (entry for key, entry in entries.items() if entry["enabled"] and args.source in ("all", "global", key)
+         and (not args.country or args.country == entry["country"])
+         and (not args.retry_failed or health.get(key, {}).get("consecutive_failures"))),
+        key=lambda entry: (entry["priority"], entry["id"]),
+    )
+    report = {"mode": "apply" if args.apply else "dry-run", "reports": reports}
+    if args.source in ("all", "global", *entries):
+        report["global"] = run_global(selected, entries, args)
+    payload = json.dumps(report, ensure_ascii=False, indent=2)
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(payload + "\n", encoding="utf-8")
+    print(payload)
+    global_result = report.get("global", {})
+    if (any("error" in item or item.get("supabase", {}).get("conflicts") for item in reports)
+            or any(item["outcome"] in {"failed", "partial"} for item in global_result.get("sources", []))
+            or global_result.get("supabase", {}).get("error") or global_result.get("supabase", {}).get("conflicts")):
         raise SystemExit(1)
 
 
 if __name__ == "__main__":
     main()
-

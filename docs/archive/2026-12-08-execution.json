@@ -1,0 +1,134 @@
+{
+  "date_kst": "2026-12-08",
+  "implementation_commit": "183ec3c943da1a47825b0c85f019ab3db5506553",
+  "baseline_reaudit": {
+    "reviewed": 79,
+    "official": {
+      "verified": 59,
+      "not_found": 17,
+      "unverified": 2,
+      "restricted": 1
+    },
+    "status": {
+      "closed": 10,
+      "open": 19,
+      "unknown": 36,
+      "closing_soon": 10,
+      "rolling": 1,
+      "upcoming": 3
+    },
+    "application": {
+      "not_found": 34,
+      "restricted": 12,
+      "reachable": 12,
+      "form_download": 1,
+      "not_verifiable": 20
+    },
+    "active_official": 30,
+    "active_reachable_application": 9,
+    "active_korea_eligibility": {
+      "unknown": 16,
+      "eligible": 10,
+      "ineligible": 2,
+      "conditional": 2
+    },
+    "active_work_submission": 9,
+    "active_support": {
+      "airfare_support": 0,
+      "travel_support": 1,
+      "accommodation_support": 6,
+      "performance_fee": 0
+    }
+  },
+  "final_audit": {
+    "reviewed": 88,
+    "official": {
+      "verified": 68,
+      "not_found": 17,
+      "unverified": 2,
+      "restricted": 1
+    },
+    "status": {
+      "closed": 16,
+      "open": 25,
+      "unknown": 30,
+      "closing_soon": 13,
+      "rolling": 1,
+      "upcoming": 3
+    },
+    "application": {
+      "not_found": 34,
+      "email_in_official_call": 1,
+      "restricted": 16,
+      "reachable": 14,
+      "stated_on_official_page": 1,
+      "unavailable": 1,
+      "form_download": 1,
+      "not_verifiable": 20
+    },
+    "active_official": 39,
+    "active_reachable_application": 11,
+    "active_korea_eligibility": {
+      "unknown": 21,
+      "eligible": 13,
+      "ineligible": 2,
+      "conditional": 3
+    },
+    "active_work_submission": 15,
+    "active_support": {
+      "airfare_support": 0,
+      "travel_support": 3,
+      "accommodation_support": 9,
+      "performance_fee": 1
+    }
+  },
+  "sqlite": {
+    "domestic_source_rows": 20,
+    "international_source_rows": 91
+  },
+  "new_official_sources_collected": 10,
+  "official_unique_export": 65,
+  "active_official_unique": 37,
+  "active_type": {
+    "award": 3,
+    "residency": 15,
+    "coproduction": 1,
+    "grant": 7,
+    "media_call": 3,
+    "showcase": 1,
+    "performance_call": 3,
+    "festival_call": 4
+  },
+  "active_korea": {
+    "unknown": 21,
+    "eligible": 12,
+    "ineligible": 2,
+    "conditional": 2
+  },
+  "active_work": 14,
+  "active_support": {
+    "travel_support": 3,
+    "airfare_support": 0,
+    "accommodation_support": 9,
+    "performance_fee": 1
+  },
+  "active_application": {
+    "not_found": 10,
+    "email_in_official_call": 1,
+    "restricted": 15,
+    "reachable": 9,
+    "stated_on_official_page": 1,
+    "unavailable": 1
+  },
+  "staging_dry_run": {
+    "insert": 65
+  },
+  "verification": {
+    "python_tests_passed": 22,
+    "isolated_postgres_batch_rows": 65,
+    "isolated_postgres_replay_inserts": 0,
+    "legacy_rows_preserved": true,
+    "workflow_lint": "passed",
+    "production_writes": 0
+  }
+}

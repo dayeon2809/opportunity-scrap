@@ -6,7 +6,7 @@ MUTABLE_COLUMNS = (
     "source_url", "canonical_source_url", "original_publisher_url", "title", "normalized_title",
     "organization", "normalized_organization", "opportunity_type", "target_audience", "art_genres",
     "region", "summary", "description", "application_method", "application_url", "contact",
-    "thumbnail_url", "published_at", "application_start_at", "deadline", "last_scraped_at", "raw_data",
+    "thumbnail_url", "published_at", "application_start_at", "deadline", "raw_data",
 )
 
 
@@ -25,14 +25,43 @@ def _payload(row: dict) -> dict:
     }
 
 
+def _comparable(key, value):
+    if key == "raw_data" and value:
+        return {name: item for name, item in value.items() if name != "scraped_at"}
+    if key in {"published_at", "application_start_at", "deadline"} and value:
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except (ValueError, AttributeError):
+            pass
+    return value
+
+
+def _existing_rows(client, rows, columns):
+    ids_by_source = {}
+    for row in rows:
+        ids_by_source.setdefault(row["source"], []).append(row["external_id"])
+    existing = {}
+    select = ",".join(("source", "external_id", "last_scraped_at", *columns))
+    for source, ids in ids_by_source.items():
+        for offset in range(0, len(ids), 75):
+            records = (client.table(SUPABASE_TABLE).select(select)
+                       .eq("source", source).in_("external_id", ids[offset:offset + 75]).execute().data or [])
+            existing.update({(row["source"], row["external_id"]): row for row in records})
+    return existing
+
+
 def sync_rows(rows: list[dict], dry_run=True) -> dict:
+    if any("global_details" in row for row in rows):
+        raise ValueError("Global opportunities must use the staging batch contract.")
     if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
         return {"configured": False, "dry_run": dry_run, "new": len(rows), "updated": 0, "unchanged": 0}
+    if not rows:
+        return {"configured": True, "dry_run": dry_run, "new": 0, "updated": 0, "unchanged": 0}
     from supabase import create_client
 
     client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
-    response = client.table(SUPABASE_TABLE).select("*").execute()
-    existing = {(row.get("source"), row.get("external_id")): row for row in response.data or []}
+    columns = MUTABLE_COLUMNS
+    existing = _existing_rows(client, rows, columns)
     new_rows, updates, unchanged = [], [], 0
     for row in rows:
         payload = _payload(row)
@@ -40,15 +69,22 @@ def sync_rows(rows: list[dict], dry_run=True) -> dict:
         if current is None:
             new_rows.append(payload)
             continue
-        changed = {key: payload[key] for key in MUTABLE_COLUMNS if payload.get(key) != current.get(key)}
+        changed = {
+            key: payload[key] for key in columns
+            if _comparable(key, payload.get(key)) != _comparable(key, current.get(key))
+        }
         if changed:
             changed["last_scraped_at"] = payload["last_scraped_at"]
-            updates.append((row["source"], row["external_id"], changed))
+            updates.append((row["source"], row["external_id"], current.get("last_scraped_at"), changed))
         else:
             unchanged += 1
+    conflicts = 0
     if not dry_run:
-        if new_rows:
-            client.table(SUPABASE_TABLE).insert(new_rows).execute()
-        for source, external_id, changes in updates:
-            client.table(SUPABASE_TABLE).update(changes).eq("source", source).eq("external_id", external_id).execute()
-    return {"configured": True, "dry_run": dry_run, "new": len(new_rows), "updated": len(updates), "unchanged": unchanged}
+        for offset in range(0, len(new_rows), 100):
+            client.table(SUPABASE_TABLE).insert(new_rows[offset:offset + 100]).execute()
+        for source, external_id, previous, changes in updates:
+            query = client.table(SUPABASE_TABLE).update(changes).eq("source", source).eq("external_id", external_id)
+            query = query.eq("last_scraped_at", previous) if previous else query.is_("last_scraped_at", "null")
+            if not query.execute().data:
+                conflicts += 1
+    return {"configured": True, "dry_run": dry_run, "new": len(new_rows), "updated": len(updates), "unchanged": unchanged, "conflicts": conflicts}

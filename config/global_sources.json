@@ -1,0 +1,2041 @@
+[
+  {
+    "id": "otm",
+    "country": "BE",
+    "region": "Europe",
+    "name": "On the Move",
+    "url": "https://on-the-move.org/news/deadlines",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Deadlines | On the Move"
+    },
+    "method": "html_list",
+    "detail_path": "^/news/[^/]+$",
+    "detail_links": ".view-deadline-blocks a.lit[href]",
+    "exclude_path": "/news/(deadlines|all|latest|open-calls)$",
+    "official": false,
+    "default_type": null,
+    "policy_note": "Public discovery only. Production writes require a reachable organizer publication.",
+    "verified_date": "2026-12-07",
+    "verified_samples": 12
+  },
+  {
+    "id": "resartis",
+    "country": "AU",
+    "region": "Oceania",
+    "name": "Res Artis",
+    "url": "https://resartis.org/open-calls/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Open Calls – Res Artis"
+    },
+    "method": "html_list",
+    "detail_path": "^/open-call/[^/]+/?$",
+    "detail_links": "article.type-open_call a[href]",
+    "official": false,
+    "default_type": "residency",
+    "policy_note": "Public discovery only. Production writes require a reachable organizer publication.",
+    "verified_date": "2026-12-07",
+    "verified_samples": 12
+  },
+  {
+    "id": "transartists",
+    "country": "NL",
+    "region": "Europe",
+    "name": "DutchCulture TransArtists",
+    "url": "https://www.transartists.org/en/transartists-calls",
+    "enabled": false,
+    "verification": "policy_restricted",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Open Calls"
+    },
+    "method": "html_list",
+    "detail_path": "^/en/news/[^/]+/?$",
+    "detail_links": ".view-news h2 a[href*=\"/en/news/\"]",
+    "official": false,
+    "default_type": "residency",
+    "policy_url": "https://www.transartists.org/en/colophon-ta",
+    "policy_note": "Reuse restricted. Excluded from routine collection and storage pending permission."
+  },
+  {
+    "id": "artconnect",
+    "country": "DE",
+    "region": "Europe",
+    "name": "ArtConnect",
+    "url": "https://www.artconnect.com/opportunities",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Top Artist Opportunities for 2026 | ArtConnect",
+      "terms": {
+        "Terms and conditions": "https://www.magazine.artconnect.com/terms"
+      }
+    }
+  },
+  {
+    "id": "artrabbit",
+    "country": "GB",
+    "region": "Europe",
+    "name": "ArtRabbit",
+    "url": "https://www.artrabbit.com/artist-opportunities",
+    "enabled": false,
+    "verification": "policy_restricted",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Artist Opportunities"
+    },
+    "method": "html_list",
+    "detail_path": "^/artist-opportunities/\\d{4}/[^/]+/[^/]+/?$",
+    "official": false,
+    "policy_note": "Website terms restrict business and commercial use. Excluded from routine collection.",
+    "policy_url": "https://www.artrabbit.com/about/terms"
+  },
+  {
+    "id": "eflux",
+    "country": "US",
+    "region": "North America",
+    "name": "e-flux",
+    "url": "https://www.e-flux.com/announcements",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Announcements - e-flux"
+    }
+  },
+  {
+    "id": "ietm",
+    "country": "BE",
+    "region": "Europe",
+    "name": "IETM",
+    "url": "https://www.ietm.org/en/opportunities",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "error": "ReadTimeout"
+    }
+  },
+  {
+    "id": "aerowaves",
+    "country": "GB",
+    "region": "Europe",
+    "name": "Aerowaves",
+    "url": "https://aerowaves.org/artists/how-to-apply/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "genres": [
+      "dance"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "How to Apply - Aerowaves"
+    },
+    "method": "html_detail",
+    "default_type": "showcase",
+    "title": "Aerowaves Twenty",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "iti",
+    "country": "FR",
+    "region": "Europe",
+    "name": "International Theatre Institute",
+    "url": "https://www.iti-worldwide.org/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "International Theatre Institute ITI"
+    }
+  },
+  {
+    "id": "assitej",
+    "country": "DK",
+    "region": "Europe",
+    "name": "ASSITEJ International",
+    "url": "https://assitej-international.org/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "404",
+      "http": 200,
+      "title": "Home Page - ASSITEJ International",
+      "terms": {
+        "Terms Of Use": "https://assitej-international.org/terms-of-use"
+      }
+    }
+  },
+  {
+    "id": "cme",
+    "country": "BE",
+    "region": "Europe",
+    "name": "Culture Moves Europe",
+    "url": "https://culture.ec.europa.eu/culture-moves-europe",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 404,
+      "final": "https://culture.ec.europa.eu/creative-europe/creative-europe-culture/culture-moves-europe"
+    }
+  },
+  {
+    "id": "creative_europe",
+    "country": "BE",
+    "region": "Europe",
+    "name": "Creative Europe",
+    "url": "https://culture.ec.europa.eu/creative-europe/calls",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 404
+    }
+  },
+  {
+    "id": "efa",
+    "country": "BE",
+    "region": "Europe",
+    "name": "European Festivals Association",
+    "url": "https://www.efa-aef.eu/en/news/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://www.european-festivals.eu/news/",
+      "title": "News - European Festivals Association"
+    },
+    "method": "html_list",
+    "detail_path": "^/news/[^/]*(call-for|open-call)[^/]*$",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "pact",
+    "country": "DE",
+    "region": "Europe",
+    "name": "PACT Zollverein",
+    "url": "https://www.pact-zollverein.de/en/artists-centre/residencies",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "dance",
+      "performance"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://www.pact-zollverein.de/en/fields-of-work/kuenstlerinnenhaus/residenzen",
+      "title": "Residenzen – PACT Zollverein"
+    },
+    "method": "html_detail",
+    "default_type": "residency",
+    "city": "Essen",
+    "empty_pattern": "(?:next open call|aktuell kein|derzeit keine|nächste open call|keine aktuelle)",
+    "title": "PACT Zollverein Residenzen",
+    "host_country": "DE",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "impulstanz",
+    "country": "AT",
+    "region": "Europe",
+    "name": "ImPulsTanz",
+    "url": "https://www.lifelongburning.eu/danceweb/application-information",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "dance"
+    ],
+    "probe": {
+      "robots": "404",
+      "http": 200,
+      "title": "Application Information - Life Long Burning"
+    },
+    "method": "html_detail",
+    "default_type": "education",
+    "city": "Vienna",
+    "host_country": "AT",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "tanz_im_august",
+    "country": "DE",
+    "region": "Europe",
+    "name": "Tanz im August",
+    "url": "https://www.tanzimaugust.de/en/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "404",
+      "http": 200,
+      "title": "Tanz im August | International Festival Berlin"
+    }
+  },
+  {
+    "id": "julidans",
+    "country": "NL",
+    "region": "Europe",
+    "name": "Julidans",
+    "url": "https://julidans.nl/en/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://julidans.nl/en",
+      "title": "Julidans | International dance festival in Amsterdam | Julidans",
+      "terms": {
+        "Terms and Conditions": "https://julidans.nl/en/legal/terms-and-conditions"
+      }
+    }
+  },
+  {
+    "id": "spring_forward",
+    "country": "GB",
+    "region": "Europe",
+    "name": "Spring Forward",
+    "url": "https://aerowaves.org/spring-forward/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://aerowaves.org/spring-forward-festival/",
+      "title": "Spring Forward Festival - Aerowaves"
+    }
+  },
+  {
+    "id": "edfringe",
+    "country": "GB",
+    "region": "Europe",
+    "name": "Edinburgh Festival Fringe",
+    "url": "https://www.edfringe.com/for-artists-and-industry/artists-handbook/register-your-show/how-to-register-your-fringe-show/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [
+      "theatre",
+      "performance"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://www.edfringe.com/about/news-and-blogs/welcome-to-the-new-edfringecom/",
+      "title": "Welcome to the new edfringe.com | Edinburgh Festival Fringe",
+      "terms": {
+        "Legal information": "https://www.edfringe.com/about/about-the-fringe-society/legal-information/"
+      }
+    },
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "city": "Edinburgh",
+    "title": "Edinburgh Festival Fringe Show Registration",
+    "host_country": "GB",
+    "verification_note": "공식 등록 안내는 확인했습니다. 실수집 검증에 포함할 개별 공고 파서는 준비 중입니다."
+  },
+  {
+    "id": "edn",
+    "country": "ES",
+    "region": "Europe",
+    "name": "European Dance Development Network",
+    "url": "https://www.ednetwork.eu/news",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "News | European Dance Development Network"
+    }
+  },
+  {
+    "id": "emap",
+    "country": "DE",
+    "region": "Europe",
+    "name": "European Media Art Platform",
+    "url": "https://ars.electronica.art/europe/en/emap/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "media_arts",
+      "art_technology"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://call.emare.eu/",
+      "title": "European Media Art Platform (EMAP) Residencies | European Media Art Platform"
+    },
+    "method": "html_detail",
+    "default_type": "residency",
+    "title": "European Media Art Platform (EMAP) Residencies",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "ars",
+    "country": "AT",
+    "region": "Europe",
+    "name": "Ars Electronica",
+    "url": "https://ars.electronica.art/news/en/opencalls/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "media_arts",
+      "art_technology"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Open Calls – Ars Electronica",
+      "terms": {
+        "Imprint / Copyright": "https://ars.electronica.art/about/en/imprint"
+      }
+    },
+    "method": "html_list",
+    "detail_path": "^/(prix/en/?|createyourworld/en/prix/?)$",
+    "default_type": "award",
+    "verified_date": "2026-12-07",
+    "verified_samples": 2
+  },
+  {
+    "id": "starts",
+    "country": "BE",
+    "region": "Europe",
+    "name": "S+T+ARTS",
+    "url": "https://starts.eu/opportunities/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 404
+    }
+  },
+  {
+    "id": "labecque",
+    "country": "CH",
+    "region": "Europe",
+    "name": "La Becque",
+    "url": "https://www.labecque.ch/en/residency/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 404,
+      "final": "https://www.labecque.ch/en/open-call/"
+    }
+  },
+  {
+    "id": "frankfurt_lab",
+    "country": "DE",
+    "region": "Europe",
+    "name": "Frankfurt LAB",
+    "url": "https://frankfurt-lab.de/wp-content/uploads/2026/10/Open-Call_Frankfurt-Moves_EN_2027.pdf",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "performance"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "PDF"
+    },
+    "method": "pdf",
+    "title": "Frankfurt Moves! Residency for International Performing Artists 2027",
+    "default_type": "residency",
+    "city": "Frankfurt",
+    "language": "en",
+    "host_country": "DE",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "tanzfaktur",
+    "country": "DE",
+    "region": "Europe",
+    "name": "TanzFaktur",
+    "url": "https://tanzfaktur.eu/en/produzieren/",
+    "enabled": false,
+    "verification": "adapter_failed",
+    "priority": 0,
+    "genres": [],
+    "probe": {
+      "robots": "404",
+      "http": 200
+    },
+    "method": "html_detail",
+    "default_type": "coproduction",
+    "city": "Cologne",
+    "verification_note": "HTTP 200 응답에서 추출 가능한 공고 본문을 찾지 못했습니다."
+  },
+  {
+    "id": "zkm",
+    "country": "DE",
+    "region": "Europe",
+    "name": "ZKM",
+    "url": "https://zkm.de/en/open-calls",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "media_arts",
+      "visual_arts"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Open Calls | ZKM"
+    },
+    "method": "html_list",
+    "detail_path": "^/en/(open-call-|call-for-entries)[^/]+/?$",
+    "city": "Karlsruhe",
+    "verified_date": "2026-12-07",
+    "verified_samples": 2
+  },
+  {
+    "id": "camargo",
+    "country": "FR",
+    "region": "Europe",
+    "name": "Camargo Foundation",
+    "url": "https://camargofoundation.org/programs/camargo-fellowship/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Fondation Camargo"
+    }
+  },
+  {
+    "id": "citedesarts",
+    "country": "FR",
+    "region": "Europe",
+    "name": "Cité internationale des arts",
+    "url": "https://www.citedesartsparis.net/en/open-calls",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://www.citeinternationaledesarts.fr/en/open-calls/",
+      "title": "Open calls – Cité internationale des arts"
+    }
+  },
+  {
+    "id": "onassis",
+    "country": "GR",
+    "region": "Europe",
+    "name": "Onassis Stegi",
+    "url": "https://www.onassis.org/open-calls",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 403
+    }
+  },
+  {
+    "id": "kone",
+    "country": "FI",
+    "region": "Europe",
+    "name": "Kone Foundation Saari Residence",
+    "url": "https://koneensaatio.fi/en/saari-residence/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 404,
+      "final": "https://koneensaatio.fi/en/saari-residence/applicants/"
+    }
+  },
+  {
+    "id": "nordic",
+    "country": "FI",
+    "region": "Europe",
+    "name": "Nordic Culture Point",
+    "url": "https://www.nkk.org/en/grants/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 404
+    }
+  },
+  {
+    "id": "helsinki",
+    "country": "FI",
+    "region": "Europe",
+    "name": "HIAP",
+    "url": "https://www.hiap.fi/open-calls/",
+    "enabled": true,
+    "verification": "empty",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Open Calls | HIAP"
+    },
+    "method": "html_list",
+    "detail_path": "^/open-call/[^/]+/?$",
+    "empty_pattern": "(no (active|current|open)|no open calls|currently no|no calls)",
+    "verified_date": "2026-12-07",
+    "verified_samples": 0
+  },
+  {
+    "id": "nac",
+    "country": "SG",
+    "region": "Asia",
+    "name": "National Arts Council Singapore",
+    "url": "https://www.nac.gov.sg/support/funding-and-schemes",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 404,
+      "final": "https://www.nac.gov.sg/support/funding-and-schemes/"
+    }
+  },
+  {
+    "id": "esplanade",
+    "country": "SG",
+    "region": "Asia",
+    "name": "Esplanade",
+    "url": "https://www.esplanade.com/learn/creative-development/mentorships-and-artist-development/artist-development-platforms/contemporary-performing-arts-research-residency",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "performance",
+      "arts_research"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 404,
+      "final": "https://www.esplanade.com/get-involved/for-artists"
+    },
+    "method": "html_detail",
+    "default_type": "residency",
+    "city": "Singapore",
+    "body_selector": "main",
+    "host_country": "SG",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "sifa",
+    "country": "SG",
+    "region": "Asia",
+    "name": "Singapore International Festival of Arts",
+    "url": "https://sifa.sg/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Singapore International Festival of Arts"
+    }
+  },
+  {
+    "id": "japan_foundation",
+    "country": "JP",
+    "region": "Asia",
+    "name": "Japan Foundation",
+    "url": "https://www.jpf.go.jp/e/program/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 0,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "The Japan Foundation - Program Guidelines"
+    },
+    "method": "html_list",
+    "default_type": "grant",
+    "detail_path": "^/e/program/list\\.html$|^/e/program/[^/]+\\.html$",
+    "detail_links": "main a[href]",
+    "exclude_path": "/index\\.html$",
+    "verification_note": "일반 안내에서 프로그램 단위 공고를 안정적으로 분리하지 못했습니다."
+  },
+  {
+    "id": "ypam",
+    "country": "JP",
+    "region": "Asia",
+    "name": "Yokohama International Performing Arts Meeting",
+    "url": "https://ypam.jp/en/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "404",
+      "http": 404
+    }
+  },
+  {
+    "id": "tokyo_festival",
+    "country": "JP",
+    "region": "Asia",
+    "name": "Tokyo Festival",
+    "url": "https://tokyofestival.jp/en/ocp",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Open Call Programs | Tokyo Festival"
+    }
+  },
+  {
+    "id": "hkadc",
+    "country": "HK",
+    "region": "Asia",
+    "name": "Hong Kong Arts Development Council",
+    "url": "https://www.hkadc.org.hk/en/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Hong Kong Arts Development Council 香港藝術發展局"
+    }
+  },
+  {
+    "id": "westk",
+    "country": "HK",
+    "region": "Asia",
+    "name": "West Kowloon Cultural District",
+    "url": "https://www.westk.hk/en",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "404",
+      "http": 403
+    }
+  },
+  {
+    "id": "bipam",
+    "country": "TH",
+    "region": "Asia",
+    "name": "Bangkok International Performing Arts Meeting",
+    "url": "https://www.bipam.org/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "BIPAM | Bangkok International Performing Arts Meeting"
+    }
+  },
+  {
+    "id": "clab",
+    "country": "TW",
+    "region": "Asia",
+    "name": "Taiwan Contemporary Culture Lab",
+    "url": "https://clab.org.tw/en/",
+    "enabled": false,
+    "verification": "adapter_failed",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://clab.org.tw/en",
+      "title": "Taiwan Contemporary Culture Lab | 臺灣當代文化實驗場"
+    },
+    "method": "html_list",
+    "detail_path": "/[^/]*(open-call|open_call)[^/]*",
+    "empty_pattern": "no open calls",
+    "verification_note": "접근은 가능했으나 목록에서 공고 상세 링크를 찾지 못했습니다."
+  },
+  {
+    "id": "arcus",
+    "country": "JP",
+    "region": "Asia",
+    "name": "ARCUS Project",
+    "url": "https://www.arcus-project.com/en/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 404,
+      "final": "https://www.arcus-project.com/en/residence/"
+    }
+  },
+  {
+    "id": "tokas",
+    "country": "JP",
+    "region": "Asia",
+    "name": "Tokyo Arts and Space",
+    "url": "https://www.tokyoartsandspace.jp/en/archive/application/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "visual_arts",
+      "interdisciplinary"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "2026 ｜ Open Call ｜ Archives ｜ Tokyo Arts and Space"
+    },
+    "method": "html_list",
+    "detail_path": "^/en/archive/application/\\d{4}/[^/]+\\.html$",
+    "default_type": "residency",
+    "city": "Tokyo",
+    "exclude_path": "/index\\.html$",
+    "body_selector": "#main, .main, #content, main",
+    "host_country": "JP",
+    "verified_date": "2026-12-07",
+    "verified_samples": 5
+  },
+  {
+    "id": "kyoto_art_center",
+    "country": "JP",
+    "region": "Asia",
+    "name": "Kyoto Art Center",
+    "url": "https://www.kac.or.jp/en/open_call/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "traditional_arts",
+      "performance"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://www.kac.or.jp/en/",
+      "title": "KYOTO ART CENTER"
+    },
+    "method": "html_list",
+    "detail_path": "^/en/open_call/[^/]+/?$|^/en/news/[^/]+/?$",
+    "detail_links": "main a[href]",
+    "empty_pattern": "no (?:current|open) calls",
+    "city": "Kyoto",
+    "title_selector": "h1, main h2",
+    "body_selector": "article, main",
+    "host_country": "JP",
+    "verified_date": "2026-12-07",
+    "verified_samples": 4
+  },
+  {
+    "id": "air_fukuoka",
+    "country": "JP",
+    "region": "Asia",
+    "name": "Fukuoka Asian Art Museum",
+    "url": "https://faam.city.fukuoka.lg.jp/en/residence/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Artists and Researchers | Residence Program | Fukuoka Asian Art Museum"
+    },
+    "method": "html_detail",
+    "default_type": "residency",
+    "city": "Fukuoka",
+    "host_country": "JP",
+    "verification_note": "레지던시 소개와 참가자 목록을 확인했습니다. 신규 모집 상세가 분리되어 있지 않습니다."
+  },
+  {
+    "id": "creative_au",
+    "country": "AU",
+    "region": "Oceania",
+    "name": "Creative Australia",
+    "url": "https://www.creative.gov.au/investments-opportunities",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Find grants & opportunities | Creative Australia",
+      "terms": {
+        "Terms and conditions": "https://www.creative.gov.au/about-us/corporate-documents/our-policies/terms-and-conditions"
+      }
+    },
+    "method": "html_list",
+    "detail_path": "^/investments-opportunities/[^/]+$",
+    "detail_links": "main article h2 a, main article h3 a, main article a[href]",
+    "exclude_path": "/(application-process|awarded-grants|webinars|current-opportunities|grant-assessment|manage-your-grant|who-can-apply|assessment|faq)$",
+    "default_type": "grant",
+    "verified_date": "2026-12-07",
+    "verified_samples": 10
+  },
+  {
+    "id": "apam",
+    "country": "AU",
+    "region": "Oceania",
+    "name": "Australian Performing Arts Market",
+    "url": "https://apam.org.au/applications/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "genres": [
+      "performance",
+      "arts_producing"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://apam.org.au/",
+      "title": "APAM • Australian Performing Arts Market"
+    },
+    "method": "html_detail",
+    "default_type": "market",
+    "empty_pattern": "(?:more information.*(?:2027|soon)|applications (?:will open|are closed)|not yet open)",
+    "host_country": "AU",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "perth",
+    "country": "AU",
+    "region": "Oceania",
+    "name": "Perth Festival",
+    "url": "https://www.perthfestival.com.au/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Perth Festival | A Celebration of Perth Arts | Perth Festival"
+    }
+  },
+  {
+    "id": "asiatopa",
+    "country": "AU",
+    "region": "Oceania",
+    "name": "Asia TOPA",
+    "url": "https://www.asiatopa.com.au/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "429 blocked"
+    }
+  },
+  {
+    "id": "artshouse",
+    "country": "AU",
+    "region": "Oceania",
+    "name": "Arts House Melbourne",
+    "url": "https://www.artshouse.com.au/artist-opportunities/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "performance",
+      "interdisciplinary"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Arts House Programs - Artist Opportunities, Festivals & Projects Melbourne"
+    },
+    "method": "html_list",
+    "detail_path": "^/artist-opportunities/[^/]+/?$",
+    "default_type": "residency",
+    "city": "Melbourne",
+    "host_country": "AU",
+    "verified_date": "2026-12-07",
+    "verified_samples": 3
+  },
+  {
+    "id": "akf",
+    "country": "AU",
+    "region": "Oceania",
+    "name": "Australia-Korea Foundation",
+    "url": "https://www.dfat.gov.au/people-to-people/foundations-councils-institutes/australia-korea-foundation/grants",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "error": "ReadTimeout"
+    }
+  },
+  {
+    "id": "creative_nz",
+    "country": "NZ",
+    "region": "Oceania",
+    "name": "Creative New Zealand",
+    "url": "https://creativenz.govt.nz/funding-and-support",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Funding and support | Creative New Zealand",
+      "terms": {
+        "Terms and Conditions of Funding": "https://creativenz.govt.nz/funding-and-support/advice-and-support/before-you-apply/terms-and-conditions-of-funding",
+        "General copyright statement": "https://creativenz.govt.nz/copyright"
+      }
+    }
+  },
+  {
+    "id": "pica",
+    "country": "AU",
+    "region": "Oceania",
+    "name": "Perth Institute of Contemporary Arts",
+    "url": "https://pica.org.au/apply-international-residencies/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "error": "ReadTimeout"
+    }
+  },
+  {
+    "id": "wfac",
+    "country": "AU",
+    "region": "Oceania",
+    "name": "Walyalup Fremantle Arts Centre",
+    "url": "https://wfac.org.au/77134-2/",
+    "enabled": false,
+    "verification": "outside_scope",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "• Walyalup Fremantle Arts Centre"
+    },
+    "method": "html_detail",
+    "default_type": "residency",
+    "application_selector": "a[href*=\"form\"], a[href*=\"formstack\"]",
+    "title": "2027 Walyalup Fremantle Arts Centre & Incheon Art Platform Artist in Residence Reciprocal Exchange Application",
+    "host_country": "KR",
+    "host_region": "Asia",
+    "city": "Incheon",
+    "policy_note": "The program takes place in Incheon and is limited to Western Australia-based applicants."
+  },
+  {
+    "id": "asia_nz",
+    "country": "NZ",
+    "region": "Oceania",
+    "name": "Asia New Zealand Foundation",
+    "url": "https://www.asianz.org.nz/arts-experience-fund",
+    "enabled": false,
+    "verification": "adapter_failed",
+    "priority": 0,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://www.asianz.org.nz/arts",
+      "title": "Arts — Asia New Zealand",
+      "terms": {
+        "Terms of Use.": "https://www.asianz.org.nz/terms-of-use"
+      }
+    },
+    "method": "html_detail",
+    "default_type": "grant"
+  },
+  {
+    "id": "nyfa",
+    "country": "US",
+    "region": "North America",
+    "name": "New York Foundation for the Arts",
+    "url": "https://www.nyfa.org/opportunities/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 403
+    }
+  },
+  {
+    "id": "danceusa",
+    "country": "US",
+    "region": "North America",
+    "name": "Dance/USA",
+    "url": "https://www.danceusa.org/opportunities",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://www.danceusa.org/opportunitiesforfunding",
+      "title": "Funding Resources - Dance/USA"
+    }
+  },
+  {
+    "id": "npn",
+    "country": "US",
+    "region": "North America",
+    "name": "National Performance Network",
+    "url": "https://npnweb.org/programs/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Programs - National Performance Network"
+    }
+  },
+  {
+    "id": "banff",
+    "country": "CA",
+    "region": "North America",
+    "name": "Banff Centre",
+    "url": "https://www.banffcentre.ca/programs",
+    "enabled": false,
+    "verification": "policy_restricted",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Programs | Banff Centre",
+      "terms": {
+        "website terms and conditions of use": "https://www.banffcentre.ca/policies-procedures/website-terms-conditions"
+      }
+    },
+    "method": "html_list",
+    "detail_path": "^/node/\\d+/?$",
+    "detail_links": ".view-content a[href^=\"/node/\"], main a[href^=\"/node/\"]",
+    "city": "Banff",
+    "policy_url": "https://www.banffcentre.ca/policies-procedures/website-terms-conditions",
+    "policy_note": "Reuse restricted. Excluded from routine collection and storage pending permission."
+  },
+  {
+    "id": "jacob",
+    "country": "US",
+    "region": "North America",
+    "name": "Jacob’s Pillow",
+    "url": "https://www.jacobspillow.org/artist-programs/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 403
+    }
+  },
+  {
+    "id": "nea",
+    "country": "US",
+    "region": "North America",
+    "name": "National Endowment for the Arts",
+    "url": "https://www.arts.gov/grants",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "error": "SSLError"
+    }
+  },
+  {
+    "id": "cinars",
+    "country": "CA",
+    "region": "North America",
+    "name": "CINARS",
+    "url": "https://cinars.org/en/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 429
+    }
+  },
+  {
+    "id": "ispa",
+    "country": "US",
+    "region": "North America",
+    "name": "International Society for the Performing Arts",
+    "url": "https://www.ispa.org/page/pitch",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "genres": [
+      "performance"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://www.ispa.org/page/pnw_landing",
+      "title": "Pitch New Works - ISPA  International Society for the Performing Arts"
+    },
+    "method": "html_detail",
+    "default_type": "market",
+    "body_selector": "#PageContent, #SpContent_Container, #content, main",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "stamps",
+    "country": "US",
+    "region": "North America",
+    "name": "Stamps School of Art & Design",
+    "url": "https://stamps.umich.edu/exhibitions/roman-j-witt-residency",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 403
+    }
+  },
+  {
+    "id": "eyebeam",
+    "country": "US",
+    "region": "North America",
+    "name": "Eyebeam",
+    "url": "https://www.eyebeam.org/open-calls/",
+    "enabled": false,
+    "verification": "adapter_failed",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://eyebeam.org/open-calls/",
+      "title": "Eyebeam"
+    },
+    "method": "html_detail",
+    "default_type": "residency",
+    "verification_note": "HTTP 200 응답의 본문이 페이지 없음 안내였습니다."
+  },
+  {
+    "id": "sacatar",
+    "country": "BR",
+    "region": "Latin America",
+    "name": "Instituto Sacatar",
+    "url": "https://sacatar.org/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://sacatar.org/wp-content/uploads/2024/07/apply.jpg"
+    }
+  },
+  {
+    "id": "casawabi",
+    "country": "MX",
+    "region": "Latin America",
+    "name": "Fundación Casa Wabi",
+    "url": "https://casawabi.org/events/fundacion-casa-wabi-x-artreview-open-call-premio-de-residencia/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "visual_arts"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Fundación Casa Wabi x ArtReview Open-Call premio de residencia 2026-2027 – casawabi"
+    },
+    "method": "html_detail",
+    "default_type": "residency",
+    "host_country": "MX",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "mnwal",
+    "country": "CL",
+    "region": "Latin America",
+    "name": "Espacio MNWAL",
+    "url": "https://espaciomnwal.cl/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "error": "ConnectionError"
+    }
+  },
+  {
+    "id": "chela",
+    "country": "AR",
+    "region": "Latin America",
+    "name": "cheLA",
+    "url": "https://chela.org.ar/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "cheLA – Cultura, Comunidad, Tecnología"
+    }
+  },
+  {
+    "id": "funarte",
+    "country": "BR",
+    "region": "Latin America",
+    "name": "Funarte",
+    "url": "https://www.gov.br/funarte/pt-br/fomento",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 404,
+      "final": "https://www.gov.br/funarte/pt-br/editais-1"
+    }
+  },
+  {
+    "id": "prohelvetia_sa",
+    "country": "BR",
+    "region": "Latin America",
+    "name": "Pro Helvetia South America",
+    "url": "https://prohelvetia.ch/en/whats-on/?type=open-call",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "What's on - Pro Helvetia",
+      "terms": {
+        "Impressum": "https://prohelvetia.ch/en/impressum/"
+      }
+    }
+  },
+  {
+    "id": "gas",
+    "country": "NG",
+    "region": "Africa",
+    "name": "Guest Artists Space Foundation",
+    "url": "https://www.guestartistsspace.com/News/open-call-gas-international-research-and-creative-residency-open-call-2027-28",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "visual_arts",
+      "interdisciplinary"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://guestartistsspace.com/",
+      "title": "Home",
+      "terms": {
+        "Terms Of Use": "https://guestartistsspace.com/Terms-Policies/Terms-Conditions"
+      }
+    },
+    "method": "html_detail",
+    "default_type": "residency",
+    "body_selector": "main",
+    "city": "Lagos",
+    "host_country": "NG",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "tankwa",
+    "country": "ZA",
+    "region": "Africa",
+    "name": "Artist in Residence South Africa",
+    "url": "https://artistinresidence.co.za/wp-content/uploads/2026/11/2027-Tankwa-Artscape-Residency-Application-Process.pdf",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "visual_arts"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "PDF"
+    },
+    "method": "pdf",
+    "title": "Tankwa Artscape Residency 2027",
+    "default_type": "residency",
+    "language": "en",
+    "city": "Tankwa Karoo",
+    "host_country": "ZA",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "raw",
+    "country": "SN",
+    "region": "Africa",
+    "name": "RAW Material Company",
+    "url": "https://www.rawmaterialcompany.org/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "error": "ConnectionError"
+    }
+  },
+  {
+    "id": "naf",
+    "country": "ZA",
+    "region": "Africa",
+    "name": "National Arts Festival",
+    "url": "https://nationalartsfestival.co.za/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "404",
+      "http": 200,
+      "title": "Home 2026 - 2027 - National Arts Festival"
+    }
+  },
+  {
+    "id": "artjameel",
+    "country": "AE",
+    "region": "Middle East",
+    "name": "Art Jameel",
+    "url": "https://artjameel.org/projects/our-programmes/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 404,
+      "final": "https://artjameel.org/open-calls/"
+    }
+  },
+  {
+    "id": "sharjah",
+    "country": "AE",
+    "region": "Middle East",
+    "name": "Sharjah Art Foundation",
+    "url": "https://www.sharjahart.org/en/open-calls/",
+    "enabled": false,
+    "verification": "policy_restricted",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://www.sharjahart.org/en/open-calls/list",
+      "title": "Open Calls | Sharjah Art Foundation",
+      "terms": {
+        "Terms and conditions": "https://www.sharjahart.org/en/info/terms-and-conditions/"
+      }
+    },
+    "method": "html_list",
+    "detail_path": "^/en/open-calls/details/[^/]+/?$",
+    "exclude_path": "opportunities-for-art",
+    "policy_url": "https://www.sharjahart.org/en/info/terms-and-conditions/",
+    "policy_note": "Reuse restricted. Excluded from routine collection and storage pending permission."
+  },
+  {
+    "id": "afac",
+    "country": "LB",
+    "region": "Middle East",
+    "name": "Arab Fund for Arts and Culture",
+    "url": "https://www.arabculturefund.org/Programs",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200 blocked"
+    }
+  },
+  {
+    "id": "artsonline",
+    "country": "TN",
+    "region": "Africa",
+    "name": "MAQAM",
+    "url": "https://www.elbirou.com/",
+    "enabled": false,
+    "verification": "page_only",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "final": "https://elbirou.com/",
+      "title": "Elbirou Art Gallery – Elbirou Art Gallery"
+    }
+  },
+  {
+    "id": "artistsatrisk",
+    "country": "FI",
+    "region": "Europe",
+    "name": "Artists at Risk",
+    "url": "https://artistsatrisk.org/apply/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "interdisciplinary"
+    ],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "APPLY | Artists at Risk (AR)"
+    },
+    "method": "html_detail",
+    "default_type": "residency",
+    "application_label": "^Global Application Form$",
+    "rolling_pattern": "Our Public Calls are always open",
+    "title": "Artists at Risk: Global Residency Open Call",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "callboard",
+    "country": "GB",
+    "region": "Europe",
+    "name": "Callboard",
+    "url": "https://callboard.art/",
+    "enabled": false,
+    "verification": "adapter_failed",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Callboard. Open calls, grants, residencies and prizes, checked and filtered to you."
+    },
+    "method": "html_list",
+    "detail_path": "^/calls/[^/]+$",
+    "official": false,
+    "policy_note": "Public discovery only. Production writes require a reachable organizer publication.",
+    "verification_note": "목록은 읽었으나 검사한 상세 페이지에서 공고 본문을 분리하지 못했습니다."
+  },
+  {
+    "id": "magpie",
+    "country": "GB",
+    "region": "Europe",
+    "name": "Magpie",
+    "url": "https://magpie.cool/open-calls/residencies",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [],
+    "probe": {
+      "robots": "200",
+      "http": 200,
+      "title": "Artist residencies, December 2026 · Magpie"
+    },
+    "method": "html_list",
+    "detail_path": "^/listing/[^/]+/?$",
+    "official": false,
+    "default_type": "residency",
+    "policy_note": "Public discovery only. Production writes require a reachable organizer publication.",
+    "verified_date": "2026-12-07",
+    "verified_samples": 12
+  },
+  {
+    "id": "georgetown",
+    "country": "MY",
+    "region": "Asia",
+    "name": "George Town World Heritage Incorporated",
+    "url": "https://gtwhi.com.my/wp-content/uploads/2026/11/CALL-FOR-PROPOSALS_-GEORGE-TOWN-FESTIVAL-2027-PROGRAMMING-2.pdf",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "genres": [
+      "performance",
+      "dance",
+      "theatre",
+      "music"
+    ],
+    "probe": {},
+    "method": "pdf",
+    "title": "George Town Festival 2027: International Call for Program Proposals",
+    "city": "George Town",
+    "language": "en",
+    "default_type": "festival_call",
+    "eligibility_section": "4\\.1\\s+International Open Call:\\s+This category.{1,300}?(?=4\\.2)",
+    "official_aliases": [
+      "https://gtwhi.com.my/george-town-festival/"
+    ],
+    "host_country": "MY",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "haystack",
+    "country": "US",
+    "region": "North America",
+    "name": "Haystack Mountain School of Crafts",
+    "url": "https://www.haystack-mtn.org/open-studio-residency",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "visual_arts"
+    ],
+    "probe": {},
+    "method": "html_detail",
+    "default_type": "residency",
+    "city": "Deer Isle",
+    "application_selector": "a[href*=\"slideroom.com\"]",
+    "host_country": "US",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "emaf",
+    "country": "DE",
+    "region": "Europe",
+    "name": "European Media Art Festival",
+    "url": "https://www.emaf.de/index.php?L=0&id=189",
+    "enabled": false,
+    "verification": "adapter_failed",
+    "priority": 0,
+    "genres": [],
+    "probe": {},
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "verification_note": "제출 주소가 HTTP 404를 반환했고 대체 페이지는 회차와 마감 재확인이 필요합니다."
+  },
+  {
+    "id": "veneto",
+    "country": "IT",
+    "region": "Europe",
+    "name": "Centro Veneto Residenze",
+    "url": "https://www.centrodellacultura.it/",
+    "enabled": false,
+    "verification": "candidate",
+    "priority": 1,
+    "genres": [],
+    "probe": {}
+  },
+  {
+    "id": "covepark",
+    "country": "GB",
+    "region": "Europe",
+    "name": "Cove Park",
+    "url": "https://covepark.org/open-calls/",
+    "enabled": false,
+    "verification": "access_restricted",
+    "priority": 1,
+    "genres": [
+      "interdisciplinary"
+    ],
+    "probe": {},
+    "method": "html_list",
+    "detail_path": "^/open-calls/[^/]+/?$",
+    "default_type": "residency"
+  },
+  {
+    "id": "raro",
+    "country": "CO",
+    "region": "Latin America",
+    "name": "R.A.R.O. Bogotá",
+    "url": "https://www.esraro.com/bogota",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [],
+    "probe": {},
+    "method": "html_detail",
+    "title": "R.A.R.O. Bogotá: 6ta Edición",
+    "city": "Bogotá",
+    "default_type": "residency",
+    "application_label": "postula aquí|aplica aquí",
+    "record_section": "6ta Edición R\\.A\\.R\\.O\\. Bogotá.{1,580}?(?=R\\.A\\.R\\.O\\. es un programa)",
+    "host_country": "CO",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "ecart",
+    "name": "L’Écart",
+    "country": "CA",
+    "region": "North America",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "genres": [
+      "visual_arts",
+      "performance"
+    ],
+    "probe": {},
+    "url": "https://lecart.org/wp-content/uploads/2026/11/english_call_for_proposals2728.pdf",
+    "method": "pdf",
+    "title": "L’Écart: Call for Proposals 2027–2028",
+    "city": "Rouyn-Noranda",
+    "language": "en",
+    "default_type": "performance_call",
+    "host_country": "CA",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "artcircle",
+    "name": "ART CIRCLE",
+    "country": "AT",
+    "region": "Europe",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 1,
+    "genres": [
+      "visual_arts"
+    ],
+    "probe": {},
+    "url": "https://artcircle.at/files/artcircle/Uploads/Downloads/OPEN%20CALL%20AC%20Wolfgangsee%202027.pdf",
+    "method": "pdf",
+    "title": "ART CIRCLE Wolfgangsee 2027",
+    "language": "en",
+    "default_type": "residency",
+    "host_country": "AT",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "sado",
+    "name": "Sado Island Galaxy Art Festival",
+    "country": "JP",
+    "region": "Asia",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "genres": [
+      "visual_arts",
+      "performance"
+    ],
+    "probe": {},
+    "url": "https://sado-art.com/en/news/4499/",
+    "default_type": "festival_call",
+    "method": "html_detail",
+    "title": "Sado Island Galaxy Art Festival 2027: Open Call for Artworks",
+    "application_selector": "a[href*=\"forms.gle\"], a[href*=\"docs.google.com/forms\"]",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "host_country": "JP"
+  },
+  {
+    "id": "kuopio",
+    "country": "FI",
+    "region": "Europe",
+    "name": "Kuopio Dance Festival",
+    "url": "https://kuopiodancefestival.fi/en/open-call-international-performance-proposals-for-gala-2027-2/",
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "genres": [
+      "dance",
+      "performance"
+    ],
+    "probe": {},
+    "method": "html_detail",
+    "default_type": "performance_call",
+    "city": "Kuopio",
+    "host_country": "FI",
+    "verified_date": "2026-12-07",
+    "verified_samples": 1
+  },
+  {
+    "id": "prisma",
+    "name": "Fundación Prisma Danza",
+    "country": "PA",
+    "region": "Latin America",
+    "url": "https://freight.cargo.site/m/R3162891580689822697206769725524/PRISMA_2027_International_Open_Call.pdf",
+    "official_aliases": [
+      "https://festivalprisma.com/open-calls-2027"
+    ],
+    "method": "pdf",
+    "title": "PRISMA 2027 International Contemporary Dance Festival",
+    "language": "en",
+    "default_type": "festival_call",
+    "genres": [
+      "dance",
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0,
+    "host_country": "PA"
+  },
+  {
+    "id": "on_bodies",
+    "name": "Dance House Lefkosia",
+    "country": "CY",
+    "region": "Europe",
+    "url": "https://dancehouselefkosia.com/blog/on-bodies-festival-2027-open-call/",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "dance",
+      "performance"
+    ],
+    "application_selector": "a[href*=\"forms.gle\"], a[href*=\"docs.google.com/forms\"]",
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0,
+    "host_country": "CY"
+  },
+  {
+    "id": "enact",
+    "name": "FFT Düsseldorf",
+    "country": "DE",
+    "region": "Europe",
+    "url": "https://www.fft-duesseldorf.de/files/Enact_OpenCall_en_accessible.pdf",
+    "official_aliases": [
+      "https://www.fft-duesseldorf.de/series-festivals/enact-en"
+    ],
+    "method": "pdf",
+    "title": "ENACT 2027 Research and Performance Residencies",
+    "language": "en",
+    "default_type": "residency",
+    "genres": [
+      "performance",
+      "art_technology",
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0,
+    "host_country": "DE"
+  },
+  {
+    "id": "binario",
+    "name": "gnration and Teatro das Figuras",
+    "country": "PT",
+    "region": "Europe",
+    "url": "https://www.gnration.pt/en/event/2026/binario-opencall/?noredirect=en_US",
+    "method": "html_detail",
+    "title": "Binário 2027 Art and Technology Coproduction",
+    "default_type": "coproduction",
+    "genres": [
+      "performance",
+      "art_technology",
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0,
+    "host_country": "PT"
+  },
+  {
+    "id": "currents",
+    "name": "CURRENTS New Media",
+    "country": "US",
+    "region": "North America",
+    "url": "https://currentsnewmedia.org/artist-submission-form-2027/",
+    "official_aliases": [
+      "https://currentsnewmedia.org/festivals/currents-2027-art-technology-festival/"
+    ],
+    "method": "html_detail",
+    "title": "CURRENTS 2027 Art & Technology Festival",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts",
+      "interactive_art",
+      "xr"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0,
+    "host_country": "US"
+  },
+  {
+    "id": "future_vision",
+    "name": "Taiwan Contemporary Culture Lab",
+    "country": "TW",
+    "region": "Asia",
+    "url": "https://open-call.clab.org.tw/template/fvl-2027/assets/docs/guideline-en.pdf",
+    "method": "pdf",
+    "title": "FUTURE VISION LAB 2027 Open Call",
+    "language": "en",
+    "default_type": "media_call",
+    "genres": [
+      "xr",
+      "interactive_art",
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0,
+    "host_country": "TW"
+  },
+  {
+    "id": "insitu",
+    "name": "IN SITU / Lieux Publics",
+    "country": "FR",
+    "region": "Europe",
+    "url": "https://www.in-situ.info/open-call-3",
+    "method": "html_detail",
+    "title": "IN SITU Open Call #3",
+    "default_type": "performance_call",
+    "genres": [
+      "performance",
+      "community_art"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0,
+    "host_country": "FR"
+  },
+  {
+    "id": "docsbarcelona_xpnd",
+    "name": "DocsBarcelona",
+    "country": "ES",
+    "region": "Europe",
+    "url": "https://docsbarcelona.com/wp-content/uploads/Forum-XPND-2027_v1.pdf",
+    "method": "pdf",
+    "title": "DocsBarcelona Forum XPND 2027",
+    "language": "en",
+    "default_type": "showcase",
+    "genres": [
+      "xr",
+      "interactive_art",
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0,
+    "host_country": "ES"
+  },
+  {
+    "id": "fivars",
+    "name": "FIVARS",
+    "country": "CA",
+    "region": "North America",
+    "url": "https://fivars.net/",
+    "method": "html_detail",
+    "title": "FIVARS 2027 Immersive Storytelling Festival",
+    "default_type": "media_call",
+    "genres": [
+      "xr",
+      "interactive_art"
+    ],
+    "host_country": "US",
+    "application_label": "Submit on FilmFreeway",
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0
+  }
+]

@@ -4,3 +4,6 @@ python-dotenv==1.1.1
 requests==2.32.4
 supabase==2.18.1
 
+jsonschema==4.25.1
+pypdf==6.10.0
+protego==0.4.0
