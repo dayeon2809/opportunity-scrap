@@ -2,11 +2,14 @@ import json
 from datetime import datetime, timezone
 from contextlib import closing
 
-from core.sqlite_store import connection, init_db
+from core.sqlite_store import SQLITE_PATH, connection, init_db
+from core.inventory_adapter import inventory
 
 
 def init_global():
     init_db()
+    if inventory(SQLITE_PATH).name == "postgresql":
+        return
     with closing(connection()) as conn, conn:
         conn.executescript("""
             CREATE TABLE IF NOT EXISTS global_source_runs (
@@ -32,7 +35,9 @@ def init_global():
 
 def source_states():
     with closing(connection()) as conn:
-        return {row["source"]: dict(row) for row in conn.execute("SELECT * FROM global_source_runs")}
+        return {row["source"]: {key: value.isoformat() if isinstance(value, datetime) else value
+                                for key, value in dict(row).items()}
+                for row in conn.execute("SELECT * FROM global_source_runs")}
 
 
 def finish_source(source, outcome, count=0, error=None):
@@ -51,15 +56,19 @@ def finish_source(source, outcome, count=0, error=None):
         """, (source, now, now if successful else None, count, int(not successful), outcome, error))
 
 
+def _json(value):
+    return json.loads(value) if isinstance(value, str) else value
+
+
 def get_enrichment(content_hash):
     with closing(connection()) as conn:
         result = conn.execute("SELECT result_json FROM global_enrichments WHERE content_hash = ?", (content_hash,)).fetchone()
-    return json.loads(result[0]) if result else None
+    return _json(result["result_json"]) if result else None
 
 
 def save_enrichment(content_hash, result):
     with closing(connection()) as conn, conn:
-        conn.execute("INSERT OR IGNORE INTO global_enrichments VALUES (?, ?)",
+        conn.execute("INSERT INTO global_enrichments VALUES (?, ?) ON CONFLICT DO NOTHING",
                      (content_hash, json.dumps(result, ensure_ascii=False)))
 
 
@@ -74,9 +83,11 @@ def stored_global(sources):
         """, tuple(sources)).fetchall()
     rows = []
     for result in results:
-        row = json.loads(result["normalized_json"])
+        row = _json(result["normalized_json"])
         if "global_details" in row:
-            rows.append({**row, "first_seen_at": result["first_seen_at"], "last_seen_at": result["last_seen_at"]})
+            seen = {key: result[key].isoformat() if isinstance(result[key], datetime) else result[key]
+                    for key in ("first_seen_at", "last_seen_at")}
+            rows.append({**row, **seen})
     return rows
 
 
@@ -104,5 +115,6 @@ def load_audit(audit_id=None):
         if audit_id:
             row = conn.execute("SELECT id, report_json FROM global_validation_runs WHERE id = ?", (audit_id,)).fetchone()
         else:
-            row = conn.execute("SELECT id, report_json FROM global_validation_runs ORDER BY checked_at DESC, rowid DESC LIMIT 1").fetchone()
-    return (row["id"], json.loads(row["report_json"])) if row else (None, None)
+            tie_break = "audit_order" if inventory(SQLITE_PATH).name == "postgresql" else "rowid"
+            row = conn.execute(f"SELECT id, report_json FROM global_validation_runs ORDER BY checked_at DESC, {tie_break} DESC LIMIT 1").fetchone()
+    return (row["id"], _json(row["report_json"])) if row else (None, None)

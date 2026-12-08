@@ -133,3 +133,8 @@ python scripts/export_global.py --format staging-batch --output reports/global-s
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+
+## PostgreSQL 전환 개발
+
+전용 브랜치에서 SQLite·PostgreSQL 어댑터, Supabase 스테이징 호환, 스냅샷 이전, API 계약과 AWS 운영 계획을 관리합니다. [로컬 이전 및 개발 실행](docs/postgresql-migration.md) · [OpenAPI와 API 권한](docs/production-api.md) · [AWS 설계](docs/aws-migration-plan.md) · [운영비 추정](docs/infrastructure-cost-estimate.md)

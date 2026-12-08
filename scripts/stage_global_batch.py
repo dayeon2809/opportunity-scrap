@@ -16,6 +16,7 @@ from jsonschema import Draft202012Validator
 
 from core.config import SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL
 from core.global_opportunity import ACTIVE
+from core.inventory_adapter import SupabaseAdapter
 
 
 def batches(rows, batch_size):
@@ -55,9 +56,7 @@ def main():
     if args.apply:
         if not (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY):
             parser.error("--apply requires Supabase credentials")
-        from supabase import create_client
-
-        client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
+        client = SupabaseAdapter()
 
     os.umask(0o077)
     with args.report.open("x", encoding="utf-8") as report:
@@ -65,7 +64,7 @@ def main():
             result = {"batch_id": batch_id, "requested": len(rows)}
             try:
                 if client:
-                    result["result"] = client.rpc("stage_global_opportunity_batch", {"id": batch_id, "batch": rows}).execute().data
+                    result["result"] = client.stage(batch_id, rows)
                 else:
                     result["result"] = "dry_run"
             except Exception as error:
