@@ -138,3 +138,7 @@ python -m unittest discover -s tests -v
 ## PostgreSQL 전환 개발
 
 전용 브랜치에서 SQLite·PostgreSQL 어댑터, Supabase 스테이징 호환, 스냅샷 이전, API 계약과 AWS 운영 계획을 관리합니다. [로컬 이전 및 개발 실행](docs/postgresql-migration.md) · [OpenAPI와 API 권한](docs/production-api.md) · [AWS 설계](docs/aws-migration-plan.md) · [운영비 추정](docs/infrastructure-cost-estimate.md)
+
+## POPOK GLOBAL V2 검증
+
+2026년 12월 8일 KST 기준, 공식 원문에 근거한 모집 중 해외 고유 공고 82건과 정상 수집처 89곳을 확보했습니다. 신규 2곳은 호주 [Culture Focus](https://www.culturefocus.com.au/down-the-lane-residency-2027)와 브라질 [OSPA](https://ospa.rs.gov.br/1-premio-internacional-de-composicao-ospa-banrisul)입니다. 기존 SQLite와 국내 자료는 격리 복사본을 사용했습니다. [PostgreSQL 검수 조회 계약](docs/production-api.md)

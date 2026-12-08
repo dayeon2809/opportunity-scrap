@@ -2,9 +2,9 @@ name: Verify opportunity pipeline
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feature/postgresql-migration]
   push:
-    branches: [feature/postgresql-migration]
+    branches: [feature/postgresql-migration, feature/global-editorial-api]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
 
   postgres:
-    if: github.ref_name == 'feature/postgresql-migration' || github.head_ref == 'feature/postgresql-migration'
+    if: github.ref_name == 'feature/postgresql-migration' || github.head_ref == 'feature/postgresql-migration' || github.ref_name == 'feature/global-editorial-api' || github.head_ref == 'feature/global-editorial-api'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:

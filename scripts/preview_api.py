@@ -17,13 +17,14 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from core.inventory_adapter import PostgreSQLAdapter
+from core.global_editorial import editorial_records
 
 PUBLIC = "id, scope, country, genres, application_units, korea_eligibility, economic_support, deadline_at, deadline_local_date, title, summary, official_url, updated_at"
 FACETS = {"scope": "scope", "country": "country", "korea_eligibility": "korea_eligibility",
           "economic_support": "economic_support", "genre": "genres", "unit": "application_units"}
 
 
-def listing(conn, args, *, closing=False):
+def listing(conn, args, *, closing=False, international=False):
     predicates, bind = [], []
     for param, column in FACETS.items():
         if param not in args:
@@ -52,7 +53,8 @@ def listing(conn, args, *, closing=False):
     if not 1 <= limit <= 100:
         raise ValueError("limit must be 1 through 100")
     where = f" WHERE {' AND '.join(predicates)}" if predicates else ""
-    rows = conn.execute(f"SELECT {PUBLIC} FROM opportunity_api.public_active{where} "
+    columns, view = (PUBLIC + ', details', 'public_global_active') if international else (PUBLIC, 'public_active')
+    rows = conn.execute(f"SELECT {columns} FROM opportunity_api.{view}{where} "
                         f"ORDER BY {column} {direction}, id {direction} LIMIT %s", (*bind, limit + 1)).fetchall()
     page = rows[:limit]
     cursor = f"{page[-1][column].isoformat()},{page[-1]['id']}" if len(rows) > limit else None
@@ -89,6 +91,21 @@ def handler(reader, admin, token):
                     return self.send_json(401, {"error": "unauthorized"})
                 with (admin if is_admin else reader).raw() as conn:
                     conn.row_factory = dict_row
+                    if url.path == "/v1/admin/opportunities/global-editorial":
+                        snapshot = conn.execute("SELECT report_json FROM opportunity_api.latest_global_audit").fetchone()
+                        if not snapshot:
+                            return self.send_json(200, {"schema_version": 1, "records": []})
+                        statuses = conn.execute("""
+                            SELECT id, official_key, publication_status, review_status, is_verified
+                            FROM opportunity_api.catalog WHERE official_key IS NOT NULL
+                        """).fetchall()
+                        return self.send_json(200, editorial_records(snapshot["report_json"], {r["official_key"]: r for r in statuses}))
+                    if url.path == "/v1/opportunities/global":
+                        return self.send_json(200, listing(conn,args,international=True))
+                    if url.path.startswith("/v1/opportunities/global/"):
+                        id_value = UUID(url.path.rsplit("/", 1)[-1])
+                        row = conn.execute(f"SELECT {PUBLIC}, details FROM opportunity_api.public_global_active WHERE id = %s", (id_value,)).fetchone()
+                        return self.send_json(200,row) if row else self.send_json(404,{"error":"not_found"})
                     if url.path == "/v1/opportunities":
                         return self.send_json(200, listing(conn, args))
                     if url.path == "/v1/opportunities/closing-soon":

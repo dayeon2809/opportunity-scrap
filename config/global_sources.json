@@ -3142,5 +3142,44 @@
     "priority": 0,
     "application_label": "Entry Form|Submit Your Film",
     "verification_note": "공식 페이지는 확인했지만 실수집 어댑터에서 공고 본문을 분리하지 못해 정기 수집에서 제외했습니다."
+  },
+  {
+    "id": "culture_focus",
+    "name": "Down the Lane Studios · Culture Focus",
+    "country": "AU",
+    "host_country": "AU",
+    "region": "Oceania",
+    "url": "https://www.culturefocus.com.au/down-the-lane-residency-2027",
+    "listing_url": "https://www.culturefocus.com.au/",
+    "method": "html_detail",
+    "default_type": "residency",
+    "genres": [
+      "interdisciplinary"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0,
+    "application_label": "Apply Now"
+  },
+  {
+    "id": "ospa_banrisul",
+    "name": "Porto Alegre Symphony Orchestra",
+    "country": "BR",
+    "host_country": "BR",
+    "region": "Latin America",
+    "url": "https://ospa.rs.gov.br/1-premio-internacional-de-composicao-ospa-banrisul",
+    "listing_url": "https://ospa.rs.gov.br/",
+    "method": "html_detail",
+    "default_type": "award",
+    "genres": [
+      "music"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "priority": 0
   }
 ]
