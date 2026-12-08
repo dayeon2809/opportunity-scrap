@@ -249,11 +249,18 @@ def inspect_opportunity(row, entry, config, http, now):
         errors.append({"stage": "application", "reason": "application form closed while notice appears active"})
     metadata = matching_fields(text, document.url, eligibility_text=eligibility, curated=rules.get("facts"))
     secondary = _verification_documents(http, document, text, rules, errors)
+    qualification_conflict = False
     for item in rules.get("verification_documents", []):
-        if item["url"] not in secondary or "eligibility" not in item:
+        if item["url"] not in secondary:
             continue
         evidence_url, evidence_text = secondary[item["url"]]
-        criterion = item["eligibility"]
+        if item.get("closed_pattern") and (match := re.search(item["closed_pattern"], evidence_text, re.I)):
+            status = "closed" if status != "cancelled" else status
+            schedule["closed"] = True
+            result["closure_evidence"] = {"url": evidence_url, "quote": redacted_quote(match.group())}
+        criterion = item.get("eligibility")
+        if not criterion or qualification_conflict:
+            continue
         if match := re.search(criterion["pattern"], evidence_text, re.I):
             status_from_faq = criterion["value"]
             if metadata["korea_eligibility"] not in {"unknown", status_from_faq}:
@@ -261,14 +268,16 @@ def inspect_opportunity(row, entry, config, http, now):
                 metadata["eligibility_evidence"] = None
                 metadata["evidence"].pop("korea_eligibility", None)
                 errors.append({"stage": "eligibility", "reason": "Official documents provide conflicting conditions"})
-                break
+                qualification_conflict = True
+                continue
             evidence_item = {"url": evidence_url, "quote": redacted_quote(match.group())}
             metadata["korea_eligibility"] = status_from_faq
             metadata["eligibility_evidence"] = evidence_item
             metadata["evidence"]["korea_eligibility"] = evidence_item
     result["readiness"] = readiness_fields(text, document.url, metadata, rules, secondary)
-    if rules.get("official_edition"):
-        result["official_edition"] = rules["official_edition"]
+    for field in ("official_edition", "official_identity"):
+        if rules.get(field):
+            result[field] = rules[field]
     localization = rules.get("localization", {})
     localized = localization if localization.get("pattern") and _scope(text, localization["pattern"]) else {}
     # Keep the normalized notice hash locally so the next audit can report edits without storing full text.

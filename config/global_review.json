@@ -1327,7 +1327,9 @@
         "summary_ko": "하이브리드 지능과 생명 시스템을 주제로 한 예술 레지던시 공모입니다.",
         "city": "Karlsruhe"
       },
-      "region": "Europe"
+      "region": "Europe",
+      "official_identity": "https://europeanhybridintelligencenetwork.eu/open-call/",
+      "official_edition": "2027"
     },
     "https://www.theadkx.org/adirondack-experience-artist-in-residence/": {
       "country": "US",
@@ -1847,7 +1849,15 @@
           "pattern": "Internation(?:al|alen) Selection",
           "value": "eligible"
         }
-      }
+      },
+      "verification_documents": [
+        {
+          "url": "https://www.emaf.de/en/",
+          "connection_pattern": "2200 Arbeiten eingereicht wurden",
+          "closed_pattern": "EMAF 40\\s*[-–]\\s*Call for Entries is closed|received 2200 entries and have closed the call now",
+          "title": "EMAF news and call closure"
+        }
+      ]
     },
     "https://conference.pictoplasma.com/animation/": {
       "localization": {
@@ -1958,7 +1968,9 @@
         "title_ko": "유럽 하이브리드 지능 네트워크 레지던시",
         "summary_ko": "예술가와 연구기관의 하이브리드 지능 공동 연구 레지던시입니다."
       },
-      "facts": {}
+      "facts": {},
+      "official_identity": "https://europeanhybridintelligencenetwork.eu/open-call/",
+      "official_edition": "2027"
     },
     "https://mophradat.org/program/art-time-residencies/performance/": {
       "localization": {

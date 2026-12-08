@@ -221,5 +221,28 @@ class GlobalQualityTests(unittest.TestCase):
         self.assertEqual(report["removed_http_410"], 0)
 
 
+    def test_organizer_closure_overrides_future_deadline_and_aliases_share_identity(self):
+        publisher = "https://example.com/news"
+        config = {"official_sources": {}, "rules": {OFFICIAL: {
+            "official_identity": "https://example.org/joint-call", "official_edition": "2027",
+            "verification_documents": [{
+                "url": publisher, "connection_pattern": "entry limit of 200",
+                "closed_pattern": "Call is closed after reaching the entry limit",
+            }],
+        }}}
+        pages = {OFFICIAL: "<h1>Festival Open Call 2027</h1><p>Application deadline is 18 December 2026 at 20:30 CET. "
+                           "There is an entry limit of 200.</p>",
+                 publisher: "<h1>Festival Open Call status</h1><p>Call is closed after reaching the entry limit. "
+                            "Please watch for another opportunity.</p>"}
+        closed = inspect(pages, config=config)
+        self.assertEqual(closed["status"], "closed")
+        self.assertEqual(closed["quality"]["grade"], "D")
+        self.assertEqual(closed["closure_evidence"]["url"], publisher)
+        partner = {**closed, "source": "partner", "official": {"status": "verified", "url": "https://example.org/joint-call"}}
+        report = {"checked_at": NOW.isoformat(), "records": [closed, partner]}
+        self.assertEqual(len(export_audit(report)["records"]), 1)
+        self.assertFalse(export_audit(report, active_only=True)["records"])
+
+
 if __name__ == "__main__":
     unittest.main()
