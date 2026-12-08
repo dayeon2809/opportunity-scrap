@@ -7,6 +7,7 @@ from hashlib import sha256
 from core.global_dates import KST, lifecycle
 from core.global_dedupe import edition_key
 from core.global_opportunity import ACTIVE
+from core.global_readiness import quality
 from core.normalize import canonicalize_url
 
 
@@ -16,7 +17,7 @@ def _official_key(record):
     # A page can be reused annually. Deduplication should not depend on a deadline extension.
     schedule = record["schedule"] or {}
     year = (schedule.get("program_start_date") or schedule.get("deadline_date") or "")[:4]
-    edition = ":".join((*years, *editions)) or year
+    edition = record.get("official_edition") or ":".join((*years, *editions)) or year
     return sha256(f"{url}\n{edition}".encode()).hexdigest()
 
 
@@ -53,6 +54,7 @@ def export_audit(report, *, active_only=False, now=None):
                 datetime.fromisoformat(report["checked_at"]).astimezone(KST).date().isoformat()
             ),
             "schedule_evidence": row.get("schedule_evidence", {}), "matching": row["matching"],
+            **({"readiness": row["readiness"]} if "readiness" in row else {}),
         }
         previous = selected.get(official_key)
         if previous is None:
@@ -66,7 +68,7 @@ def export_audit(report, *, active_only=False, now=None):
         if previous["status"] != status and not {previous["status"], status} <= ACTIVE:
             selected[official_key]["status"] = "unknown"
     return {"schema_version": 1, "checked_at": report["checked_at"], "as_of": now.isoformat(),
-            "records": [{"official_key": key, **item} for key, item in selected.items()
+            "records": [{"official_key": key, **item, "quality": quality(item)} for key, item in selected.items()
                         if not active_only or item["status"] in ACTIVE]}
 
 

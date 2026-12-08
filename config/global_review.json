@@ -10,7 +10,9 @@
     "https://magpie.cool/listing/frankfurt-moves-residency-performing-arts-2027": "https://frankfurt-lab.de/wp-content/uploads/2026/10/Open-Call_Frankfurt-Moves_EN_2027.pdf",
     "https://magpie.cool/listing/raro-bogota-residency-full-scholarship-2027": "https://www.esraro.com/bogota",
     "https://www.boomfestival.org/participate/performances": "https://www.boomfestival.org/news/applications-to-join-boom-festival-2027",
-    "https://tanzpol-berlin.de/open-call/": "https://tanzpol-berlin.de/open-call-2027/"
+    "https://tanzpol-berlin.de/open-call/": "https://tanzpol-berlin.de/open-call-2027/",
+    "https://gjonmili-ivaf.com/wp-content/uploads/2026/10/Gjon_Mili_Residency_2027_Programme_Details.pdf": "https://gjonmili-ivaf.com/residency/",
+    "https://assets.ctfassets.net/5kzp88t3584k/S5TLkrZja4Ypi2Mhm5v4b/02d0d53d9ce57ede4e36d436bbb6e31c/Terms_of_Entry-International_Feature_Films_27.pdf": "https://iffi.at/en/news/film-submissions-iffi-36-may-25-to-30-2027/"
   },
   "rules": {
     "https://freight.cargo.site/m/R3162891580689822697206769725524/PRISMA_2027_International_Open_Call.pdf": {
@@ -188,9 +190,8 @@
       "country": "DE",
       "localization": {
         "pattern": "ENACT",
-        "title_ko": "FFT 뒤셀도르프 ENACT 공연 레지던시",
-        "summary_ko": "독일 뒤셀도르프에서 연구 기반 공연 프로젝트를 모집합니다.",
-        "city": "Düsseldorf"
+        "title_ko": "ENACT 공연·연구 레지던시 2027",
+        "summary_ko": "독일의 공연 연구 프로젝트를 위한 협업과 레지던시 공모입니다."
       },
       "region": "Europe"
     },
@@ -319,7 +320,8 @@
         "title_ko": "사도섬 은하 예술제 2027 공모",
         "summary_ko": "일본 사도섬에서 설치와 공연 등 예술 프로젝트를 모집합니다.",
         "city": "Sado"
-      }
+      },
+      "form_on_official_page": "Application Form|online application"
     },
     "https://open-call.clab.org.tw/template/fvl-2027/assets/docs/guideline-en.pdf": {
       "type": "media_call",
@@ -465,13 +467,25 @@
       ],
       "schedule": {
         "deadline_date": {
-          "pattern": "January 24, 2027 Extended Deadline"
+          "pattern": "Extended Deadline February 7, 2027",
+          "value": "2027-02-07",
+          "time": null,
+          "timezone": null
         }
       },
       "localization": {
         "pattern": "FIVARS",
         "title_ko": "파이버스 2027 몰입형 스토리텔링 작품 공모",
         "summary_ko": "XR 등 몰입형 스토리텔링 작품을 모집합니다."
+      },
+      "facts": {},
+      "qualifications": {
+        "nationality": {
+          "pattern": "XR work from around the world",
+          "value": {
+            "value": "공식 요강의 해당 조건을 충족해야 함"
+          }
+        }
       }
     },
     "https://www.haystack-mtn.org/open-studio-residency": {
@@ -499,7 +513,8 @@
         "city": "Bogotá"
       },
       "country": "CO",
-      "region": "Latin America"
+      "region": "Latin America",
+      "official_edition": "2027"
     },
     "https://layer.si/bien/en/kr/open-call-2027/": {
       "organizer": "Textile Art Biennial BIEN",
@@ -532,7 +547,8 @@
         "title_ko": "인실로 2027 예술가 레지던시",
         "summary_ko": "오스트리아 인실로의 2027 예술가 레지던시 공모입니다."
       },
-      "region": "Europe"
+      "region": "Europe",
+      "official_edition": "2027"
     },
     "https://kuopiodancefestival.fi/en/open-call-international-performance-proposals-for-gala-2027-2/": {
       "organizer": "Kuopio Dance Festival",
@@ -748,7 +764,13 @@
             "work"
           ]
         }
-      }
+      },
+      "verification_documents": [
+        {
+          "url": "https://www.fringefest.com/sites/default/files/2026-12/Dublin%20Fringe%20Festival%202027%20Application%20Guide_1.pdf",
+          "connection_pattern": "2027 Application Guide"
+        }
+      ]
     },
     "https://tanzpol-berlin.de/open-call-2027/": {
       "localization": {
@@ -1182,11 +1204,23 @@
           "value": [
             "work"
           ]
+        },
+        "korea_eligibility": {
+          "pattern": "based wholly or partly in Scotland",
+          "value": "conditional"
         }
       },
       "application_urls": [
         "https://www.cognitoforms.com/hiddendoorfestival/hiddendoor2027theatreopencallforapplications/"
-      ]
+      ],
+      "qualifications": {
+        "residency": {
+          "pattern": "based wholly or partly in Scotland",
+          "value": {
+            "value": "공식 요강의 해당 조건을 충족해야 함"
+          }
+        }
+      }
     },
     "https://turnmcr.posthaven.com/": {
       "localization": {
@@ -1253,7 +1287,9 @@
         "city": "George Town"
       },
       "country": "MY",
-      "region": "Asia"
+      "region": "Asia",
+      "facts": {},
+      "form_on_official_page": "application form|submit your proposal"
     },
     "https://www.guestartistsspace.com/News/open-call-gas-international-research-and-creative-residency-open-call-2027-28": {
       "localization": {
@@ -1267,6 +1303,20 @@
         "pattern": "Tankwa Artscape",
         "title_ko": "탕크와 아츠케이프 2027 레지던시",
         "summary_ko": "남아프리카공화국 탕크와에서 예술 레지던시를 진행합니다."
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "International artists should secure travel funding",
+          "value": "eligible"
+        }
+      },
+      "qualifications": {
+        "nationality": {
+          "pattern": "International artists should secure travel funding",
+          "value": {
+            "value": "공식 요강의 해당 조건을 충족해야 함"
+          }
+        }
       }
     },
     "https://zkm.de/en/open-call-hybrid-intelligence-and-living-systems": {
@@ -1318,12 +1368,12 @@
     "https://www.schwabach.de/images/referate/Kulturamt/ortung/ortung_15/ortung_15_Call_online_final.pdf": {
       "country": "DE",
       "localization": {
-        "pattern": "Schwabach",
-        "title_ko": "오르퉁 15 예술 공모",
-        "summary_ko": "독일 슈바바흐에서 열리는 오르퉁 예술 프로그램의 공모입니다.",
-        "city": "Schwabach"
+        "pattern": "Submission deadline 11 January 2027",
+        "title_ko": "슈바바흐 오르퉁 15 국제 예술 공모",
+        "summary_ko": "독일 슈바바흐의 예술 프로젝트 공모입니다."
       },
-      "region": "Europe"
+      "region": "Europe",
+      "facts": {}
     },
     "https://www.artshouse.com.au/artist-opportunities/culturelab/": {
       "country": "AU",
@@ -1353,7 +1403,12 @@
         "summary_ko": "캐나다 레카르에서 공연과 전시 제안을 받습니다.",
         "city": "Rouyn-Noranda"
       },
-      "region": "North America"
+      "region": "North America",
+      "facts": {},
+      "application_urls": [
+        "https://lecart.org/fr/programmation/appel-de-dossiers-programmation-2027-28/"
+      ],
+      "application_portal": true
     },
     "https://www.creative.gov.au/investments-opportunities/flourish-first-nations-fashion-and-textiles-fund": {
       "country": "AU",
@@ -1371,6 +1426,20 @@
         "pattern": "Literary Journals Capacity Building Fund",
         "title_ko": "호주 문예지 역량 강화 기금",
         "summary_ko": "크리에이티브 오스트레일리아의 호주 문예지 역량 강화 기금 공모입니다."
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "Be based in Australia and primarily serve Australian audiences",
+          "value": "conditional"
+        }
+      },
+      "qualifications": {
+        "residency": {
+          "pattern": "Be based in Australia and primarily serve Australian audiences",
+          "value": {
+            "value": "공식 요강의 해당 조건을 충족해야 함"
+          }
+        }
       }
     },
     "https://www.creative.gov.au/investments-opportunities/storytelling-and-recording-first-nations-project-fund": {
@@ -1380,6 +1449,20 @@
         "pattern": "Storytelling and Recording: First Nations Project Fund",
         "title_ko": "호주 퍼스트 네이션스 이야기·기록 프로젝트 기금",
         "summary_ko": "크리에이티브 오스트레일리아의 호주 퍼스트 네이션스 이야기·기록 프로젝트 기금 공모입니다."
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "First Nations Australian citizen or permanent resident",
+          "value": "ineligible"
+        }
+      },
+      "qualifications": {
+        "nationality": {
+          "pattern": "First Nations Australian citizen or permanent resident",
+          "value": {
+            "value": "공식 요강의 해당 조건을 충족해야 함"
+          }
+        }
       }
     },
     "https://www.creative.gov.au/investments-opportunities/kathleen-mitchell-award": {
@@ -1389,6 +1472,20 @@
         "pattern": "Kathleen Mitchell Award",
         "title_ko": "캐슬린 미첼 문학상",
         "summary_ko": "크리에이티브 오스트레일리아의 캐슬린 미첼 문학상 공모입니다."
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "born in Australia or the United Kingdom, or are currently an Australian citizen",
+          "value": "conditional"
+        }
+      },
+      "qualifications": {
+        "nationality": {
+          "pattern": "born in Australia or the United Kingdom, or are currently an Australian citizen",
+          "value": {
+            "value": "공식 요강의 해당 조건을 충족해야 함"
+          }
+        }
       }
     },
     "https://www.creative.gov.au/investments-opportunities/legacy-first-nations-multi-year-project-fund": {
@@ -1407,6 +1504,20 @@
         "pattern": "Marten Bequest Travelling Scholarships",
         "title_ko": "마틴 비퀘스트 여행 장학금",
         "summary_ko": "크리에이티브 오스트레일리아의 마틴 비퀘스트 여행 장학금 공모입니다."
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "Australian citizens only",
+          "value": "ineligible"
+        }
+      },
+      "qualifications": {
+        "nationality": {
+          "pattern": "Australian citizens only",
+          "value": {
+            "value": "공식 요강의 해당 조건을 충족해야 함"
+          }
+        }
       }
     },
     "https://www.creative.gov.au/investments-opportunities/arts-business-first-nations-business-and-digital-development-fund": {
@@ -1416,6 +1527,20 @@
         "pattern": "First Nations Business and Digital Development Fund",
         "title_ko": "호주 퍼스트 네이션스 예술 사업·디지털 개발 기금",
         "summary_ko": "크리에이티브 오스트레일리아의 호주 퍼스트 네이션스 예술 사업·디지털 개발 기금 공모입니다."
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "be a First Nations artist or creative worker, hold Australian citizenship or permanent residency",
+          "value": "ineligible"
+        }
+      },
+      "qualifications": {
+        "nationality": {
+          "pattern": "be a First Nations artist or creative worker, hold Australian citizenship or permanent residency",
+          "value": {
+            "value": "공식 요강의 해당 조건을 충족해야 함"
+          }
+        }
       }
     },
     "https://www.creative.gov.au/investments-opportunities/dal-stivens-literary-award": {
@@ -1425,6 +1550,757 @@
         "pattern": "Dal Stivens Literary Award",
         "title_ko": "댈 스티븐스 문학상",
         "summary_ko": "크리에이티브 오스트레일리아의 댈 스티븐스 문학상 공모입니다."
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "an Australian citizen or have been a permanent resident",
+          "value": "conditional"
+        }
+      },
+      "qualifications": {
+        "nationality": {
+          "pattern": "an Australian citizen or have been a permanent resident",
+          "value": {
+            "value": "공식 요강의 해당 조건을 충족해야 함"
+          }
+        }
+      }
+    },
+    "https://www.pacificdance.org.nz/pacific-dance-festival-2027-artist-callout": {
+      "localization": {
+        "pattern": "Pacific choreographers",
+        "title_ko": "퍼시픽 댄스 페스티벌 2027 작품 공모",
+        "summary_ko": "아오테아로아와 태평양 지역의 무용 창작자와 단체를 대상으로 완성작과 개발작을 모집합니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "close on 15 December 2026",
+          "value": "2026-12-15",
+          "time": null,
+          "timezone": null
+        },
+        "application_start_date": {
+          "pattern": "Expressions of interest close on 15 December 2026",
+          "value": null
+        }
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "companies and collectives based in Aotearoa and the wider Pacific",
+          "value": "conditional"
+        },
+        "application_units": {
+          "pattern": "companies and collectives based in Aotearoa",
+          "value": [
+            "work",
+            "individual",
+            "group"
+          ]
+        }
+      }
+    },
+    "https://www.tepoutheatre.nz/nohonga-2027-creative-residencies/": {
+      "localization": {
+        "pattern": "Nohonga Creative Residencies 2027",
+        "title_ko": "테 포우 노홍가 2027 창작 레지던시",
+        "summary_ko": "12월 접수는 뉴질랜드 내 마오리 대상 부문입니다. 호주·태평양 원주민 창작자 교류 부문은 2027년 5월에 접수를 시작합니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Applications? Close: Sunday 13 December 2026, 11:59pm",
+          "value": "2026-12-13",
+          "time": "23:59",
+          "timezone": "Pacific/Auckland"
+        }
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "specifically for Māori creative practitioners and independent Indigenous-led arts companies",
+          "value": "ineligible"
+        }
+      },
+      "support": {
+        "accommodation": {
+          "pattern": "Accommodation and per diems for up to 2 artists",
+          "value": {
+            "stated": true,
+            "amount": null
+          }
+        },
+        "meals": {
+          "pattern": "Accommodation and per diems for up to 2 artists",
+          "value": {
+            "stated": true,
+            "amount": null
+          }
+        }
+      }
+    },
+    "https://aiav.jp/en/11378/": {
+      "localization": {
+        "pattern": "open to domestic and international artists",
+        "title_ko": "아키요시다이 국제 예술가 레지던시 2027",
+        "summary_ko": "일본 야마구치에서 여러 장르의 예술가가 창작하고 지역 주민과 교류하는 펠로십입니다. 지원 경로별 추천서나 외부 재원 조건을 확인해야 합니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "23:59 on January 17, 2027\\(JST\\)",
+          "value": "2027-01-17",
+          "time": "23:59",
+          "timezone": "Asia/Tokyo"
+        }
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "Official certificate of funding|artists who have a reference letter",
+          "value": "conditional"
+        }
+      },
+      "work": {
+        "portfolio": {
+          "pattern": "portfolio",
+          "value": {
+            "value": "포트폴리오 제출 조건은 지원서 안내 참조"
+          }
+        }
+      }
+    },
+    "https://www.redgallery.com.au/red-art-prize-2027": {
+      "localization": {
+        "pattern": "Red Art Prize is open to artists of all nationalities",
+        "title_ko": "레드 아트 프라이즈 2027 전시 공모",
+        "summary_ko": "멜버른의 전시 공모입니다. 해외 신청자는 기간 안에 작품을 배송할 수 있어야 합니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Entry Deadline: 20 December 2026",
+          "value": "2026-12-20",
+          "time": null,
+          "timezone": null
+        }
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "Red Art Prize is open to artists of all nationalities",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "Artwork Submission Deadline",
+          "value": [
+            "work"
+          ]
+        }
+      }
+    },
+    "https://www.residenciasnara.com/convocatoria": {
+      "localization": {
+        "pattern": "Residency is open to all nationalities",
+        "title_ko": "콜롬비아 NARA 예술가 레지던시",
+        "summary_ko": "국적 제한 없이 성인 창작자에게 열려 있는 농촌 창작 레지던시입니다."
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "Residency is open to all nationalities",
+          "value": "eligible"
+        }
+      },
+      "qualifications": {
+        "age": {
+          "pattern": "must be over 18 years old",
+          "value": {
+            "value": "18세 초과"
+          }
+        }
+      }
+    },
+    "https://www.casanailha.org/ilhabela-island-brazil/": {
+      "localization": {
+        "pattern": "MULTIDISCIPLINARY RESIDENCE PROGRAM|MULTIDISCILINARY RESIDENCE PROGRAM",
+        "title_ko": "카사 나 일랴 2027 창작 레지던시",
+        "summary_ko": "브라질 일랴벨라에서 다양한 장르의 예술가를 위한 창작 체류 프로그램을 운영합니다."
+      },
+      "facts": {}
+    },
+    "https://www.newworks.ca/call-for-applications/": {
+      "localization": {
+        "pattern": "Applications Close: January 12, 2027",
+        "title_ko": "뉴 웍스 2027 무용 창작·발표 공모",
+        "summary_ko": "캐나다 밴쿠버의 무용 레지던시와 발표 기회 공고입니다. 부문별 조건이 적용됩니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Applications? Close: January 12, 2027",
+          "value": "2027-01-12",
+          "time": null,
+          "timezone": null
+        }
+      },
+      "facts": {}
+    },
+    "https://hotdocs.ca/industry/submit/submit-a-film": {
+      "localization": {
+        "pattern": "International Submissions",
+        "title_ko": "핫독스 2027 국제 다큐멘터리 영화 공모",
+        "summary_ko": "캐나다 외 지역에서 제작되고 캐나다 국적이 아닌 감독이 연출한 다큐멘터리 작품을 국제 부문에 출품할 수 있습니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "LATE DEADLINE January 4, 2027",
+          "value": "2027-01-04",
+          "time": null,
+          "timezone": null
+        }
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "All films produced outside of Canada and directed by non-Canadians",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "All films must have been completed after January 1, 2026",
+          "value": [
+            "work"
+          ]
+        }
+      }
+    },
+    "https://www.kurzfilmtage.de/en/press/detail/call-for-entries-2027/": {
+      "localization": {
+        "pattern": "International, German and NRW Competition",
+        "title_ko": "오버하우젠 국제 단편영화제 2027 출품 공모",
+        "summary_ko": "독일의 국제 단편영화제 출품 공모입니다. 국제 경쟁과 별도 뮤직비디오 부문의 마감이 다릅니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Deadline for submissions \\(except MuVi Award\\) 18 January 2027",
+          "value": "2027-01-18",
+          "time": null,
+          "timezone": null
+        }
+      },
+      "facts": {
+        "application_units": {
+          "pattern": "Deadline for submissions",
+          "value": [
+            "work"
+          ]
+        },
+        "korea_eligibility": {
+          "pattern": "the International, German and NRW Competition",
+          "value": "eligible"
+        }
+      }
+    },
+    "https://itfs.de/en/professionals_talents/submit/": {
+      "localization": {
+        "pattern": "ITFS International Competition",
+        "title_ko": "슈투트가르트 국제 애니메이션 영화제 2027 출품 공모",
+        "summary_ko": "국제 단편 및 장편 애니메이션 등 여러 부문의 작품을 접수합니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Submission Deadline: 15 January 2027",
+          "value": "2027-01-15",
+          "time": null,
+          "timezone": null
+        }
+      },
+      "facts": {
+        "application_units": {
+          "pattern": "Short Film Competitions",
+          "value": [
+            "work"
+          ]
+        },
+        "korea_eligibility": {
+          "pattern": "International anim(?:ated|ation) short",
+          "value": "eligible"
+        }
+      }
+    },
+    "https://ff.emaf.de/files/docs/emaf-40_call-for-entries_reglement.pdf": {
+      "localization": {
+        "pattern": "grenz|Install|Voraussetzungen",
+        "title_ko": "유럽 미디어아트 페스티벌 2027 작품 공모",
+        "summary_ko": "실험영화, 미디어 설치와 확장된 공연을 모집합니다. 최대 접수 건수에 도달하면 조기 종료됩니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "und spätestens am 15\\. Dezember 20\\s?26",
+          "value": "2026-12-15",
+          "time": null,
+          "timezone": null
+        }
+      },
+      "facts": {
+        "application_units": {
+          "pattern": "Einreichung von aktuellen Arbeiten",
+          "value": [
+            "work"
+          ]
+        },
+        "premiere_requirement": {
+          "pattern": "Ein Premierenstatus ist nicht erforderlich",
+          "value": "not_required"
+        },
+        "korea_eligibility": {
+          "pattern": "Internation(?:al|alen) Selection",
+          "value": "eligible"
+        }
+      }
+    },
+    "https://conference.pictoplasma.com/animation/": {
+      "localization": {
+        "pattern": "23rd Pictoplasma edition 2027",
+        "title_ko": "픽토플라스마 2027 캐릭터 애니메이션 공모",
+        "summary_ko": "캐릭터 중심 애니메이션의 베를린 공식 상영 프로그램 출품 공모입니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "11 January 2027",
+          "value": "2027-01-11",
+          "time": null,
+          "timezone": null
+        }
+      },
+      "facts": {
+        "application_units": {
+          "pattern": "January 11 will be considered",
+          "value": [
+            "work"
+          ]
+        },
+        "korea_eligibility": {
+          "pattern": "All entered animated short films",
+          "value": "eligible"
+        }
+      }
+    },
+    "https://sehsuechte.de/en/call-for-entries/": {
+      "localization": {
+        "pattern": "Submissions for Exhibition",
+        "title_ko": "제슈히테 2027 학생영화제 작품 공모",
+        "summary_ko": "학생영화제의 작품 공모입니다. 전시와 VR 부문은 접수 시한이 다릅니다."
+      },
+      "facts": {
+        "application_units": {
+          "pattern": "VR projects can be submitted",
+          "value": [
+            "work"
+          ]
+        }
+      }
+    },
+    "https://hollywoodnorthfilmfestival.org/submit": {
+      "localization": {
+        "pattern": "short films from anywhere in the world",
+        "title_ko": "할리우드 노스 국제영화제 2027 단편 공모",
+        "summary_ko": "세계 각지의 최대 40분 단편을 모집하는 온라인 상영 프로그램입니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Submissions close 31 January 2027",
+          "value": "2027-01-31",
+          "time": null,
+          "timezone": null
+        }
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "short films from anywhere in the world",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "eligible, at any length up to forty minutes",
+          "value": [
+            "work"
+          ]
+        }
+      }
+    },
+    "https://gjonmili-ivaf.com/residency/": {
+      "localization": {
+        "pattern": "10 Feb 2027",
+        "title_ko": "곤 밀리 국제 영상예술 레지던시 2027",
+        "summary_ko": "알바니아에서 영상·몰입형 예술 등 창작 작품을 개발하고 발표하는 레지던시입니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Application Deadline:\\s*February 10, 2027|10 Feb 2027 Application deadline",
+          "value": "2027-02-10",
+          "time": null,
+          "timezone": null
+        }
+      },
+      "facts": {
+        "application_units": {
+          "pattern": "Apply on our website",
+          "value": [
+            "work"
+          ]
+        }
+      },
+      "verification_documents": [
+        {
+          "url": "https://gjonmili-ivaf.com/wp-content/uploads/2026/10/Gjon_Mili_Residency_2027_Programme_Details.pdf",
+          "connection_pattern": "Application deadline|February 10, 2027",
+          "eligibility": {
+            "pattern": "artists of all nationalities",
+            "value": "eligible"
+          }
+        }
+      ],
+      "country": "AL"
+    },
+    "https://europeanhybridintelligencenetwork.eu/open-call/": {
+      "localization": {
+        "pattern": "Application deadline|Hybrid Intelligence",
+        "title_ko": "유럽 하이브리드 지능 네트워크 레지던시",
+        "summary_ko": "예술가와 연구기관의 하이브리드 지능 공동 연구 레지던시입니다."
+      },
+      "facts": {}
+    },
+    "https://mophradat.org/program/art-time-residencies/performance/": {
+      "localization": {
+        "pattern": "Residency at BUDA",
+        "title_ko": "모프라닷 공연예술 레지던시·NEXT 페스티벌",
+        "summary_ko": "벨기에 BUDA에서 작품 개발 후 NEXT 페스티벌에서 초연하는 프로그램입니다. 일반 지역·자격 요건을 함께 확인해야 합니다."
+      },
+      "facts": {}
+    },
+    "https://athensmusicweek.gr/news/athens-music-week-2027-open-call-for-showcase-artists": {
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "artists from Greece and abroad",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "original music",
+          "value": [
+            "work"
+          ]
+        }
+      },
+      "localization": {
+        "pattern": "20 December 2026: Application deadline",
+        "title_ko": "아테네 뮤직 위크 2027 쇼케이스 공모",
+        "summary_ko": "자작곡을 공연하는 솔로 아티스트 및 밴드를 아테네 쇼케이스에 모집합니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "20 December 2026: Application deadline",
+          "value": "2026-12-20",
+          "time": null,
+          "timezone": null
+        }
+      }
+    },
+    "https://miff.com.au/submissions": {
+      "facts": {
+        "application_units": {
+          "pattern": "Submissions for the 75th Melbourne International Film Festival are open",
+          "value": [
+            "work"
+          ]
+        }
+      },
+      "localization": {
+        "pattern": "Round 5:\\s*16 February 2027",
+        "title_ko": "멜버른 국제영화제 2027 출품 공모",
+        "summary_ko": "멜버른 국제영화제 장·단편 출품 공모입니다. 상영 이력과 호주 초연 관련 조건은 부문별 규정을 확인해야 합니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Round 5:\\s*16 February 2027",
+          "value": "2027-02-16",
+          "time": null,
+          "timezone": null
+        }
+      }
+    },
+    "https://assets.ctfassets.net/5kzp88t3584k/S5TLkrZja4Ypi2Mhm5v4b/02d0d53d9ce57ede4e36d436bbb6e31c/Terms_of_Entry-International_Feature_Films_27.pdf": {
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "International Feature Films",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "International Feature Films",
+          "value": [
+            "work"
+          ]
+        }
+      },
+      "localization": {
+        "pattern": "Deadline:\\s*January 31, 2027",
+        "title_ko": "인스브루크 국제영화제 2027 장편 출품 공모",
+        "summary_ko": "오스트리아 인스브루크 국제영화제의 국제 장편 출품 공모입니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Deadline:\\s*January 31, 2027",
+          "value": "2027-01-31",
+          "time": null,
+          "timezone": null
+        }
+      }
+    },
+    "https://kranjfotofest.org/en/open-call-2027/": {
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "no thematic, age or regional restrictions",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "submit up to two projects",
+          "value": [
+            "work"
+          ]
+        }
+      },
+      "localization": {
+        "pattern": "Picter platform by 10 January 2027",
+        "title_ko": "크란 사진 페스티벌 2027 전시 공모",
+        "summary_ko": "슬로베니아 크란의 국제 사진 전시 공모입니다. 선정작에 제작비와 개막 주간 숙박을 지원합니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Picter platform by 10 January 2027",
+          "value": "2027-01-10",
+          "time": null,
+          "timezone": null
+        }
+      },
+      "support": {
+        "production": {
+          "pattern": "Production costs and three nights of accommodation",
+          "value": {
+            "stated": true,
+            "amount": null
+          }
+        },
+        "accommodation": {
+          "pattern": "Accommodation for three nights",
+          "value": {
+            "stated": true,
+            "amount": null
+          }
+        }
+      }
+    },
+    "https://www.castelloart.com/post/minoria-latent-photography-and-digital-art-open-call": {
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "Artists aged 18 and over, based anywhere in the world",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "one application of up to three works",
+          "value": [
+            "work"
+          ]
+        }
+      },
+      "localization": {
+        "pattern": "Deadline:\\s*20 December 2026, 23:59 CET",
+        "title_ko": "베네치아 MINORIA 사진·디지털 아트 전시 공모",
+        "summary_ko": "베네치아에서 사진과 출력 가능한 정지 디지털 작품을 모집합니다. 신청비가 있습니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Deadline:\\s*20 December 2026, 23:59 CET",
+          "value": "2026-12-20",
+          "time": "23:59",
+          "timezone": "Europe/Rome"
+        }
+      },
+      "support": {
+        "application_fee": {
+          "pattern": "Standard fee: EUR 35",
+          "value": {
+            "stated": true,
+            "amount": {
+              "amount": "35",
+              "currency": "EUR",
+              "basis": "stated",
+              "kind": "application_fee"
+            }
+          }
+        },
+        "participation_fee": {
+          "pattern": "no additional participation, printing or installation fee",
+          "value": {
+            "stated": false,
+            "amount": null
+          }
+        },
+        "production": {
+          "pattern": "production of one exhibition print",
+          "value": {
+            "stated": true,
+            "amount": null
+          }
+        }
+      }
+    },
+    "https://www.cini.it/wp-content/uploads/2026/11/PR-DAIR-2027-ENG.pdf": {
+      "facts": {},
+      "localization": {
+        "pattern": "international|residency",
+        "title_ko": "조르조 치니 재단 디지털 아트 레지던시 2027",
+        "summary_ko": "베네치아의 디지털 아트 레지던시 공모입니다."
+      }
+    },
+    "https://www.tujazz.com/qna": {
+      "facts": {},
+      "localization": {
+        "pattern": "Submission deadline: December 31, 2026",
+        "title_ko": "캐나다 T.U. 재즈 2027 뮤지션 공모",
+        "summary_ko": "캐나다 신진 뮤지션 프로그램 공모입니다. 공연 및 거주 자격은 공식 요강을 확인해야 합니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Submission deadline: December 31, 2026",
+          "value": "2026-12-31",
+          "time": null,
+          "timezone": null
+        }
+      }
+    },
+    "https://www.delfinafoundation.com/wp-content/uploads/media/Guidance-Notes_Delfina-Foundation-x-Espacio-23_2027_2028-1.pdf": {
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "(?:Be artists of Latin American and Caribbean nationality|Latin American and Caribbean nationality, living in Latin America)",
+          "value": "ineligible"
+        }
+      },
+      "localization": {
+        "pattern": "Latin American and Caribbean nationality",
+        "title_ko": "델피나·에스파시오 23 공동 레지던시",
+        "summary_ko": "중남미·카리브해 예술가를 대상으로 하는 레지던시입니다."
+      }
+    },
+    "https://akropoditi.com/en/dance-fest/open-call/terms-conditions/": {
+      "schedule": {
+        "deadline_date": {
+          "pattern": "open from 1 November 2026 to 1 December 2026",
+          "value": "2026-12-01",
+          "time": null,
+          "timezone": null
+        }
+      }
+    },
+    "https://iffi.at/en/news/film-submissions-iffi-36-may-25-to-30-2027/": {
+      "localization": {
+        "pattern": "International feature films with a running time of at least 60 minutes",
+        "title_ko": "인스브루크 국제영화제 2027 장편 공모",
+        "summary_ko": "오스트리아에 상영할 60분 이상 장편을 접수하며 아시아 제작작을 환영합니다."
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "January 31, 2027, at 11:59 p.m. CET",
+          "value": "2027-01-31",
+          "time": "23:59",
+          "timezone": "Europe/Vienna"
+        }
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "Films from Africa, Asia, Latin America",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "International feature films with a running time of at least 60 minutes",
+          "value": [
+            "work"
+          ]
+        },
+        "premiere_requirement": {
+          "pattern": "An Austrian premiere is desirable but not mandatory",
+          "value": "not_required"
+        }
+      }
+    },
+    "https://jiffindia.org/entryform.html": {
+      "localization": {
+        "pattern": "Entries for JIFF 2027 Now Open",
+        "title_ko": "자이푸르 국제영화제 2027 영화 출품",
+        "summary_ko": "인도 자이푸르의 단편·장편 영화 공모입니다. 아시아 장편 부문은 감독·제작 경력 요건이 있습니다."
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "for Asian feature fiction films.{0,70}minimum 5 films",
+          "value": "conditional"
+        },
+        "application_units": {
+          "pattern": "Films eligible for submission",
+          "value": [
+            "work"
+          ]
+        }
+      },
+      "schedule": {
+        "deadline_date": {
+          "pattern": "Final (?:film submission )?deadline\\s*:\\s*(?:15(?:th)? December|December 15(?:th)?)",
+          "value": "2026-12-15",
+          "time": null,
+          "timezone": null
+        }
+      }
+    },
+    "https://ars.electronica.art/createyourworld/en/prix/": {
+      "localization": {
+        "pattern": "lives in Austria at the annual submission deadline",
+        "title_ko": "아르스 일렉트로니카 u19 디지털 창작 공모",
+        "summary_ko": "오스트리아에 거주하는 19세 이하 창작자의 디지털 작품을 모집합니다."
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "lives in Austria at the annual submission deadline",
+          "value": "conditional"
+        }
+      }
+    },
+    "https://artcircle.at/files/artcircle/Uploads/Downloads/OPEN%20CALL%20AC%20Wolfgangsee%202027.pdf": {
+      "localization": {
+        "pattern": "Application Period: October 1st",
+        "title_ko": "아트 서클 볼프강제 2027 레지던시",
+        "summary_ko": "오스트리아 볼프강제에서 전문 예술가를 대상으로 창작 레지던시를 모집합니다."
+      }
+    },
+    "https://artistsatrisk.org/apply/": {
+      "localization": {
+        "pattern": "Eligible candidates usually face sustained persecution|Our Public Calls are always open",
+        "title_ko": "아티스츠 앳 리스크 긴급 레지던시",
+        "summary_ko": "위험과 박해를 겪는 예술가를 위한 국제 보호·레지던시 신청입니다."
+      }
+    },
+    "https://fabrica.org.uk/open-calls/interwoven-artist-residencies-open-call-for-artists": {
+      "localization": {
+        "pattern": "15 December 2026, 12 noon",
+        "title_ko": "파브리카 인터우븐 예술가 레지던시",
+        "summary_ko": "영국 파브리카의 예술가 레지던시입니다."
+      }
+    },
+    "https://mnwal.cl/en/residencia-2027": {
+      "localization": {
+        "pattern": "Application deadline 30 December 2026",
+        "title_ko": "칠레 MNWAL 2027 예술가 레지던시",
+        "summary_ko": "칠레의 예술가 레지던시 공모입니다."
+      }
+    },
+    "https://www.transformingtrash.org/residency": {
+      "localization": {
+        "pattern": "Applications Close: December 31, 2026",
+        "title_ko": "트랜스포밍 트래시 예술가 레지던시",
+        "summary_ko": "폐기물과 재사용을 주제로 하는 미국 예술가 레지던시입니다."
+      }
+    },
+    "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/humboldt-residency-programme/humboldt-residency-programme-call-for-applications": {
+      "localization": {
+        "pattern": "Deadline for applications is December 14, 2026",
+        "title_ko": "훔볼트 레지던시 프로그램 공모",
+        "summary_ko": "독일 훔볼트 재단의 레지던시 프로그램 신청입니다."
       }
     }
   }

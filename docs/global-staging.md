@@ -56,3 +56,34 @@ python scripts/export_global.py --active-only --output reports/global-active.jso
 | 마감 임박 | `schedule.deadline_at` 우선. 시각 미확인 건은 원문 날짜 정밀도로 처리 |
 
 현재 공개 기회 탭은 기존 테이블과 공개 정책을 사용합니다. 향후 연결 시 신규 스테이징 행을 검수한 뒤 게시하고, 표시할 때 현재 마감 시각을 다시 비교합니다. 스테이징 배치 생략은 기존 행의 삭제 명령이 아니므로 운영에 연결할 때에는 종료 상태를 반영할 경로와 검증 유효기간도 정해야 합니다.
+
+## 운영 설정과 검증
+
+승인 요청 전에 읽기 전용 연결로 `information_schema.columns`, `pg_policies`, `pg_constraint`와 기회 테이블의 기존 상태별 건수를 확인합니다. GitHub에서 확인한 기회 기능 브랜치 계약을 격리 DB에 재현했습니다. 운영 스키마를 직접 확인할 읽기 전용 접속 설정은 아직 없습니다.
+
+1. Supabase 환경과 프로젝트를 확인하고 승인된 운영 읽기 계정 또는 SQL 콘솔에서 실제 스키마를 비교합니다. 기존 국내 행의 키·상태 및 스테이징 스냅샷을 확보하고 복구 시점을 기록합니다.
+2. 승인된 환경에서 `202612080001_global_opportunity_staging.sql`을 적용한 뒤 `202612080002_global_review_and_batch_log.sql`을 적용합니다. 변경 범위는 해외 스테이징에 추가하는 초안·공식 검증 필드, 배치 로그 테이블, 서비스 역할 전용 RPC입니다. 기존 POPOK 공고 테이블에는 행이나 열을 추가하지 않습니다.
+3. 운영 반영 승인이 있을 때에만 비밀 관리 도구로 `SUPABASE_URL`과 `SUPABASE_SERVICE_ROLE_KEY`를 실행 환경에 주입합니다. 먼저 다음 드라이런을 실행합니다.
+
+```bash
+python scripts/export_global.py --format staging-batch --output reports/review-batch.json
+python scripts/stage_global_batch.py reports/review-batch.json --report reports/batch-preview.jsonl
+```
+
+검토한 파일을 적용할 때에는 `stage_global_batch.py`에 `--apply`와 새 실행 로그 경로를 지정합니다. 같은 입력의 배치 UUID는 동일합니다. `draft / needs_review / is_verified=false`가 신규 기본값이고, 재검증 시 기존 검수 상태를 유지합니다. 공식 검증 값은 `official_verification_status`로 별도 보관합니다. 새로운 배치는 SQL 예외 시 전량 롤백되며, 로컬 실행 로그에 오류 유형을 보존합니다.
+
+```sql
+select batch_id, requested, mutated, recorded_at
+from public.global_opportunity_ingest_batches
+order by recorded_at desc limit 10;
+
+select publication_status, review_status, is_verified, official_verification_status, count(*)
+from public.global_opportunity_staging
+group by 1, 2, 3, 4;
+
+select official_key, count(*)
+from public.global_opportunity_staging
+group by official_key having count(*) > 1;
+```
+
+배치의 요청 수와 실제 변경 수를 비교합니다. 문제가 생기면 배치 로그의 키와 사전 스냅샷을 대조하고 승인된 스테이징 행만 별도로 복구합니다. 운영 적재 또는 게시 권한 변경은 이번 검증에서 실행하지 않았습니다.

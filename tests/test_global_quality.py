@@ -12,7 +12,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from core.global_audit import _revalidated_schedule, audit_rows, inspect_opportunity, summarize
 from core.global_opportunity import normalize_global
 from core.global_quality import MATCH_FIELDS, matching_fields
-from core.global_reporting import active_summary, audit_changes
+from core.global_reporting import active_summary, audit_changes, audit_events
 from core.global_stage import export_audit, staging_batch, staging_plan
 from core.global_store import init_global, load_audit, save_audit
 from crawlers.public_http import CrawlError
@@ -187,6 +187,38 @@ class GlobalQualityTests(unittest.TestCase):
         self.assertEqual(report["failed_sources"], [])
         self.assertIn("--retry-failed", step.call_args_list[1].args)
         self.assertEqual(step.call_args_list[2].args[1], "audit")
+
+
+    def test_secondary_official_proof_requires_current_link_evidence(self):
+        guide = "https://example.com/calls/guide"
+        config = {"official_sources": {}, "rules": {OFFICIAL: {"verification_documents": [{
+            "url": guide, "connection_pattern": "current official guide",
+            "eligibility": {"pattern": "Artists of every nationality are eligible", "value": "eligible"},
+        }]}}}
+        notice = ("<h1>Festival Open Call 2027</h1><p>See the current official guide. "
+                  "Application deadline: 18 December 2026 20:30 CET. Submit a performance.</p>")
+        page = "<h1>Application guidelines</h1><p>Artists of every nationality are eligible. Submit your application online.</p>"
+        record = inspect({OFFICIAL: notice, guide: page}, config=config)
+        self.assertEqual(record["matching"]["eligibility_evidence"]["url"], guide)
+        self.assertEqual(record["quality"]["grade"], "B")
+        self.assertIsNone(record["readiness"]["support"]["airfare"]["stated"])
+        missing_link = inspect({OFFICIAL: notice.replace("current official guide", "festival news"), guide: page}, config=config)
+        self.assertEqual(missing_link["matching"]["korea_eligibility"], "unknown")
+
+    def test_application_login_required_and_daily_closed_count(self):
+        login = "https://example.com/login"
+        pages = {OFFICIAL: f"<h1>Festival Open Call 2027</h1><p>Open to all nationalities. "
+                           f"The application deadline is 18 December 2026 at 20:30 CET.</p>"
+                           f"<a href='{login}'>Apply now</a>",
+                 login: "<html><title>Sign in</title>Account login required.</html>"}
+        open_call = inspect(pages)
+        self.assertEqual(open_call["application"]["restriction"], "login_required")
+        a = {"checked_at": NOW.isoformat(), "records": [open_call]}
+        b = {**a, "records": [{**open_call, "status": "closed"}]}
+        report = audit_events(a, b, audit_changes(a, b))
+        self.assertEqual(report["closed"], 1)
+        self.assertEqual(report["cancelled"], 0)
+        self.assertEqual(report["removed_http_410"], 0)
 
 
 if __name__ == "__main__":

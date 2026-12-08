@@ -103,6 +103,140 @@
           "last_verified_date": {
             "type": "string",
             "format": "date"
+          },
+          "quality": {
+            "type": "object",
+            "required": [
+              "grade",
+              "official",
+              "recruitment",
+              "application",
+              "korea_eligibility",
+              "duplicate"
+            ],
+            "properties": {
+              "grade": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "duplicate": {
+                "type": "boolean"
+              },
+              "official": {
+                "type": "string"
+              },
+              "recruitment": {
+                "$ref": "#/$defs/status"
+              },
+              "application": {
+                "type": "string"
+              },
+              "korea_eligibility": {
+                "enum": [
+                  "eligible",
+                  "conditional",
+                  "ineligible",
+                  "unknown"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "readiness": {
+            "type": "object",
+            "properties": {
+              "support": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "stated": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "amount": {
+                      "$ref": "#/$defs/matching/properties/funding_amount"
+                    },
+                    "evidence": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/evidence"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "stated",
+                    "amount",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "work": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "value": {},
+                    "evidence": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/evidence"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "qualifications": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "value": {},
+                    "evidence": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/evidence"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "support",
+              "work",
+              "qualifications"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -172,6 +306,13 @@
         },
         "evidence": {
           "type": "string"
+        },
+        "restriction": {
+          "enum": [
+            "login_required",
+            "robots_policy",
+            "access_restricted"
+          ]
         }
       },
       "required": [
@@ -644,7 +785,8 @@
             "prize",
             "application_fee",
             "work_fee",
-            "production"
+            "production",
+            "participation_fee"
           ]
         },
         "basis": {

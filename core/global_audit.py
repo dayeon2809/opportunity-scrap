@@ -16,6 +16,8 @@ from core.global_dates import KST, deadline_instant, deadline_parts, lifecycle, 
 from core.global_dedupe import edition_key, representatives
 from core.global_opportunity import ACTIVE, normalize_global
 from core.global_quality import matching_fields, redacted_quote
+from core.global_readiness import quality, readiness_fields
+from core.global_stage import _official_key
 from core.normalize import canonicalize_url, clean_text
 from crawlers.global_sources import _html_record, _pdf_record, _scope, _soup
 from crawlers.public_http import CrawlError, PublicHTTP, public_url, site
@@ -124,6 +126,7 @@ def _fetch_source(row, entry, config, http):
 
 def _check_application(http, document, page, rules, errors):
     candidates = list(dict.fromkeys([*rules.get("application_urls", []), *page["applications"]]))
+    failures = []
     for url in candidates[:3]:
         try:
             result = document if url == document.url else http.get(url)
@@ -141,14 +144,23 @@ def _check_application(http, document, page, rules, errors):
             status = "portal_reachable" if rules.get("application_portal") or site(result.url) in PORTALS else "reachable"
             return {"status": status, "url": result.url}
         except (CrawlError, ValueError, RequestException, PdfReadError) as error:
-            errors.append({"stage": "application", "state": _failure(error), "reason": str(error)})
+            reason = str(error)
+            state = _failure(error)
+            errors.append({"stage": "application", "state": state, "reason": reason})
+            if "sign-in" in reason or re.search(r"HTTP 401\b", reason):
+                restriction = "login_required"
+            elif "robots.txt" in reason:
+                restriction = "robots_policy"
+            else:
+                restriction = "access_restricted"
+            failures.append({"status": state, "url": url, **({"restriction": restriction} if state == "restricted" else {})})
     text = clean_text(page["text"])
     if quote := EMAIL_SUBMISSION.search(text):
         return {"status": "email_in_official_call", "url": None, "evidence": redacted_quote(quote.group())}
     if rules.get("form_on_official_page") and re.search(rules["form_on_official_page"], text, re.I):
         return {"status": "stated_on_official_page", "url": document.url}
-    if candidates:
-        return {"status": errors[-1]["state"], "url": candidates[0]}
+    if failures:
+        return failures[0]
     return {"status": "not_found", "url": None}
 
 
@@ -183,6 +195,20 @@ def _revalidated_schedule(detail, page, rules, now):
     return schedule, status, {field: redacted_quote(quote) for field, quote in audit_evidence.items()}
 
 
+
+def _verification_documents(http, document, text, rules, errors):
+    proofs = {}
+    for item in rules.get("verification_documents", []):
+        if not _scope(text, item["connection_pattern"]):
+            continue
+        try:
+            source = http.get(item["url"])
+            page = _parse(source, {}, item.get("title", "Official application guidelines"))
+            proofs[item["url"]] = (source.url, clean_text(page["text"]))
+        except (CrawlError, ValueError, RequestException, PdfReadError) as error:
+            errors.append({"stage": "verification_document", "state": _failure(error), "reason": str(error)})
+    return proofs
+
 def inspect_opportunity(row, entry, config, http, now):
     previous = row["global_details"]
     result = {
@@ -197,6 +223,7 @@ def inspect_opportunity(row, entry, config, http, now):
     result["official"] = {"status": official_status, "url": document.url if document else previous["official_url"]}
     result["issues"] = errors
     if not document:
+        result["quality"] = quality(result)
         return result
 
     rules = config["rules"].get(canonicalize_url(document.url), {})
@@ -221,6 +248,27 @@ def inspect_opportunity(row, entry, config, http, now):
         status = "unknown"
         errors.append({"stage": "application", "reason": "application form closed while notice appears active"})
     metadata = matching_fields(text, document.url, eligibility_text=eligibility, curated=rules.get("facts"))
+    secondary = _verification_documents(http, document, text, rules, errors)
+    for item in rules.get("verification_documents", []):
+        if item["url"] not in secondary or "eligibility" not in item:
+            continue
+        evidence_url, evidence_text = secondary[item["url"]]
+        criterion = item["eligibility"]
+        if match := re.search(criterion["pattern"], evidence_text, re.I):
+            status_from_faq = criterion["value"]
+            if metadata["korea_eligibility"] not in {"unknown", status_from_faq}:
+                metadata["korea_eligibility"] = "unknown"
+                metadata["eligibility_evidence"] = None
+                metadata["evidence"].pop("korea_eligibility", None)
+                errors.append({"stage": "eligibility", "reason": "Official documents provide conflicting conditions"})
+                break
+            evidence_item = {"url": evidence_url, "quote": redacted_quote(match.group())}
+            metadata["korea_eligibility"] = status_from_faq
+            metadata["eligibility_evidence"] = evidence_item
+            metadata["evidence"]["korea_eligibility"] = evidence_item
+    result["readiness"] = readiness_fields(text, document.url, metadata, rules, secondary)
+    if rules.get("official_edition"):
+        result["official_edition"] = rules["official_edition"]
     localization = rules.get("localization", {})
     localized = localization if localization.get("pattern") and _scope(text, localization["pattern"]) else {}
     # Keep the normalized notice hash locally so the next audit can report edits without storing full text.
@@ -236,6 +284,7 @@ def inspect_opportunity(row, entry, config, http, now):
     result.update(status=status, title=detail["title_original"], country=detail["country"],
                   organizer=detail["organizer"], type=rules.get("type") or detail["opportunity_type"],
                   schedule=schedule, schedule_evidence=evidence, matching=metadata)
+    result["quality"] = quality(result)
     return result
 
 
@@ -290,4 +339,14 @@ def audit_rows(rows, entries, *, workers=8, delay=1.0, now=None):
     with ThreadPoolExecutor(max_workers=workers) as executor:
         records = [record for group in executor.map(run, groups.values()) for record in group]
     records.sort(key=lambda record: (record["source"], record["external_id"]))
+    verified = defaultdict(list)
+    for record in records:
+        record.setdefault("quality", quality(record))
+        if record["official"]["status"] == "verified":
+            verified[_official_key(record)].append(record)
+    for duplicates in verified.values():
+        winner = max(duplicates, key=lambda record: record["application"]["status"] == "reachable")
+        for record in duplicates:
+            if record is not winner:
+                record["quality"] = quality(record, duplicate=True)
     return {"schema_version": 1, "checked_at": now.isoformat(), "summary": summarize(records), "records": records}

@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
 
 from core.config import SQLITE_PATH
 from core.global_dates import KST
-from core.global_reporting import active_summary, audit_changes
+from core.global_reporting import active_summary, audit_changes, audit_events
 from core.global_stage import export_audit
 from core.global_store import init_global, load_audit, source_states
 from core.sqlite_store import connection
@@ -66,9 +66,13 @@ def daily(args, directory, started_at):
     if changes is not None:
         (directory / "changes.json").write_text(json.dumps(changes, indent=2) + "\n")
     verified = export_audit(audit, active_only=True)["records"] if audit else []
+    finished_at = datetime.now(KST)
     return {
         "started_at": started_at.isoformat(),
-        "finished_at": datetime.now(KST).isoformat(),
+        "finished_at": finished_at.isoformat(),
+        "elapsed_seconds": round((finished_at - started_at).total_seconds(), 2),
+        "api_usage": {"ai_requests": 0, "cost_usd": "0.00"},
+        "events": audit_events(previous, audit, changes) if audit else None,
         "collection_exit": collect_exit, "retry_exit": retry_exit, "audit_exit": audit_exit,
         "domestic_inventory": domestic, "source_outcomes": attempts, "failed_sources": failed,
         "global_inventory": audit["summary"]["reviewed"] if audit else None,

@@ -2455,5 +2455,690 @@
     "priority": 0,
     "verified_date": "2026-12-08",
     "verified_samples": 1
+  },
+  {
+    "id": "pacific_dance",
+    "name": "Pacific Dance New Zealand",
+    "country": "NZ",
+    "host_country": "NZ",
+    "region": "Oceania",
+    "url": "https://www.pacificdance.org.nz/pacific-dance-festival-2027-artist-callout",
+    "title": "Pacific Dance Festival 2027 Artist Call",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "dance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "listing_url": "https://www.pacificdance.org.nz/"
+  },
+  {
+    "id": "te_pou",
+    "name": "Te Pou Theatre",
+    "country": "NZ",
+    "host_country": "NZ",
+    "region": "Oceania",
+    "url": "https://www.tepoutheatre.nz/nohonga-2027-creative-residencies/",
+    "title": "Nohonga 2027 Creative Residencies",
+    "method": "html_detail",
+    "default_type": "residency",
+    "genres": [
+      "theatre"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "bacc_pap",
+    "name": "Bangkok Art and Culture Centre",
+    "country": "TH",
+    "host_country": "TH",
+    "region": "Asia",
+    "url": "https://www.bacc.or.th/en/events/95963",
+    "title": "BACC PAP 2027 Open Call",
+    "method": "html_detail",
+    "default_type": "performance_call",
+    "genres": [
+      "performance"
+    ],
+    "enabled": false,
+    "verification": "access_restricted",
+    "priority": 0
+  },
+  {
+    "id": "sam_residencies",
+    "name": "Singapore Art Museum",
+    "country": "SG",
+    "host_country": "SG",
+    "region": "Asia",
+    "url": "https://www.singaporeartmuseum.sg/residencies/announcements/open-call-cycle-4",
+    "title": "SAM Residencies Open Call Cycle 4 2027/2028",
+    "method": "html_detail",
+    "default_type": "residency",
+    "genres": [
+      "visual_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "akiyoshidai",
+    "name": "Akiyoshidai International Art Village",
+    "country": "JP",
+    "host_country": "JP",
+    "region": "Asia",
+    "url": "https://aiav.jp/en/11378/",
+    "title": "Akiyoshidai Artist in Residence Fellowship 2027",
+    "method": "html_detail",
+    "default_type": "residency",
+    "genres": [
+      "multidisciplinary"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "listing_url": "https://aiav.jp/en/programs/"
+  },
+  {
+    "id": "tainan_air",
+    "name": "Tainan Cultural Affairs Bureau",
+    "country": "TW",
+    "host_country": "TW",
+    "region": "Asia",
+    "url": "https://air-culture.tainan.gov.tw/index.php?id=3&inter=plan&lang=en",
+    "title": "AIR in Tainan 2027 Open Call",
+    "method": "html_detail",
+    "default_type": "residency",
+    "genres": [
+      "visual_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "red_art",
+    "name": "Red Gallery",
+    "country": "AU",
+    "host_country": "AU",
+    "region": "Oceania",
+    "url": "https://www.redgallery.com.au/red-art-prize-2027",
+    "title": "Red Art Prize 2027",
+    "method": "html_detail",
+    "default_type": "exhibition",
+    "genres": [
+      "visual_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "nara",
+    "name": "Residencias NARA",
+    "country": "CO",
+    "host_country": "CO",
+    "region": "Latin America",
+    "url": "https://www.residenciasnara.com/convocatoria",
+    "title": "NARA Artist Residency 2027 Call",
+    "method": "html_detail",
+    "default_type": "residency",
+    "genres": [
+      "multidisciplinary"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "application_label": "apply|submit|application|inscripci[oó]n|postula|entry form",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "listing_url": "https://www.residenciasnara.com/convocatoria"
+  },
+  {
+    "id": "casanailha",
+    "name": "Casa Na Ilha",
+    "country": "BR",
+    "host_country": "BR",
+    "region": "Latin America",
+    "url": "https://www.casanailha.org/ilhabela-island-brazil/",
+    "title": "Casa Na Ilha Ilhabela Residency 2027",
+    "method": "html_detail",
+    "default_type": "residency",
+    "genres": [
+      "multidisciplinary"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "application_label": "apply|submit|application|inscripci[oó]n|postula|entry form",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "listing_url": "https://www.casanailha.org/apply-now/"
+  },
+  {
+    "id": "teatro_a_mil",
+    "name": "Fundación Teatro a Mil",
+    "country": "CL",
+    "host_country": "CL",
+    "region": "Latin America",
+    "url": "https://teatroamil.cl/formularios/postulacion-2027/",
+    "title": "Festival Teatro a Mil 2027 Convocatoria",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "theatre"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "listing_url": "https://teatroamil.cl/"
+  },
+  {
+    "id": "fitza",
+    "name": "FITZA",
+    "country": "CL",
+    "host_country": "CL",
+    "region": "Latin America",
+    "url": "https://fitza.cl/wp-content/themes/fitza-escena-norte/documents/bases-fitza-2027.pdf",
+    "title": "FITZA 2027 Convocatoria",
+    "method": "pdf",
+    "default_type": "festival_call",
+    "genres": [
+      "theatre"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "salta_pivo",
+    "name": "Salta art / Pivô",
+    "country": "BR",
+    "host_country": "BR",
+    "region": "Latin America",
+    "url": "https://saltaart.org/uploads/2026/11/Open-Call_Salta-art_Pivo-Salvador_2027.pdf",
+    "title": "Salta art Pivô Salvador 2027 Open Call",
+    "method": "pdf",
+    "default_type": "residency",
+    "genres": [
+      "visual_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "saison",
+    "name": "The Saison Foundation",
+    "country": "JP",
+    "host_country": "JP",
+    "region": "Asia",
+    "url": "https://www.saison.or.jp/en/application",
+    "title": "Saison Foundation Application",
+    "method": "html_detail",
+    "default_type": "residency",
+    "genres": [
+      "performance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "application_label": "apply|submit|application|inscripci[oó]n|postula|entry form",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "newworks_ca",
+    "name": "New Works",
+    "country": "CA",
+    "host_country": "CA",
+    "region": "North America",
+    "url": "https://www.newworks.ca/call-for-applications/",
+    "title": "New Works Call for Applications",
+    "method": "html_detail",
+    "default_type": "performance_call",
+    "genres": [
+      "dance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "listing_url": "https://www.newworks.ca/call-for-applications/"
+  },
+  {
+    "id": "hot_docs",
+    "name": "Hot Docs",
+    "country": "CA",
+    "host_country": "CA",
+    "region": "North America",
+    "url": "https://hotdocs.ca/industry/submit/submit-a-film",
+    "title": "Hot Docs 2027 Call for Films",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "listing_url": "https://hotdocs.ca/industry/submit/submit-a-film"
+  },
+  {
+    "id": "circada",
+    "name": "Festival Circada",
+    "country": "ES",
+    "host_country": "ES",
+    "region": "Europe",
+    "url": "https://festivalcircada.com/en/convocatoria-panorama-2/",
+    "title": "Panorama Circada 2027 Open Call",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "circus"
+    ],
+    "enabled": false,
+    "verification": "access_restricted",
+    "priority": 0
+  },
+  {
+    "id": "circus_dance_short",
+    "name": "CircusDanceFestival",
+    "country": "DE",
+    "host_country": "DE",
+    "region": "Europe",
+    "url": "https://www.circus-dance-festival.de/en/news/",
+    "method": "html_list",
+    "default_type": "media_call",
+    "genres": [
+      "circus"
+    ],
+    "enabled": false,
+    "verification": "adapter_failed",
+    "priority": 0,
+    "detail_path": "/news/[^/]+/?$"
+  },
+  {
+    "id": "akropoditi",
+    "name": "Akropoditi DanceFest",
+    "country": "GR",
+    "host_country": "GR",
+    "region": "Europe",
+    "url": "https://akropoditi.com/en/dance-fest/open-call/terms-conditions/",
+    "title": "Akropoditi DanceFest 2027 Open Call",
+    "method": "html_detail",
+    "default_type": "festival_call",
+    "genres": [
+      "dance"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "emaf_2027",
+    "name": "European Media Art Festival",
+    "country": "DE",
+    "host_country": "DE",
+    "region": "Europe",
+    "url": "https://ff.emaf.de/files/docs/emaf-40_call-for-entries_reglement.pdf",
+    "title": "EMAF 2027 Call for Entries",
+    "method": "pdf",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "oberhausen",
+    "name": "International Short Film Festival Oberhausen",
+    "country": "DE",
+    "host_country": "DE",
+    "region": "Europe",
+    "url": "https://www.kurzfilmtage.de/en/press/detail/call-for-entries-2027/",
+    "title": "Oberhausen 2027 Call for Entries",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "itfs",
+    "name": "ITFS Stuttgart",
+    "country": "DE",
+    "host_country": "DE",
+    "region": "Europe",
+    "url": "https://itfs.de/en/professionals_talents/submit/",
+    "title": "ITFS 2027 Call for Films",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "application_label": "apply|submit|application|inscripci[oó]n|postula|entry form",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "listing_url": "https://itfs.de/en/professionals_talents/submit/"
+  },
+  {
+    "id": "animator",
+    "name": "Animator Festival",
+    "country": "PL",
+    "host_country": "PL",
+    "region": "Europe",
+    "url": "https://animator-festival.com/en/news/future-dreamers-discover-the-open-call-for-the-20th-animator/",
+    "title": "Animator 2027 Open Call",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": false,
+    "verification": "adapter_failed",
+    "priority": 0,
+    "listing_url": "https://animator-festival.com/en/news/"
+  },
+  {
+    "id": "pictoplasma",
+    "name": "Pictoplasma",
+    "country": "DE",
+    "host_country": "DE",
+    "region": "Europe",
+    "url": "https://conference.pictoplasma.com/animation/",
+    "title": "Pictoplasma 2027 Animation Submissions",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "application_label": "apply|submit|application|inscripci[oó]n|postula|entry form",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "sehsuechte",
+    "name": "Sehsüchte",
+    "country": "DE",
+    "host_country": "DE",
+    "region": "Europe",
+    "url": "https://sehsuechte.de/en/call-for-entries/",
+    "title": "Sehsüchte 2027 Call for Entries",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1,
+    "listing_url": "https://sehsuechte.de/en/call-for-entries/"
+  },
+  {
+    "id": "gjon_mili",
+    "name": "Gjon Mili International Video Art Festival",
+    "country": "XK",
+    "host_country": "AL",
+    "region": "Europe",
+    "url": "https://gjonmili-ivaf.com/wp-content/uploads/2026/10/Gjon_Mili_Residency_2027_Programme_Details.pdf",
+    "title": "Gjon Mili Residency 2027",
+    "method": "pdf",
+    "default_type": "residency",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "delfina_espacio",
+    "name": "Delfina Foundation and Espacio 23",
+    "country": "GB",
+    "host_country": "GB",
+    "region": "Europe",
+    "url": "https://www.delfinafoundation.com/wp-content/uploads/media/Guidance-Notes_Delfina-Foundation-x-Espacio-23_2027_2028-1.pdf",
+    "title": "Delfina Foundation x Espacio 23 2027/2028 Residency",
+    "method": "pdf",
+    "default_type": "residency",
+    "genres": [
+      "visual_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "hniff",
+    "name": "Hollywood North International Film Festival",
+    "country": "CA",
+    "host_country": "CA",
+    "region": "North America",
+    "url": "https://hollywoodnorthfilmfestival.org/submit",
+    "title": "HNIFF 2027 Call for Entries",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "brazil_funarte",
+    "name": "Funarte",
+    "country": "BR",
+    "host_country": "BR",
+    "region": "Latin America",
+    "url": "https://www.gov.br/funarte/pt-br/fomento",
+    "method": "html_list",
+    "default_type": "grant",
+    "genres": [
+      "performance"
+    ],
+    "enabled": false,
+    "verification": "adapter_failed",
+    "priority": 0,
+    "detail_path": "/fomento/[^/]+/?$"
+  },
+  {
+    "id": "athens_music",
+    "name": "Athens Music Week",
+    "country": "GR",
+    "host_country": "GR",
+    "region": "Europe",
+    "url": "https://athensmusicweek.gr/news/athens-music-week-2027-open-call-for-showcase-artists",
+    "method": "html_detail",
+    "default_type": "showcase",
+    "genres": [
+      "music"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "listing_url": "https://athensmusicweek.gr/opportunities",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "miff",
+    "name": "Melbourne International Film Festival",
+    "country": "AU",
+    "host_country": "AU",
+    "region": "Oceania",
+    "url": "https://miff.com.au/submissions",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "page_only",
+    "priority": 0,
+    "listing_url": "https://miff.com.au/submissions",
+    "title": "Melbourne International Film Festival 2027 Film Submissions",
+    "body_selector": "body"
+  },
+  {
+    "id": "iffi",
+    "name": "International Film Festival Innsbruck",
+    "country": "AT",
+    "host_country": "AT",
+    "region": "Europe",
+    "url": "https://iffi.at/en/news/film-submissions-iffi-36-may-25-to-30-2027/",
+    "method": "html_detail",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "application_label": "iffi.filmchief.com|submit",
+    "listing_url": "https://iffi.at/en/submissions/",
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "kranj",
+    "name": "Kranj Foto Fest",
+    "country": "SI",
+    "host_country": "SI",
+    "region": "Europe",
+    "url": "https://kranjfotofest.org/en/open-call-2027/",
+    "method": "html_detail",
+    "default_type": "exhibition",
+    "genres": [
+      "visual_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "minoria",
+    "name": "Castello Art",
+    "country": "IT",
+    "host_country": "IT",
+    "region": "Europe",
+    "url": "https://www.castelloart.com/post/minoria-latent-photography-and-digital-art-open-call",
+    "method": "html_detail",
+    "default_type": "exhibition",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "cini_dair",
+    "name": "Fondazione Giorgio Cini",
+    "country": "IT",
+    "host_country": "IT",
+    "region": "Europe",
+    "url": "https://www.cini.it/wp-content/uploads/2026/11/PR-DAIR-2027-ENG.pdf",
+    "method": "pdf",
+    "default_type": "residency",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "tujazz",
+    "name": "Emerging Artists Association",
+    "country": "CA",
+    "host_country": "CA",
+    "region": "North America",
+    "url": "https://www.tujazz.com/qna",
+    "method": "html_detail",
+    "default_type": "showcase",
+    "genres": [
+      "music"
+    ],
+    "enabled": true,
+    "verification": "collected",
+    "priority": 0,
+    "verified_date": "2026-12-08",
+    "verified_samples": 1
+  },
+  {
+    "id": "jiff",
+    "name": "Jaipur International Film Festival",
+    "country": "IN",
+    "host_country": "IN",
+    "region": "Asia",
+    "method": "html_detail",
+    "url": "https://jiffindia.org/entryform.html",
+    "listing_url": "https://www.jiffindia.org/deadline.php",
+    "default_type": "media_call",
+    "genres": [
+      "media_arts"
+    ],
+    "enabled": true,
+    "verification": "page_only",
+    "priority": 0,
+    "application_label": "Entry Form|Submit Your Film"
   }
 ]
