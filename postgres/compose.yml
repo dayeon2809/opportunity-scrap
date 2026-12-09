@@ -1,0 +1,16 @@
+name: popok-opportunity-dev
+services:
+  postgres:
+    image: postgres:17
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=20"]
+    environment:
+      POSTGRES_DB: popok_opportunity_dev
+      POSTGRES_USER: opportunity_dev
+      POSTGRES_PASSWORD: ${POPOK_DEV_POSTGRES_PASSWORD:?Set a private development password}
+    ports:
+      - "127.0.0.1:${POPOK_DEV_POSTGRES_PORT:-55437}:5432"
+    volumes:
+      - inventory:/var/lib/postgresql/data
+    shm_size: 128mb
+volumes:
+  inventory:

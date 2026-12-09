@@ -1,4 +1,4 @@
-"""Run the private SQLite collection and audit under one per-database lock."""
+"""Run private collection and audit under one per-database lock."""
 
 import argparse
 import fcntl
@@ -7,7 +7,7 @@ import os
 import subprocess
 import sys
 import tempfile
-from contextlib import closing
+from contextlib import closing, contextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -21,6 +21,7 @@ from core.global_reporting import active_summary, audit_changes, audit_events
 from core.global_stage import export_audit
 from core.global_store import init_global, load_audit, source_states
 from core.sqlite_store import connection
+from core.inventory_adapter import inventory, selected_backend
 
 
 def run_step(directory, step, script, *args):
@@ -28,6 +29,7 @@ def run_step(directory, step, script, *args):
     env = {
         **os.environ, "SQLITE_PATH": str(SQLITE_PATH.resolve()), "OPPORTUNITY_FACTS_ONLY": "true",
         "SUPABASE_URL": "", "SUPABASE_SERVICE_ROLE_KEY": "", "OPENAI_API_KEY": "",
+        "DATABASE_BACKEND": selected_backend(), "DATABASE_FALLBACK": "",
     }
     with (directory / f"{step}.log").open("w", encoding="utf-8") as log:
         result = subprocess.run(
@@ -61,7 +63,7 @@ def daily(args, directory, started_at):
                 attempts[item["source"]] = health[item["source"]]["outcome"]
     failed = sorted(source for source, state in attempts.items() if state in {"failed", "partial"})
     with closing(connection()) as db:
-        domestic = db.execute("SELECT count(*) FROM opportunities WHERE source IN ('artmore', 'artnuri')").fetchone()[0]
+        domestic = db.execute("SELECT count(*) AS total FROM opportunities WHERE source IN ('artmore', 'artnuri')").fetchone()["total"]
     changes = audit_changes(previous, audit) if audit else None
     if changes is not None:
         (directory / "changes.json").write_text(json.dumps(changes, indent=2) + "\n")
@@ -84,6 +86,19 @@ def daily(args, directory, started_at):
     }
 
 
+
+@contextmanager
+def sqlite_lock():
+    lock = Path(f"{SQLITE_PATH.resolve()}.daily.lock")
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+        else:
+            yield True
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports", type=Path, default=ROOT / "reports" / "daily")
@@ -92,12 +107,10 @@ def main():
     parser.add_argument("--workers", type=int, default=4, choices=range(1, 9), metavar="1..8")
     args = parser.parse_args()
     os.umask(0o077)
-    lock = Path(f"{SQLITE_PATH.resolve()}.daily.lock")
-    lock.parent.mkdir(parents=True, exist_ok=True)
-    with lock.open("a") as handle:
-        try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+    adapter = inventory(SQLITE_PATH)
+    lock = adapter.daily_lock() if adapter.name == "postgresql" else sqlite_lock()
+    with lock as acquired:
+        if not acquired:
             print("Daily collection already running for this database.")
             return 75
         now = datetime.now(KST)
@@ -109,6 +122,8 @@ def main():
             file.write(payload)
         (directory / "daily.json").write_text(payload, encoding="utf-8")
         Path(file.name).replace(args.reports / "latest.json")
+        if adapter.name == "postgresql":
+            adapter.record_daily(report)
     print(payload, end="")
     return 0 if report["ok"] else 1
 

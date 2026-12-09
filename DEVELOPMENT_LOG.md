@@ -1,5 +1,12 @@
 # 개발 기록
 
+## 2026-12-08 KST · PostgreSQL 개발 브랜치와 AWS 설계
+
+- `feature/postgresql-migration`을 Draft PR #3의 검증 커밋 `bebc71647c1e263b405d5b50ee165e9a0fbfb124`에서 분기했습니다. [분기 기준](https://github.com/dayeon2809/opportunity-scrap/commit/bebc71647c1e263b405d5b50ee165e9a0fbfb124)
+- SQLite, PostgreSQL 인벤토리와 Supabase 명시적 스테이징 어댑터를 구성했습니다. 전용 UNIX 소켓의 PostgreSQL 17.12에서 국내 44행과 해외 213행, 수집 상태 97행, 감사 스냅샷 11행을 이전했고 원문 버전을 257행 보존했습니다. 재실행 신규 0행, 모집 중 80건의 양쪽 내보내기 일치를 확인했습니다.
+- Python 회귀·통합 33개와 로컬 API 검증을 수행했습니다. 합성 1천·1만·10만 건 실행 계획과 측정값을 [이전 문서](docs/postgresql-migration.md)에 기록했습니다.
+- POPOK 공개·관리 API 계약, 읽기 전용 Supabase 의존성 감사, 서울 리전 RDS 설계와 비용 추정, 운영 전환·복구 계획을 추가했습니다. 운영 DB·AWS 리소스·사용자 서비스·스케줄에는 적용하지 않았습니다.
+
 ## 2026-12-08 KST · 해외 공고 생산 준비와 자격 재검증
 
 - Draft PR #3의 `baddc09` 이후에 공식 목록 탐색, 별도 요강 근거 확인, 신청 제한 사유, 품질 A–D, 지원 금액·여부 및 작품 조건을 구조화했습니다.

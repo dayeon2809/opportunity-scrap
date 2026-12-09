@@ -1,19 +1,21 @@
 import json
-import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 
 from core.config import SQLITE_PATH
+from core.inventory_adapter import PostgreSQLAdapter, inventory, initialize_postgres
 
 
 def connection():
-    SQLITE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(SQLITE_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+    return inventory(SQLITE_PATH).connect()
 
 
 def init_db():
-    with connection() as conn:
+    adapter = inventory(SQLITE_PATH)
+    if isinstance(adapter, PostgreSQLAdapter):
+        initialize_postgres(adapter.dsn)
+        return
+    with closing(adapter.connect()) as conn, conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS opportunities (
                 source TEXT NOT NULL,
@@ -34,7 +36,7 @@ def init_db():
 def save_rows(rows: list[dict], raw_by_key: dict[tuple[str, str], dict], errors_by_key: dict[tuple[str, str], list[str]]) -> int:
     init_db()
     now = datetime.now(timezone.utc).isoformat()
-    with connection() as conn:
+    with closing(connection()) as conn, conn:
         for row in rows:
             key = (row["source"], row["external_id"])
             conn.execute("""
