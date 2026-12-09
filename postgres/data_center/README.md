@@ -1,0 +1,7 @@
+# POPOK Data Center read contract
+
+Use the existing loopback `scripts/preview_api.py` service. The Data Center routes require a separate bearer secret with at least 32 characters. Configure `DATA_CENTER_DATABASE_URL`, `DATA_CENTER_READ_TOKEN` and one of `DATA_CENTER_ENVIRONMENT=development|staging|production`. Use different DSNs and secrets by environment. Grant this login only CONNECT, schema USAGE and SELECT on the catalog/audit views and inventory tables named by these queries. Do not reuse the editorial write role or its token. The API sends neither DSNs nor raw crawl errors.
+
+`GET /v1/data-center/{overview,opportunities,sources,crawl,database}` returns `schema_version: 1`, environment, section, transaction read-only state and the selected section's payload. Opportunities supports the original filters and a zero-based offset in multiples of 25. Exports use `export=1` with up to 1,000 rows and at most one run per three seconds per service instance. Listing never fetches the other tabs. Overview and database aggregates are cached for 30 seconds. Three PostgreSQL connections per process, short lock/statement timeouts and a bounded pool wait protect the server. The staging environment includes officially audited draft items; production reads its own catalog. No end-user publication state changes.
+
+The consumer is responsible for its own personal-account authorization before supplying this server credential. Keep DB and internal API ports private. TLS gateways, if used, must enforce the same boundary.

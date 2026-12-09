@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
 
 from core.inventory_adapter import PostgreSQLAdapter
 from core.global_editorial import editorial_records
+from core.data_center import Busy, DataCenter, ExportLimited, SECTIONS
 
 PUBLIC = "id, scope, country, genres, application_units, korea_eligibility, economic_support, deadline_at, deadline_local_date, title, summary, official_url, updated_at"
 FACETS = {"scope": "scope", "country": "country", "korea_eligibility": "korea_eligibility",
@@ -61,7 +62,7 @@ def listing(conn, args, *, closing=False, international=False):
     return {"items": page, "next_cursor": cursor}
 
 
-def handler(reader, admin, token):
+def handler(reader, admin, token, data_center=None):
     from psycopg import Error
     from psycopg.rows import dict_row
 
@@ -86,6 +87,18 @@ def handler(reader, admin, token):
             try:
                 url = urlsplit(self.path)
                 args = parse_qs(url.query, max_num_fields=12)
+                if url.path.startswith("/v1/data-center/"):
+                    if not data_center or not data_center.authorized(self.headers.get("Authorization", "")):
+                        return self.send_json(401, {"error": "unauthorized"})
+                    section = url.path.removeprefix("/v1/data-center/")
+                    if section not in SECTIONS:
+                        return self.send_json(404, {"error": "not_found"})
+                    try:
+                        return self.send_json(200, data_center.read(section, args))
+                    except ExportLimited:
+                        return self.send_json(429, {"error": "export_rate_limited"})
+                    except Busy:
+                        return self.send_json(503, {"error": "pool_busy"})
                 is_admin = url.path.startswith("/v1/admin/")
                 if is_admin and not self.authorized():
                     return self.send_json(401, {"error": "unauthorized"})
@@ -169,7 +182,12 @@ def main():
     reader = PostgreSQLAdapter(os.getenv("DATABASE_URL"))
     admin_dsn = os.getenv("PREVIEW_ADMIN_DATABASE_URL")
     admin = PostgreSQLAdapter(admin_dsn) if admin_dsn else None
-    with ThreadingHTTPServer(("127.0.0.1", args.port), handler(reader, admin, os.getenv("PREVIEW_ADMIN_TOKEN"))) as server:
+    data_dsn = os.getenv("DATA_CENTER_DATABASE_URL")
+    data_token = os.getenv("DATA_CENTER_READ_TOKEN")
+    if data_token and data_token == os.getenv("PREVIEW_ADMIN_TOKEN"):
+        parser.error("Data Center and editorial admin must use distinct tokens")
+    data_center = DataCenter(data_dsn, data_token, os.getenv("DATA_CENTER_ENVIRONMENT")) if data_dsn else None
+    with ThreadingHTTPServer(("127.0.0.1", args.port), handler(reader, admin, os.getenv("PREVIEW_ADMIN_TOKEN"), data_center)) as server:
         server.serve_forever()
 
 
