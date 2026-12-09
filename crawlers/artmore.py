@@ -35,20 +35,37 @@ def _label(soup: BeautifulSoup, names: tuple[str, ...]):
 
 def parse_detail(html: str, item: dict) -> dict:
     soup = BeautifulSoup(html, "html.parser")
-    body = clean(soup.get_text(" "))
-    dates = parse_dates(body)
-    title_node = soup.select_one("h1,h2,h3,.title,th.subject")
-    organization = _label(soup, ("주관기관", "기관명", "회사명")) or "기관 미상"
+    title_node = soup.select_one(".jobs_dt_top h1, .jobs_dt_top h2, .jobs_dt_top h3, .jobs_dt_top .title")
+    title = clean(title_node.get_text(" ")) if title_node else item["title"]
+
+    organization = None
+    for stitle in soup.select(".jobs_dt_comp_stitle"):
+        if clean(stitle.get_text(" ")) == "기업명":
+            expl = stitle.find_next_sibling(class_="jobs_dt_comp_expl")
+            if expl:
+                organization = clean(expl.get_text(" "))
+            break
+    organization = organization or _label(soup, ("주관기관", "기관명", "회사명")) or "기관 미상"
+
     application = None
     for anchor in soup.select("a[href]"):
         if re.search(r"신청사이트|온라인신청|홈페이지|지원하기", clean(anchor.get_text(" "))):
             application = urljoin(item["source_url"], anchor.get("href"))
             break
-    description_node = soup.select_one(".view_cont,.board_view,.job_view,.content,#contents")
+    # Artmore accepts applications through some posting pages.
+    if not application:
+        application = item["source_url"]
+
+    deadline_cell = soup.select_one('td[data-tit="접수마감일"]')
+    deadline_dates = parse_dates(clean(deadline_cell.get_text(" "))) if deadline_cell else []
+    application_start_at = None
+    deadline = deadline_dates[-1] if deadline_dates else None
+
+    description_node = soup.select_one(".jobs_dt_cont,.view_cont,.board_view,.job_view,.content,#contents")
     image = soup.select_one(".view_cont img,.job_view img")
     return {
         "source": SOURCE, "external_id": item["external_id"],
-        "title": clean(title_node.get_text(" ")) if title_node else item["title"],
+        "title": title,
         "organization": organization, "source_url": item["source_url"],
         "original_publisher_url": application, "application_url": application,
         "opportunity_type": "job", "target_audience": [], "art_genres": ["all"],
@@ -56,9 +73,9 @@ def parse_detail(html: str, item: dict) -> dict:
         "description": clean(description_node.get_text(" ")) if description_node else None,
         "application_method": None, "contact": _label(soup, ("문의", "연락처")),
         "thumbnail_url": urljoin(item["source_url"], image.get("src")) if image and image.get("src") else None,
-        "published_at": None, "application_start_at": dates[0] if dates else None,
-        "deadline": dates[-1] if dates else None,
-        "raw_data": {"parser_version": 1, "scraped_at": datetime.now(timezone.utc).isoformat()},
+        "published_at": None, "application_start_at": application_start_at,
+        "deadline": deadline,
+        "raw_data": {"parser_version": 2, "scraped_at": datetime.now(timezone.utc).isoformat()},
     }
 
 

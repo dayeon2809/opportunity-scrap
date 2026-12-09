@@ -1,0 +1,815 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audited Global Opportunities v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "official_key": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source": {
+            "type": "string"
+          },
+          "external_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "organizer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "official_url": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "application": {
+            "$ref": "#/$defs/application"
+          },
+          "schedule": {
+            "$ref": "#/$defs/schedule"
+          },
+          "schedule_evidence": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "matching": {
+            "$ref": "#/$defs/matching"
+          },
+          "scope": {
+            "const": "international"
+          },
+          "title_ko": {
+            "type": "string"
+          },
+          "summary_ko": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "genres": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "last_verified_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "quality": {
+            "type": "object",
+            "required": [
+              "grade",
+              "official",
+              "recruitment",
+              "application",
+              "korea_eligibility",
+              "duplicate"
+            ],
+            "properties": {
+              "grade": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "duplicate": {
+                "type": "boolean"
+              },
+              "official": {
+                "type": "string"
+              },
+              "recruitment": {
+                "$ref": "#/$defs/status"
+              },
+              "application": {
+                "type": "string"
+              },
+              "korea_eligibility": {
+                "enum": [
+                  "eligible",
+                  "conditional",
+                  "ineligible",
+                  "unknown"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "readiness": {
+            "type": "object",
+            "properties": {
+              "support": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "stated": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "amount": {
+                      "$ref": "#/$defs/matching/properties/funding_amount"
+                    },
+                    "evidence": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/evidence"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "stated",
+                    "amount",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "work": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "value": {},
+                    "evidence": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/evidence"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "qualifications": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "value": {},
+                    "evidence": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/evidence"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "support",
+              "work",
+              "qualifications"
+            ],
+            "additionalProperties": false
+          },
+          "closure_evidence": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "required": [
+          "official_key",
+          "source",
+          "external_id",
+          "title",
+          "organizer",
+          "type",
+          "country",
+          "official_url",
+          "status",
+          "application",
+          "schedule",
+          "schedule_evidence",
+          "matching"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "checked_at",
+    "as_of",
+    "records"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "status": {
+      "enum": [
+        "open",
+        "closing_soon",
+        "rolling",
+        "upcoming",
+        "closed",
+        "cancelled",
+        "unknown"
+      ]
+    },
+    "application": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "reachable",
+            "portal_reachable",
+            "form_download",
+            "closed",
+            "email_in_official_call",
+            "stated_on_official_page",
+            "unavailable",
+            "restricted",
+            "unverified",
+            "not_found"
+          ]
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "restriction": {
+          "enum": [
+            "login_required",
+            "robots_policy",
+            "access_restricted"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "schedule": {
+      "type": "object",
+      "properties": {
+        "published_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "application_start_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline_time": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline_timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "program_start_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "program_end_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline_kst": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline_boundary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rolling": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "closed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cancelled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "published_date",
+        "application_start_date",
+        "deadline_date",
+        "deadline_time",
+        "deadline_timezone",
+        "result_date",
+        "program_start_date",
+        "program_end_date",
+        "deadline_at",
+        "deadline_kst",
+        "deadline_boundary",
+        "rolling",
+        "closed",
+        "cancelled"
+      ],
+      "additionalProperties": false
+    },
+    "matching": {
+      "type": "object",
+      "properties": {
+        "eligible_genres": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "work_format": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "work_duration": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/bounds"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/bounds"
+                      }
+                    }
+                  },
+                  "required": [
+                    "options"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "performer_count": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/bounds"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "technical_requirements": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "premiere_requirement": {
+          "anyOf": [
+            {
+              "enum": [
+                "premiere_required",
+                "prior_premiere_required",
+                "not_required",
+                "prior_premiere_excluded"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "touring_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "korea_eligibility": {
+          "enum": [
+            "eligible",
+            "conditional",
+            "ineligible",
+            "unknown"
+          ]
+        },
+        "eligibility_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "funding_amount": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/money"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/money"
+                      }
+                    }
+                  },
+                  "required": [
+                    "options"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "travel_support": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "accommodation_support": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "application_fee": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "application_units": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "individual",
+                  "group",
+                  "work"
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "airfare_support": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "performance_fee": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "production_support": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "performance_fee_amount": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/money"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/money"
+                      }
+                    }
+                  },
+                  "required": [
+                    "options"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "production_budget": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/money"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/money"
+                      }
+                    }
+                  },
+                  "required": [
+                    "options"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "eligible_genres",
+        "work_format",
+        "work_duration",
+        "performer_count",
+        "technical_requirements",
+        "premiere_requirement",
+        "touring_available",
+        "korea_eligibility",
+        "eligibility_evidence",
+        "funding_amount",
+        "travel_support",
+        "accommodation_support",
+        "application_fee",
+        "application_units",
+        "airfare_support",
+        "performance_fee",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "bounds": {
+      "type": "object",
+      "properties": {
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unrestricted": {
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "additionalProperties": false
+    },
+    "money": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string",
+          "pattern": "^\\d+(?:\\.\\d+)?$"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "grant",
+            "performance_fee",
+            "prize",
+            "application_fee",
+            "work_fee",
+            "production",
+            "participation_fee"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "minimum",
+            "maximum"
+          ]
+        },
+        "category": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "kind",
+        "basis"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

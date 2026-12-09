@@ -17,3 +17,7 @@ CRAWLER_USER_AGENT = os.getenv(
 raw_sqlite_path = Path(os.getenv("SQLITE_PATH", "data/opportunities.sqlite"))
 SQLITE_PATH = raw_sqlite_path if raw_sqlite_path.is_absolute() else PROJECT_ROOT / raw_sqlite_path
 
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
+OPENAI_OPPORTUNITY_MODEL = os.getenv("OPENAI_OPPORTUNITY_MODEL", "gpt-6-luna").strip()
+OPPORTUNITY_FACTS_ONLY = os.getenv("OPPORTUNITY_FACTS_ONLY", "").strip().lower() == "true"
