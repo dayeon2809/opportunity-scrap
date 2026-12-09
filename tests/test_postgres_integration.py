@@ -67,7 +67,7 @@ class PostgresIntegrationTest(unittest.TestCase):
                 snapshots = conn.execute("SELECT parser_version FROM opportunity_inventory.raw_snapshots ORDER BY parser_version").fetchall()
                 self.assertEqual(snapshots, [("legacy-sqlite",), ("opportunity-scrap-v1",)])
                 self.assertEqual(conn.execute("SELECT count(*) FROM opportunity_inventory.daily_run_reports").fetchone()[0], 1)
-                for script in ("api_preview.sql", "api_roles.sql"):
+                for script in ("api_preview.sql", "api_roles.sql", "api_global.sql"):
                     conn.execute((ROOT / "postgres" / script).read_text())
                 inserts = """
                   INSERT INTO opportunity_api.catalog (source,external_id,scope,country,genres,lifecycle,deadline_at,title,
@@ -80,6 +80,8 @@ class PostgresIntegrationTest(unittest.TestCase):
                 draft = conn.execute(inserts, ("draft", "3 days", "draft", "needs_review", False)).fetchone()[0]
                 other = conn.execute(inserts, ("second", "21 days", "published", "approved", True)).fetchone()[0]
                 conn.execute(inserts, ("ended", "-2 days", "published", "approved", True))
+                conn.execute("""UPDATE opportunity_api.catalog
+                    SET global_details = '{"city":"도쿄","unlisted_private":"discard this"}' WHERE id=%s""",(published,))
             reader = PostgreSQLAdapter(make_conninfo(URL, options="-crole=opportunity_api_reader"))
             admin = PostgreSQLAdapter(make_conninfo(URL, options="-crole=opportunity_api_reviewer"))
             with self.assertRaises(psycopg.errors.InsufficientPrivilege), reader.raw() as conn:
@@ -104,6 +106,17 @@ class PostgresIntegrationTest(unittest.TestCase):
                     self.assertEqual({str(published), str(other)}, {page["items"][0]["id"], next_page["items"][0]["id"]})
                     self.assertIsNone(next_page["next_cursor"])
                     self.assertEqual(len(get("/opportunities/closing-soon")["items"]), 1)
+                    global_items = get("/opportunities/global")["items"]
+                    self.assertEqual({str(published), str(other)}, {item["id"] for item in global_items})
+                    global_detail = get(f"/opportunities/global/{published}")
+                    self.assertEqual(global_detail["details"], {"city": "도쿄"})
+                    with self.assertRaises(urllib.error.HTTPError) as hidden_global:
+                        get(f"/opportunities/global/{draft}")
+                    self.assertEqual(hidden_global.exception.code, 404)
+                    with self.assertRaises(urllib.error.HTTPError) as unauthorized:
+                        get("/admin/opportunities/global-editorial")
+                    self.assertEqual(unauthorized.exception.code,401)
+                    self.assertEqual(get("/admin/opportunities/global-editorial",authorized=True)["records"],[])
                     with self.assertRaises(urllib.error.HTTPError) as unauth:
                         get("/admin/opportunities/pending")
                     self.assertEqual(unauth.exception.code, 401)

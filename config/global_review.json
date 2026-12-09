@@ -15,6 +15,77 @@
     "https://assets.ctfassets.net/5kzp88t3584k/S5TLkrZja4Ypi2Mhm5v4b/02d0d53d9ce57ede4e36d436bbb6e31c/Terms_of_Entry-International_Feature_Films_27.pdf": "https://iffi.at/en/news/film-submissions-iffi-36-may-25-to-30-2027/"
   },
   "rules": {
+    "https://www.culturefocus.com.au/down-the-lane-residency-2027": {
+      "application_urls": [
+        "https://www.culturefocus.com.au/new-page-2"
+      ],
+      "type": "residency",
+      "schedule": {
+        "deadline_date": {
+          "pattern": "submitted by 20 December 2026",
+          "value": "2026-12-20"
+        }
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "practising artists worldwide",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "open to practising artists worldwide",
+          "value": [
+            "individual"
+          ]
+        },
+        "airfare_support": {
+          "pattern": "Flights to and from Melbourne are covered",
+          "value": true
+        },
+        "accommodation_support": {
+          "pattern": "A place to stay for the full month",
+          "value": true
+        },
+        "production_support": {
+          "pattern": "A\\$500 production budget",
+          "value": true
+        }
+      },
+      "localization": {
+        "pattern": "open to practising artists worldwide",
+        "title_ko": "다운 더 레인 2027 멜버른 예술가 레지던시",
+        "summary_ko": "멜버른에서 한 달간 신작을 창작할 예술가 1명을 모집합니다. 왕복 항공료, 숙소, 스튜디오 및 제작비 A$500을 지원하며 신청비는 A$50입니다.",
+        "city": "Melbourne"
+      }
+    },
+    "https://ospa.rs.gov.br/1-premio-internacional-de-composicao-ospa-banrisul": {
+      "type": "award",
+      "application_email_pattern": "Applications must be submitted exclusively by email",
+      "schedule": {
+        "deadline_date": {
+          "pattern": "to January 4, 2027",
+          "value": "2027-01-04"
+        }
+      },
+      "facts": {
+        "korea_eligibility": {
+          "pattern": "composers of any nationality",
+          "value": "eligible"
+        },
+        "application_units": {
+          "pattern": "unpublished symphonic work",
+          "value": [
+            "individual",
+            "work"
+          ]
+        }
+      },
+      "localization": {
+        "pattern": "unpublished symphonic work",
+        "title_ko": "OSPA·반리술 국제 관현악 작곡상",
+        "summary_ko": "만 18세 이상 작곡가의 미발표 관현악 작품 1점을 선정해 포르투알레그리에서 세계 초연하고 미화 1만 달러 상당을 지급합니다.",
+        "city": "Porto Alegre"
+      }
+    },
     "https://freight.cargo.site/m/R3162891580689822697206769725524/PRISMA_2027_International_Open_Call.pdf": {
       "application_urls": [
         "https://docs.google.com/forms/d/e/1FAIpQLSe7PdKPcX6BeIzW3X8CD8k6_sKDjXz2e1YvGJ6pkQU3Yetllw/viewform"

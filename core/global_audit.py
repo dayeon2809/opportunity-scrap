@@ -155,7 +155,7 @@ def _check_application(http, document, page, rules, errors):
                 restriction = "access_restricted"
             failures.append({"status": state, "url": url, **({"restriction": restriction} if state == "restricted" else {})})
     text = clean_text(page["text"])
-    if quote := EMAIL_SUBMISSION.search(text):
+    if quote := (re.search(rules["application_email_pattern"], text, re.I) if rules.get("application_email_pattern") else None) or EMAIL_SUBMISSION.search(text):
         return {"status": "email_in_official_call", "url": None, "evidence": redacted_quote(quote.group())}
     if rules.get("form_on_official_page") and re.search(rules["form_on_official_page"], text, re.I):
         return {"status": "stated_on_official_page", "url": document.url}
