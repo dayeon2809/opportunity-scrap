@@ -26,7 +26,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
 
   postgres:
-    if: github.ref_name == 'feature/postgresql-migration' || github.head_ref == 'feature/postgresql-migration' || github.ref_name == 'feature/global-editorial-api' || github.head_ref == 'feature/global-editorial-api'
+    if: github.head_ref == 'claude/content-schema' || github.ref_name == 'feature/postgresql-migration' || github.head_ref == 'feature/postgresql-migration' || github.ref_name == 'feature/global-editorial-api' || github.head_ref == 'feature/global-editorial-api'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:

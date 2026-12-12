@@ -64,4 +64,10 @@ begin
   if not exists (select 1 from pg_roles where rolname = 'content_reader') then create role content_reader nologin; end if;
 end $$;
 grant usage on schema content to content_reader;
-grant select on all tables in schema content to content_reader;
+grant select on content.performances, content.opportunities_domestic, content.count_check to content_reader;
+do $$
+begin
+  if to_regclass('content.opportunities_global') is not null then
+    grant select on content.opportunities_global to content_reader;
+  end if;
+end $$;

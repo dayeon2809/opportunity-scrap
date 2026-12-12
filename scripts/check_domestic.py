@@ -1,39 +1,89 @@
-"""국내 기회 자동 CHECK: 미공개 공고를 재검증해 통과한 것만 공개한다(기본은 점검만, --apply로 반영).
+"""Publish eligible domestic drafts whose stored review and verification both passed.
 
-검증: 필수 정보·URL·기간(core.validate), 마감 지남/마감일 없음, 공개된 공고와 중복, 진행 상태, 지역 누락.
-실패 항목만 제외하고 통과분을 공개한다. 반영 전 이전 상태를 JSON 백업으로 남긴다(복구 가능).
-사용: DATABASE_URL=... python scripts/check_domestic.py [--apply] [--backup-dir DIR]
+Run without --apply to inspect the plan. Validation of field shapes alone cannot
+change an item's review status. A publishing transaction locks the source table
+while rechecking the plan and records a private recovery manifest before commit.
 """
-import argparse, collections, datetime as dt, json, os, pathlib, sys
-import psycopg
-from psycopg.rows import dict_row
+import argparse
+from collections import Counter
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import sys
+from tempfile import NamedTemporaryFile
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.validate import validate_opportunity
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--apply", action="store_true")
-parser.add_argument("--backup-dir", type=pathlib.Path, default=pathlib.Path("reports"))
-args = parser.parse_args()
-with psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row) as c:
-    rows = c.execute("select * from public.opportunities where publication_status<>'published' or review_status<>'approved'").fetchall()
-    keyset = {(r["normalized_title"], r["normalized_organization"]) for r in c.execute("select normalized_title, normalized_organization from public.opportunities where publication_status='published'").fetchall()}
-    now = c.execute("select now()").fetchone()["now"]
-    out = collections.Counter(); ok = []
-    for r in rows:
-        d = {k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in r.items()}
-        reasons = validate_opportunity(d)
-        if r["deadline"] is None or r["deadline"] < now: reasons.append("expired_or_no_deadline")
-        if (r["normalized_title"], r["normalized_organization"]) in keyset: reasons.append("duplicate_of_published")
-        if r["lifecycle_status"] not in ("open", "upcoming"): reasons.append("lifecycle")
-        if not r["region"]: reasons.append("missing_region")
-        for x in reasons: out[x] += 1
-        if not reasons: ok.append(r)
-    print(json.dumps({"candidates": len(rows), "pass": len(ok), "excluded": dict(out)}, ensure_ascii=False))
-    if args.apply and ok:
+
+def plan(rows, now):
+    def identity(row):
+        return row["normalized_title"], row["normalized_organization"]
+
+    duplicates = Counter(identity(row) for row in rows if row["publication_status"] in {"draft", "published"})
+    reasons, eligible = Counter(), []
+    for row in rows:
+        if row["publication_status"] != "draft":
+            continue
+        problems = validate_opportunity({k: v.isoformat() if isinstance(v, datetime) else v for k, v in row.items()})
+        if row["review_status"] != "approved" or row["is_verified"] is not True:
+            problems.append("awaiting_verified_review")
+        if not all(identity(row)) or duplicates[identity(row)] > 1:
+            problems.append("ambiguous_identity")
+        if not row["region"]:
+            problems.append("missing_region")
+        if row["deadline"] is None or row["deadline"] <= now:
+            problems.append("expired_or_no_deadline")
+        if row["lifecycle_status"] not in {"open", "upcoming"}:
+            problems.append("lifecycle")
+        if problems:
+            reasons.update(problems)
+        else:
+            eligible.append(row)
+    return eligible, reasons
+
+
+def main():
+    import psycopg
+    from psycopg.rows import dict_row
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--backup-dir", type=Path, default=Path("reports"))
+    args = parser.parse_args()
+    with psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row) as conn:
+        if args.apply:
+            conn.execute("SET LOCAL lock_timeout = '3s'")
+            conn.execute("LOCK TABLE public.opportunities IN SHARE ROW EXCLUSIVE MODE")
+        else:
+            conn.execute("SET TRANSACTION READ ONLY")
+        rows = conn.execute("""SELECT id, source, external_id, title, organization, normalized_title,
+            normalized_organization, source_url, application_url, original_publisher_url, art_genres,
+            opportunity_type, application_start_at, deadline, region, lifecycle_status, review_status,
+            publication_status, is_verified, updated_at FROM public.opportunities
+            WHERE publication_status IN ('draft','published')""").fetchall()
+        now = conn.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
+        eligible, reasons = plan(rows, now)
+        print(json.dumps({"candidates": sum(r["publication_status"] == "draft" for r in rows),
+                          "pass": len(eligible), "excluded": reasons}, ensure_ascii=False))
+        if not args.apply or not eligible:
+            return
         args.backup_dir.mkdir(parents=True, exist_ok=True)
-        backup = args.backup_dir / f"domestic-publish-{dt.date.today()}.json"
-        backup.write_text(json.dumps([{"id": str(r["id"]), "review_status": r["review_status"], "publication_status": r["publication_status"], "is_verified": r["is_verified"]} for r in ok], ensure_ascii=False))
-        n = c.execute("update public.opportunities set review_status='approved', publication_status='published', is_verified=true, updated_at=now() where id = any(%s) and publication_status<>'published'", ([r["id"] for r in ok],)).rowcount
-        c.commit()
-        print(json.dumps({"published": n, "backup": str(backup)}))
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.backup_dir,
+                                prefix="domestic-publish-", suffix=".json", delete=False) as backup:
+            json.dump([{"id": str(r["id"]), "publication_status": r["publication_status"],
+                        "updated_at": r["updated_at"].isoformat()} for r in eligible], backup)
+            backup.flush()
+            os.fsync(backup.fileno())
+        published = conn.execute("""UPDATE public.opportunities
+            SET publication_status='published', updated_at=clock_timestamp()
+            WHERE id=ANY(%s) AND publication_status='draft' AND review_status='approved' AND is_verified
+            AND deadline > clock_timestamp()""", ([r["id"] for r in eligible],)).rowcount
+        if published != len(eligible):
+            raise ValueError("Draft eligibility changed during publication. Transaction rolled back.")
+        conn.commit()
+        print(json.dumps({"published": published, "backup": backup.name}))
+
+
+if __name__ == "__main__":
+    main()
