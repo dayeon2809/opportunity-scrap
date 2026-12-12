@@ -82,3 +82,12 @@
 PostgreSQL의 최근 공식 원문 검증 결과를 승인된 리뷰어만 조회할 수 있게 하고, 공개 API에는 기존 검수와 공개 정책을 통과한 해외 공고만 노출합니다. 먼저 개발 DB에만 `postgres/api_global.sql`을 적용합니다. 기존 국내 행, 공고 ID, 검수 상태 및 원본 SQLite를 보존합니다. [조회 계약](docs/production-api.md)
 
 2026-12-08 KST. 기존 해외 모집 중 고유 공고 80건을 재검증하고 호주 Culture Focus와 브라질 OSPA 공식 수집처 2곳을 추가했습니다. 중복 제거 후 모집 중 82건, 한국 예술가 지원 가능 32건과 조건부 13건, 작품 지원 46건, 경제적 지원 25건, 한국어 제목·요약 82건, 실수집을 확인한 등록 수집처 89곳입니다. 운영에는 자료를 적재하지 않았습니다.
+
+
+## 2026-12-12 통합 조회와 수집 보고
+
+- Office와 CMS 관리자 조회가 사용하는 뷰는 `content.performances`, `content.opportunities_domestic`, `content.opportunities_global`, `content.count_check`이다. 운영 원본 테이블을 복사하지 않는다.
+- `check_domestic.py`는 기존 검수 상태와 검증 플래그를 보존한다. 후보끼리 중복되거나 마감된 자료는 공개 대상에서 제외한다. 기본 실행은 읽기 전용이고, 명시적 적용은 이전 상태를 별도 보관한다.
+- 독립 GLOBAL 수집 실행은 기본적으로 `reports/global-run-<UTC 실행시각>.json`을 남긴다. 날짜별 운영 요약과 실패 재시도는 기존 `scripts/run_daily.py`를 사용한다.
+- 12월 12일 파일에 남은 활성 출처 90곳의 결과는 수집 89곳, 정상 빈 목록 1곳이었다. 저장된 99곳의 마지막 결과에는 6곳의 과거 실패와 1곳의 부분 성공이 포함된다. 두 집계의 대상이 다르다.
+- 과거 실패 중 Animator, JIFF, MIFF는 상세 모집 내용 확인 실패였고, CircusDance는 목록에서 모집 항목 또는 명시적 빈 상태를 확정하지 못했다. BACC PAP는 robots 파일의 403, Circada는 robots 접근 제한이었다. 이 여섯 곳은 현재 비활성이며 정상으로 재분류하지 않았다.

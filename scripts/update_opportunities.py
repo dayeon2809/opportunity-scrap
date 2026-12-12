@@ -1,6 +1,8 @@
 import argparse
 import importlib
 import json
+import os
+import tempfile
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -51,6 +53,31 @@ def run_source(source, args):
         ],
         "supabase": sync_rows(valid, dry_run=not args.apply),
     }
+
+
+def save_report(report, payload, destination):
+    if destination is None:
+        if "global" not in report:
+            return
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        destination = ROOT / "reports" / f"global-run-{stamp}.json"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent,
+                                     prefix=".run-", delete=False) as report_file:
+        temporary = Path(report_file.name)
+        try:
+            report_file.write(payload + "\n")
+            report_file.flush()
+            os.fsync(report_file.fileno())
+        except BaseException:
+            report_file.close()
+            temporary.unlink(missing_ok=True)
+            raise
+    try:
+        temporary.replace(destination)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return destination
 
 
 def main():
@@ -133,9 +160,7 @@ def main():
     if args.source in ("all", "global", *entries):
         report["global"] = run_global(selected, entries, args)
     payload = json.dumps(report, ensure_ascii=False, indent=2)
-    if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(payload + "\n", encoding="utf-8")
+    save_report(report, payload, args.output)
     print(payload)
     global_result = report.get("global", {})
     if (any("error" in item or item.get("supabase", {}).get("conflicts") for item in reports)
