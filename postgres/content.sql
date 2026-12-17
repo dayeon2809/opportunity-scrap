@@ -46,9 +46,26 @@ begin
       create or replace view content.opportunities_global as
       select i.source, i.external_id, i.title, i.organization, i.source_url,
              i.normalized_json as normalized, (jsonb_array_length(i.validation_errors) = 0
-              and i.normalized_json #>> '{global_details,status}' in ('open','closing_soon','rolling')) is true as valid,
+              and i.normalized_json #>> '{global_details,status}' in ('open','closing_soon','rolling')
+              -- Feed refresh can lag a deadline. Date-only calls stay open through the last possible local day.
+              and case
+                when d.deadline_at ~ '(Z|[+-][0-9]{2}:[0-9]{2})$'
+                  and pg_input_is_valid(d.deadline_at, 'timestamp with time zone')
+                then d.deadline_at::timestamptz > now()
+                else true
+              end
+              and case
+                when d.deadline_date ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+                  and pg_input_is_valid(d.deadline_date, 'date')
+                then d.deadline_date::date >= (now() at time zone 'Etc/GMT+12')::date
+                else true
+              end) is true as valid,
              i.first_seen_at, i.last_seen_at
       from opportunity_inventory.opportunities i
+      cross join lateral (
+        select i.normalized_json #>> '{global_details,schedule,deadline_at}' as deadline_at,
+               i.normalized_json #>> '{global_details,schedule,deadline_date}' as deadline_date
+      ) d
       where i.source in (select source from opportunity_inventory.source_registry)
     $v$;
   end if;
