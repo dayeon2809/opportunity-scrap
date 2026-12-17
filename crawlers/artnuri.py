@@ -76,9 +76,9 @@ def parse_detail(html: str, item: dict) -> dict:
         "contact": clean(soup.select_one(".supt-inqu .list2").get_text(" ")) if soup.select_one(".supt-inqu .list2") else None,
         "thumbnail_url": urljoin(item["source_url"], image.get("src")) if image else None,
         "published_at": None,
-        "application_start_at": dates[0] if dates else None,
-        "deadline": dates[-1] if dates else None,
-        "raw_data": {"parser_version": 1, "scraped_at": datetime.now(timezone.utc).isoformat(), "period_text": period, "genres_raw": genres_raw},
+        "application_start_at": dates[0] if len(dates) >= 2 else None,
+        "deadline": dates[-1] if len(dates) >= 2 or (dates and re.search(r"마감|까지", period)) else None,
+        "raw_data": {"deadline_date_only": bool(dates) and not re.search(r"\d{1,2}:\d{2}", period.split("~")[-1]), "parser_version": 1, "scraped_at": datetime.now(timezone.utc).isoformat(), "period_text": period, "genres_raw": genres_raw},
     }
 
 

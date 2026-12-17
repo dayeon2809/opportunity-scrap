@@ -50,18 +50,18 @@ def _existing_rows(client, rows, columns):
     return existing
 
 
-def sync_rows(rows: list[dict], dry_run=True) -> dict:
+def sync_rows(rows: list[dict], dry_run=True, *, inactive=()) -> dict:
     if any("global_details" in row for row in rows):
         raise ValueError("Global opportunities must use the staging batch contract.")
     if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
         return {"configured": False, "dry_run": dry_run, "new": len(rows), "updated": 0, "unchanged": 0}
-    if not rows:
+    if not rows and not inactive:
         return {"configured": True, "dry_run": dry_run, "new": 0, "updated": 0, "unchanged": 0}
     from supabase import create_client
 
     client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
     columns = MUTABLE_COLUMNS
-    existing = _existing_rows(client, rows, columns)
+    existing = _existing_rows(client, [*rows, *inactive], columns)
     new_rows, updates, unchanged = [], [], 0
     for row in rows:
         payload = _payload(row)
@@ -78,6 +78,17 @@ def sync_rows(rows: list[dict], dry_run=True) -> dict:
             updates.append((row["source"], row["external_id"], current.get("last_scraped_at"), changed))
         else:
             unchanged += 1
+    for row in inactive:
+        current = existing.get((row["source"], row["external_id"]))
+        if current is None:
+            continue
+        prior = current.get("raw_data") or {}
+        state = row["raw_data"]["application_status"]
+        if prior.get("application_status") != state:
+            updates.append((row["source"], row["external_id"], current.get("last_scraped_at"), {
+                "raw_data": {**prior, "application_status": state},
+                "last_scraped_at": datetime.now(timezone.utc).isoformat(),
+            }))
     conflicts = 0
     if not dry_run:
         for offset in range(0, len(new_rows), 100):

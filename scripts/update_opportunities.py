@@ -1,3 +1,4 @@
+from collections import Counter
 import argparse
 import importlib
 import json
@@ -18,7 +19,7 @@ from core.global_store import finish_source, init_global, source_states
 from core.normalize import normalize_opportunity
 from core.sqlite_store import save_rows
 from core.supabase_sync import sync_rows
-from core.validate import domestic_instant, validate_opportunity
+from core.validate import domestic_status, validate_opportunity
 from crawlers.global_sources import registry
 
 DOMESTIC_SOURCES = (
@@ -32,26 +33,34 @@ def run_source(source, args):
     module = importlib.import_module(f"crawlers.{source}")
     raw_rows = module.fetch_opportunities(max_pages=args.max_pages, max_items=args.limit, delay=args.delay)
     normalized, raw_by_key, errors_by_key = [], {}, {}
+    counts = Counter()
+    inactive = []
+    now = datetime.now(timezone.utc)
     for raw in raw_rows:
         row = normalize_opportunity(raw)
         key = (row["source"], row["external_id"])
         if key not in raw_by_key:
             raw_by_key[key] = raw
+            state = domestic_status(row, now)
+            row["raw_data"] = {**row["raw_data"], "application_status": state}
             errors_by_key[key] = validate_opportunity(row)
+            if state not in {"open", "rolling"}:
+                errors_by_key[key].append("application:" + state)
+                inactive.append(row)
+            counts[state] += 1
         normalized.append(row)
     normalized = dedupe_run(normalized)
     save_rows(normalized, raw_by_key, errors_by_key)
     valid = [row for row in normalized if not errors_by_key[(row["source"], row["external_id"])]]
-    now = datetime.now(timezone.utc)
     return {
         "source": source, "fetched": len(raw_rows), "normalized": len(normalized), "valid": len(valid),
-        "active": sum(domestic_instant(row["deadline"]) > now for row in valid),
-        "held_for_review": len(normalized) - len(valid),
+        "active": len(valid), "closed": counts["closed"], "cancelled": counts["cancelled"],
+        "held_for_review": len(normalized) - len(valid) - counts["closed"] - counts["cancelled"],
         "validation_errors": [
             {"external_id": row["external_id"], "reasons": errors_by_key[(row["source"], row["external_id"])]}
             for row in normalized if errors_by_key[(row["source"], row["external_id"])]
         ],
-        "supabase": sync_rows(valid, dry_run=not args.apply),
+        "supabase": sync_rows(valid, dry_run=not args.apply, inactive=inactive),
     }
 
 

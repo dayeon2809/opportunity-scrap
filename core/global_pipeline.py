@@ -58,7 +58,11 @@ def _source_report(entry, result, error, enricher, counters, enrichment_limit):
             )
         except (KeyError, TypeError, ValueError) as problem:
             errors.append({"url": raw["source_url"], "stage": "normalize", "reason": str(problem)})
-    save_rows(list(records.values()), raw_by_key, {})
+    errors_by_key = {
+        key: ["application:" + row["global_details"]["status"]]
+        for key, row in records.items() if row["global_details"]["status"] not in ACTIVE
+    }
+    save_rows(list(records.values()), raw_by_key, errors_by_key)
     failed_records = any(item["stage"] in {"detail", "normalize"} for item in errors)
     if records:
         outcome = "partial" if failed_records else "collected"
@@ -143,8 +147,9 @@ def run_global(selected, entries, args):
     valid = [
         row for row in scoped
         if row["global_details"]["official_verified"] and row["global_details"]["country"] != "KR"
+        and row["global_details"]["status"] in ACTIVE
     ]
     sync = {"configured": False, "dry_run": True, "new": len(valid),
             "target": "local inventory only; run export_global.py for the staging plan"}
     return {"sources": reports, "enrichment": dict(counters), "status_changes": len(changed),
-            "summary": _summary(scoped), "held_without_official_url": len(scoped) - len(valid), "supabase": sync}
+            "summary": _summary(scoped), "held_without_official_url": sum(not row["global_details"]["official_verified"] for row in scoped), "supabase": sync}

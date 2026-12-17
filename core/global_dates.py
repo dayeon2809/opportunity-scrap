@@ -149,7 +149,7 @@ def extract_schedule(text):
                 continue
             date_match, value = found
             prefix = following[:date_match.start()]
-            if re.search(r"\b(?:has passed|past deadline|residency period|residency starts|residency ends|program dates|published|post date|opening date|applications? open)\b", prefix, re.I) or len(prefix.split()) > 7:
+            if re.search(r"\b(?:has passed|past deadline|residency period|residency starts|residency ends|program dates|(?:festival|event|program(?:me)?) (?:ends?|starts?|end date)|published|posted|post date|opening date|applications? open)\b", prefix, re.I) or len(prefix.split()) > 7:
                 continue
             tail = following[date_match.end():]
             tail = re.split(r"[!?](?:\s|$)|\.\s+(?=[A-Z])|\b(?:deadline|applications? (?:close|open)|results|program dates|residency (?:starts|ends|period))\b", tail, 1, re.I)[0]
@@ -177,6 +177,12 @@ def extract_schedule(text):
         _, schedule["deadline_time"], schedule["deadline_timezone"] = deadline_parts(
             evidence["deadline_date"], schedule["deadline_date"],
         )
+        quote = evidence["deadline_date"]
+        if re.search(r"\b24:00(?::00)?\b|\bmidnight at the end of\b", quote, re.I):
+            schedule["deadline_boundary"] = "end_of_day"
+            schedule["deadline_time"] = "00:00:00"
+        elif re.search(r"\bmidnight\b", quote, re.I) and not schedule["deadline_time"]:
+            schedule["deadline_boundary"] = "ambiguous_midnight"
         if schedule["deadline_time"] and not schedule["deadline_timezone"]:
             declared = re.search(r"\ball (?:dates and )?times are\s+", collapsed, re.I)
             zone = TZ_PATTERN.match(collapsed, declared.end()) if declared else None
@@ -191,6 +197,8 @@ def deadline_instant(schedule):
     if not (schedule.get("deadline_date") and schedule.get("deadline_time") and zone):
         return None
     local = datetime.fromisoformat(f'{schedule["deadline_date"]}T{schedule["deadline_time"]}')
+    if schedule.get("deadline_boundary") == "end_of_day":
+        local += timedelta(days=1)
     first, second = local.replace(tzinfo=zone, fold=0), local.replace(tzinfo=zone, fold=1)
     # An ambiguous or nonexistent local time needs an explicit offset before conversion.
     return first if first.utcoffset() == second.utcoffset() else None
@@ -202,6 +210,10 @@ def lifecycle(schedule, *, now=None, cancelled=False, explicitly_closed=False):
         return "cancelled"
     if explicitly_closed:
         return "closed"
+    if schedule.get("deadline_boundary") == "ambiguous_midnight":
+        day = date.fromisoformat(schedule["deadline_date"])
+        zone = timezone_for(schedule.get("deadline_timezone")) or timezone(timedelta(hours=-12))
+        return "closed" if now.astimezone(zone).date() > day else "unknown"
     end = deadline_instant(schedule)
     day = date.fromisoformat(schedule["deadline_date"]) if schedule.get("deadline_date") else None
     zone = timezone_for(schedule.get("deadline_timezone"))

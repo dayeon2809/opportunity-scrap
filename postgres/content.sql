@@ -17,7 +17,9 @@ select o.id, o.source, o.external_id, o.title, o.organization, o.opportunity_typ
        o.target_audience as eligibility, o.art_genres, o.application_start_at, o.deadline,
        o.lifecycle_status, o.review_status, o.publication_status,
        (o.publication_status = 'published') as is_public,
-       (o.lifecycle_status in ('open','upcoming')) as is_open,
+       (o.lifecycle_status in ('open','upcoming') and coalesce(o.raw_data->>'application_status', 'open') in ('open','rolling')
+        and (o.application_start_at is null or o.application_start_at <= now())
+        and (o.deadline > now() or (o.deadline is null and o.raw_data->>'application_status' = 'rolling'))) is true as is_open,
        case
          when o.region is null then 5
          when o.region ~ '^서울(,|$)' then 1
@@ -43,7 +45,8 @@ begin
     execute $v$
       create or replace view content.opportunities_global as
       select i.source, i.external_id, i.title, i.organization, i.source_url,
-             i.normalized_json as normalized, jsonb_array_length(i.validation_errors) = 0 as valid,
+             i.normalized_json as normalized, (jsonb_array_length(i.validation_errors) = 0
+              and i.normalized_json #>> '{global_details,status}' in ('open','closing_soon','rolling')) is true as valid,
              i.first_seen_at, i.last_seen_at
       from opportunity_inventory.opportunities i
       where i.source in (select source from opportunity_inventory.source_registry)

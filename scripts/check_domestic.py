@@ -14,7 +14,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from core.validate import validate_opportunity
+from core.validate import domestic_status, validate_opportunity
 
 
 def plan(rows, now):
@@ -26,14 +26,15 @@ def plan(rows, now):
     for row in rows:
         if row["publication_status"] != "draft":
             continue
-        problems = validate_opportunity({k: v.isoformat() if isinstance(v, datetime) else v for k, v in row.items()})
+        normalized = {k: v.isoformat() if isinstance(v, datetime) else v for k, v in row.items()}
+        problems = validate_opportunity(normalized)
         if row["review_status"] != "approved" or row["is_verified"] is not True:
             problems.append("awaiting_verified_review")
         if not all(identity(row)) or duplicates[identity(row)] > 1:
             problems.append("ambiguous_identity")
         if not row["region"]:
             problems.append("missing_region")
-        if row["deadline"] is None or row["deadline"] <= now:
+        if domestic_status(normalized, now) not in {"open", "rolling"}:
             problems.append("expired_or_no_deadline")
         if row["lifecycle_status"] not in {"open", "upcoming"}:
             problems.append("lifecycle")
@@ -60,7 +61,7 @@ def main():
         rows = conn.execute("""SELECT id, source, external_id, title, organization, normalized_title,
             normalized_organization, source_url, application_url, original_publisher_url, art_genres,
             opportunity_type, application_start_at, deadline, region, lifecycle_status, review_status,
-            publication_status, is_verified, updated_at FROM public.opportunities
+            publication_status, is_verified, updated_at, raw_data FROM public.opportunities
             WHERE publication_status IN ('draft','published')""").fetchall()
         now = conn.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
         eligible, reasons = plan(rows, now)
