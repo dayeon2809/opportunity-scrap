@@ -186,7 +186,7 @@ def _revalidated_schedule(detail, page, rules, now):
     if boundary == "end_of_day" and (zone := timezone_for(schedule.get("deadline_timezone"))):
         day_after = date.fromisoformat(schedule["deadline_date"]) + timedelta(days=1)
         instant = datetime.combine(day_after, time.min, tzinfo=zone)
-    schedule["deadline_boundary"] = boundary
+    schedule["deadline_boundary"] = boundary or schedule.get("deadline_boundary")
     schedule["deadline_at"] = instant.isoformat() if instant else None
     schedule["deadline_kst"] = instant.astimezone(KST).isoformat() if instant else None
     status = lifecycle(schedule, now=now, cancelled=schedule["cancelled"], explicitly_closed=schedule["closed"])

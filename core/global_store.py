@@ -93,10 +93,18 @@ def stored_global(sources):
 
 def save_refreshed_rows(rows):
     with closing(connection()) as conn, conn:
-        conn.executemany(
-            "UPDATE opportunities SET normalized_json = ? WHERE source = ? AND external_id = ?",
-            ((json.dumps(row, ensure_ascii=False), row["source"], row["external_id"]) for row in rows),
-        )
+        from core.global_opportunity import ACTIVE
+        for row in rows:
+            key = (row["source"], row["external_id"])
+            existing = conn.execute("SELECT validation_errors,last_seen_at FROM opportunities WHERE source=? AND external_id=?", key).fetchone()
+            if existing is None:
+                continue
+            errors = [reason for reason in _json(existing["validation_errors"]) if not reason.startswith("application:")]
+            status = row["global_details"]["status"]
+            if status not in ACTIVE:
+                errors.append("application:" + status)
+            conn.execute("UPDATE opportunities SET normalized_json=?,validation_errors=? WHERE source=? AND external_id=? AND last_seen_at=?",
+                         (json.dumps(row, ensure_ascii=False), json.dumps(errors), *key, row["last_seen_at"]))
 
 
 def save_audit(report):

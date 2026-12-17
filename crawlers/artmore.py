@@ -75,7 +75,7 @@ def parse_detail(html: str, item: dict) -> dict:
         "thumbnail_url": urljoin(item["source_url"], image.get("src")) if image and image.get("src") else None,
         "published_at": None, "application_start_at": application_start_at,
         "deadline": deadline,
-        "raw_data": {"parser_version": 2, "scraped_at": datetime.now(timezone.utc).isoformat()},
+        "raw_data": {"deadline_date_only": bool(deadline_dates) and not re.search(r"\d{1,2}:\d{2}", deadline_cell.get_text(" ")), "parser_version": 2, "period_text": clean(deadline_cell.get_text(" ")) if deadline_cell else "", "scraped_at": datetime.now(timezone.utc).isoformat()},
     }
 
 

@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlsplit
 
@@ -24,6 +25,31 @@ def domestic_instant(value):
     return instant if instant.tzinfo else instant.replace(tzinfo=timezone(timedelta(hours=9)))
 
 
+def domestic_status(row, now=None):
+    now = now or datetime.now(timezone.utc)
+    period = (row.get("raw_data") or {}).get("period_text", "")
+    title = row.get("title") or ""
+    label = f"{title} {period}"
+    if re.search(r"\[(?:접수|신청|모집)\s*마감\]|^(?:접수|신청|모집)\s*마감$", title.strip()) or re.fullmatch(r"(?:접수|신청|모집)\s*마감", str(period).strip()):
+        return "closed"
+    if re.search(r"(?:모집|접수|공고|사업)\s*취소|취소\s*공고", label):
+        return "cancelled"
+    if re.search(r"(?:모집|접수|신청)\s*(?:종료|마감완료)|조기\s*마감(?:됨|되었습니다|완료|$)|예산\s*소진\s*종료", label):
+        return "closed"
+    if _valid_date(row.get("deadline")):
+        end = domestic_instant(row["deadline"])
+        if (len(str(row["deadline"])) == 10 or (row.get("raw_data") or {}).get("deadline_date_only")) and now.astimezone(end.tzinfo).date() == end.date():
+            return "unknown"
+        if end <= now:
+            return "closed"
+        if _valid_date(row.get("application_start_at")) and domestic_instant(row["application_start_at"]) > now:
+            return "upcoming"
+        return "open"
+    if re.search(r"상시\s*(?:모집|접수|신청)|연중\s*(?:상시|모집|접수)", period):
+        return "rolling"
+    return "unknown"
+
+
 def validate_opportunity(row: dict) -> list[str]:
     reasons = []
     for key in ("source", "external_id", "title", "organization"):
@@ -36,6 +62,8 @@ def validate_opportunity(row: dict) -> list[str]:
     if not _valid_url(row.get("application_url") or row.get("original_publisher_url")):
         reasons.append("invalid:application_url")
     required = ("deadline",) if row.get("opportunity_type") == "job" else ("application_start_at", "deadline")
+    if domestic_status(row) == "rolling":
+        required = ()
     for key in required:
         if not _valid_date(row.get(key)):
             reasons.append(f"invalid:{key}")
