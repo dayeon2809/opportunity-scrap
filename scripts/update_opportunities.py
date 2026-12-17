@@ -17,7 +17,7 @@ from core.dedupe import dedupe_run
 from core.global_pipeline import run_global
 from core.global_store import finish_source, init_global, source_states
 from core.normalize import normalize_opportunity
-from core.sqlite_store import save_rows
+from core.sqlite_store import refresh_domestic_candidates, save_rows
 from core.supabase_sync import sync_rows
 from core.validate import domestic_status, validate_opportunity
 from crawlers.global_sources import registry
@@ -166,6 +166,8 @@ def main():
         key=lambda entry: (entry["priority"], entry["id"]),
     )
     report = {"mode": "apply" if args.apply else "dry-run", "reports": reports}
+    if domestic:
+        report["refreshed_domestic"] = refresh_domestic_candidates(sources, datetime.now(timezone.utc))
     if args.source in ("all", "global", *entries):
         report["global"] = run_global(selected, entries, args)
     payload = json.dumps(report, ensure_ascii=False, indent=2)

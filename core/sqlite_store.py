@@ -49,3 +49,27 @@ def save_rows(rows: list[dict], raw_by_key: dict[tuple[str, str], dict], errors_
             """, (*key, row["title"], row["organization"], row["source_url"], json.dumps(row, ensure_ascii=False), json.dumps(raw_by_key.get(key, row), ensure_ascii=False), json.dumps(errors_by_key.get(key, []), ensure_ascii=False), now, now))
     return len(rows)
 
+
+
+def refresh_domestic_candidates(sources, now):
+    """Age saved records without changing original facts, audit dates or editorial history."""
+    from core.validate import domestic_status
+    changed = 0
+    with closing(connection()) as conn, conn:
+        for source in sources:
+            records = conn.execute("SELECT external_id,normalized_json,validation_errors,last_seen_at FROM opportunities WHERE source=?", (source,)).fetchall()
+            for result in records:
+                stored = result["normalized_json"]
+                row = json.loads(stored) if isinstance(stored, str) else stored
+                state = domestic_status(row, now)
+                old = result["validation_errors"]
+                old = json.loads(old) if isinstance(old, str) else old
+                errors = [reason for reason in old if not reason.startswith("application:")]
+                if state not in {"open", "rolling"}:
+                    errors.append("application:" + state)
+                if errors == old and (row.get("raw_data") or {}).get("application_status") == state:
+                    continue
+                row["raw_data"] = {**(row.get("raw_data") or {}), "application_status": state}
+                changed += conn.execute("UPDATE opportunities SET normalized_json=?,validation_errors=? WHERE source=? AND external_id=? AND last_seen_at=?",
+                    (json.dumps(row, ensure_ascii=False), json.dumps(errors), source, result["external_id"], result["last_seen_at"])).rowcount
+    return changed

@@ -30,9 +30,11 @@ def domestic_status(row, now=None):
     period = (row.get("raw_data") or {}).get("period_text", "")
     title = row.get("title") or ""
     label = f"{title} {period}"
+    if re.search(r"\[(?:접수|신청|모집)\s*마감\]|^(?:접수|신청|모집)\s*마감$", title.strip()) or re.fullmatch(r"(?:접수|신청|모집)\s*마감", str(period).strip()):
+        return "closed"
     if re.search(r"(?:모집|접수|공고|사업)\s*취소|취소\s*공고", label):
         return "cancelled"
-    if re.search(r"(?:모집|접수|신청)\s*(?:종료|마감완료)|조기\s*마감|예산\s*소진\s*종료", label):
+    if re.search(r"(?:모집|접수|신청)\s*(?:종료|마감완료)|조기\s*마감(?:됨|되었습니다|완료|$)|예산\s*소진\s*종료", label):
         return "closed"
     if _valid_date(row.get("deadline")):
         end = domestic_instant(row["deadline"])
