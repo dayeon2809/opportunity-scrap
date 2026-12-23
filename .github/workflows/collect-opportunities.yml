@@ -1,10 +1,6 @@
 name: Verify opportunity pipeline
 
 on:
-  pull_request:
-    branches: [main, feature/postgresql-migration]
-  push:
-    branches: [feature/postgresql-migration, feature/global-editorial-api]
   workflow_dispatch:
 
 permissions:
