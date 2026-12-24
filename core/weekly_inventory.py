@@ -26,6 +26,13 @@ def _https_identity(value):
     return canonicalize_url(value)
 
 
+def confirmed_eligibility(matching):
+    proof = matching.get("eligibility_evidence") or {}
+    return (matching.get("korea_eligibility") == "eligible"
+            and isinstance(proof, dict) and bool(_https_identity(proof.get("url")))
+            and bool(clean_text(proof.get("quote"))))
+
+
 def row_matches_verified_candidate(row, item):
     """Do not promote an old SQLite row merely because its ID passed an audit.
 
@@ -76,7 +83,7 @@ def row_matches_verified_candidate(row, item):
             if clean_text(detail.get(local)) != clean_text(candidate.get(audited)):
                 return False
         eligibility = candidate["matching"]["korea_eligibility"]
-        if eligibility == "ineligible" or detail["eligibility"].get("korea_status") != eligibility:
+        if not confirmed_eligibility(candidate["matching"]) or detail["eligibility"].get("korea_status") != eligibility:
             return False
         if detail.get("last_verified_date") != candidate.get("last_verified_date"):
             return False
@@ -104,7 +111,12 @@ def verified_inventory_row(row, payload, evidence):
             or evidence["source_url"] != row["source_url"]
             or normalized.get("source_url") != row["source_url"]):
         return None
+    matching = payload["matching"]
+    if matching != evidence.get("matching") or not confirmed_eligibility(matching):
+        return None
     details = normalized["global_details"]
+    proof = matching["eligibility_evidence"]
+    details["eligibility"].update(korea_evidence=proof["quote"], korea_evidence_url=proof["url"])
     schedule = payload["schedule"]
     details["sources"] = evidence["sources"]
     details.update(official_url=official, official_verified=True, application_url=application["url"],
@@ -129,22 +141,42 @@ def sync_weekly_inventory(outcomes, entries):
     evidence = {(r["source"], r["external_id"]): r for r in audit["records"]}
     plan = list(batches(candidates, 100))
     counts = Counter(verified=len(candidates), inserted=0, held=0, held_mismatch=0, preserved=0)
+    review = []
     columns = ("source", "external_id", "title", "organization", "source_url", "normalized_json",
                "raw_json", "validation_errors", "first_seen_at", "last_seen_at")
     with closing(SQLiteAdapter(SQLITE_PATH).connect(read_only=True)) as local, PostgreSQLAdapter(os.environ["DATABASE_URL"]).raw() as db:
         db.execute("SET LOCAL lock_timeout='10s'")
         db.execute("LOCK TABLE opportunity_inventory.opportunities IN SHARE ROW EXCLUSIVE MODE")
         registered = {row[0] for row in db.execute("SELECT source FROM opportunity_inventory.source_registry")}
-        existing, links = set(), set()
+        existing, links = {}, set()
         for src, key, url, details in db.execute(
             "SELECT source,external_id,source_url,normalized_json->'global_details' FROM opportunity_inventory.opportunities"
         ):
-            existing.add((src, key))
+            existing[(src, key)] = details
             if details:
                 links.update(verified_links(url, details))
         for _, batch in plan:
             for item in batch:
                 key = (item["source"], item["external_id"])
+                payload = item["payload"]
+                reasons = []
+                if not confirmed_eligibility(payload["matching"]):
+                    reasons.append("unconfirmed_eligibility")
+                if key in existing:
+                    stored = existing[key] or {}
+                    if stored.get("official_url") != payload["official_url"]:
+                        reasons.append("official_url")
+                    application = payload["application"]
+                    if (stored.get("application_url") != application.get("url") or
+                            stored.get("application_verified") != (application["status"] == "reachable")):
+                        reasons.append("application")
+                    if any((stored.get("schedule") or {}).get(k) != payload["schedule"].get(k)
+                           for k in ("deadline_date", "deadline_at")):
+                        reasons.append("deadline")
+                    if (stored.get("eligibility") or {}).get("korea_status") != payload["matching"]["korea_eligibility"]:
+                        reasons.append("eligibility")
+                if reasons:
+                    review.append({"source": key[0], "external_id": key[1], "reasons": reasons})
                 row = local.execute("SELECT * FROM opportunities WHERE source=? AND external_id=?", key).fetchone()
                 if not row or key[0] not in registered or json.loads(row["validation_errors"]):
                     counts["held"] += 1
@@ -168,7 +200,7 @@ def sync_weekly_inventory(outcomes, entries):
                 values[columns.index("normalized_json")] = Jsonb(normalized)
                 db.execute("INSERT INTO opportunity_inventory.opportunities (" + ",".join(columns) +
                            ") VALUES (" + ",".join(["%s"] * len(columns)) + ")", values)
-                existing.add(key)
+                existing[key] = normalized["global_details"]
                 links.update(aliases)
                 counts["inserted"] += 1
-    return dict(counts)
+    return {**counts, "review_required": review}

@@ -36,7 +36,7 @@ class WeeklyInventoryVerificationTest(unittest.TestCase):
                                  "application": {"url": detail["application_url"], "status": "reachable"},
                                  "title": "Festival 2027", "organizer": "Festival", "country": "DE",
                                  "type": "festival", "schedule": copy.deepcopy(schedule),
-                                 "matching": {"korea_eligibility": "eligible"}, "last_verified_date": "2026-12-24"}}
+                                 "matching": {"korea_eligibility": "eligible", "eligibility_evidence": {"url": detail["official_url"], "quote": "Open worldwide"}}, "last_verified_date": "2026-12-24"}}
 
     def matches(self):
         return row_matches_verified_candidate({**self.row, "normalized_json": json.dumps(self.normalized)}, self.item)
@@ -74,6 +74,15 @@ class WeeklyInventoryVerificationTest(unittest.TestCase):
 
     def test_ineligible_held(self):
         self.item["payload"]["matching"]["korea_eligibility"] = "ineligible"
+        self.assertFalse(self.matches())
+
+    def test_uncertain_eligibility_or_missing_proof_held(self):
+        for status in ("conditional", "unknown"):
+            self.normalized["global_details"]["eligibility"]["korea_status"] = status
+            self.item["payload"]["matching"]["korea_eligibility"] = status
+            self.assertFalse(self.matches())
+        self.normalized["global_details"]["eligibility"]["korea_status"] = "eligible"
+        self.item["payload"]["matching"] = {"korea_eligibility": "eligible"}
         self.assertFalse(self.matches())
 
     def test_missing_detail_held(self):

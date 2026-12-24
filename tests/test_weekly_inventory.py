@@ -10,8 +10,8 @@ class VerifiedInventoryTest(unittest.TestCase):
         identity = {"source": "museum", "external_id": "open-call"}
         self.row = {**identity, "source_url": "https://museum.example/news",
                     "normalized_json": json.dumps({**identity, "deadline": "old", "source_url": "https://museum.example/news",
-                                                   "global_details": {"status": "closed"}})}
-        self.payload = {**identity, "status": "open", "schedule_evidence": {},
+                                                   "global_details": {"status": "closed", "eligibility": {}}})}
+        self.payload = {**identity, "status": "open", "matching": {"korea_eligibility": "eligible", "eligibility_evidence": {"url": "https://museum.example/call", "quote": "Open worldwide"}}, "schedule_evidence": {},
                         "schedule": {"deadline_at": "2027-02-01T12:00:00+00:00"},
                         "official_url": "https://museum.example/call", "last_verified_date": "2026-12-24",
                         "application": {"status": "reachable", "url": "https://museum.example/apply"}}
