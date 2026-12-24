@@ -1,0 +1,63 @@
+"""Apply source-verified weekly additions to the existing Office inventory."""
+
+from contextlib import closing
+from collections import Counter
+import json
+import os
+
+from core.config import SQLITE_PATH
+from core.global_audit import audit_rows
+from core.global_stage import export_audit, staging_batch
+from core.global_store import save_audit, stored_global
+from core.inventory_adapter import PostgreSQLAdapter, SQLiteAdapter
+from core.normalize import canonicalize_url
+
+
+def verified_links(source_url, details):
+    values = [source_url, details.get("official_url"), *(details.get("official_aliases") or [])]
+    return {canonicalize_url(value) for value in values if isinstance(value, str) and value.startswith("https://")}
+
+
+def sync_weekly_inventory(outcomes, entries):
+    from psycopg.types.json import Jsonb
+    from scripts.stage_global_batch import batches
+
+    sources = tuple(item["source"] for item in outcomes if item["outcome"] == "collected")
+    if not sources:
+        return {"inserted": 0, "verified": 0}
+    audit = audit_rows(stored_global(sources), entries)
+    save_audit(audit)
+    candidates = staging_batch(export_audit(audit, active_only=True))
+    plan = list(batches(candidates, 100))
+    counts = Counter(verified=len(candidates), inserted=0)
+    columns = ("source", "external_id", "title", "organization", "source_url", "normalized_json",
+               "raw_json", "validation_errors", "first_seen_at", "last_seen_at")
+    with closing(SQLiteAdapter(SQLITE_PATH).connect(read_only=True)) as local, PostgreSQLAdapter(os.environ["DATABASE_URL"]).raw() as db:
+        db.execute("SET LOCAL lock_timeout='10s'")
+        db.execute("LOCK TABLE opportunity_inventory.opportunities IN SHARE ROW EXCLUSIVE MODE")
+        registered = {row[0] for row in db.execute("SELECT source FROM opportunity_inventory.source_registry")}
+        existing, links = set(), set()
+        for src, key, url, details in db.execute(
+            "SELECT source,external_id,source_url,normalized_json->'global_details' FROM opportunity_inventory.opportunities"
+        ):
+            existing.add((src, key))
+            if details:
+                links.update(verified_links(url, details))
+        for _, batch in plan:
+            for item in batch:
+                key = (item["source"], item["external_id"])
+                row = local.execute("SELECT * FROM opportunities WHERE source=? AND external_id=?", key).fetchone()
+                if not row or key[0] not in registered or json.loads(row["validation_errors"]):
+                    counts["held"] += 1
+                    continue
+                aliases = verified_links(row["source_url"], json.loads(row["normalized_json"])["global_details"])
+                if key in existing or not aliases or links.intersection(aliases):
+                    counts["preserved"] += 1
+                    continue
+                values = [Jsonb(json.loads(row[k])) if k in ("normalized_json","raw_json","validation_errors") else row[k] for k in columns]
+                db.execute("INSERT INTO opportunity_inventory.opportunities (" + ",".join(columns) +
+                           ") VALUES (" + ",".join(["%s"] * len(columns)) + ")", values)
+                existing.add(key)
+                links.update(aliases)
+                counts["inserted"] += 1
+    return dict(counts)
