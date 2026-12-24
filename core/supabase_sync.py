@@ -50,7 +50,7 @@ def _existing_rows(client, rows, columns):
     return existing
 
 
-def sync_rows(rows: list[dict], dry_run=True, *, inactive=()) -> dict:
+def sync_rows(rows: list[dict], dry_run=True, *, inactive=(), insert_only=False) -> dict:
     if any("global_details" in row for row in rows):
         raise ValueError("Global opportunities must use the staging batch contract.")
     if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
@@ -60,6 +60,19 @@ def sync_rows(rows: list[dict], dry_run=True, *, inactive=()) -> dict:
     from supabase import create_client
 
     client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
+    if insert_only:
+        existing = _existing_rows(client, rows, ())
+        new_rows = [_payload(row) for row in rows if (row["source"], row["external_id"]) not in existing]
+        inserted = len(new_rows)
+        if not dry_run:
+            inserted = 0
+            for offset in range(0, len(new_rows), 100):
+                result = client.table(SUPABASE_TABLE).upsert(
+                    new_rows[offset:offset + 100], on_conflict="source,external_id", ignore_duplicates=True
+                ).execute()
+                inserted += len(result.data)
+        return {"configured": True, "dry_run": dry_run, "new": inserted, "updated": 0,
+                "unchanged": len(rows) - inserted, "conflicts": 0}
     columns = MUTABLE_COLUMNS
     existing = _existing_rows(client, [*rows, *inactive], columns)
     new_rows, updates, unchanged = [], [], 0
