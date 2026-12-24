@@ -60,7 +60,7 @@ def run_source(source, args):
             {"external_id": row["external_id"], "reasons": errors_by_key[(row["source"], row["external_id"])]}
             for row in normalized if errors_by_key[(row["source"], row["external_id"])]
         ],
-        "supabase": sync_rows(valid, dry_run=not args.apply, inactive=inactive),
+        "supabase": sync_rows(valid, dry_run=not args.apply, inactive=inactive, insert_only=args.insert_only),
     }
 
 
@@ -99,6 +99,7 @@ def main():
     parser.add_argument("--delay", type=float, default=0.8)
     parser.add_argument("--workers", type=int, default=4, help="Concurrent independent global sources.")
     parser.add_argument("--apply", action="store_true", help="Write validated domestic rows to the legacy POPOK table.")
+    parser.add_argument("--insert-only", action="store_true", help="Preserve all existing domestic records and insert only new review drafts.")
     parser.add_argument("--dry-run", action="store_true", help="Use SQLite and report planned database changes (default).")
     parser.add_argument("--status-only", action="store_true", help="Recompute known global statuses without scraping.")
     parser.add_argument("--retry-failed", action="store_true", help="Only rerun sources that previously failed.")
