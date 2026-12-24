@@ -104,12 +104,15 @@ class WeeklyInventoryVerificationTest(unittest.TestCase):
                 pass
         psycopg_json = SimpleNamespace(Jsonb=lambda value: value)
         batch_module = SimpleNamespace(batches=lambda candidates, size: [("batch", candidates)])
+        evidence = {**self.item["payload"], "official": {"status": "verified", "url": self.item["payload"]["official_url"]},
+                    "source_url": self.row["source_url"], "sources": [{"id": "festival", "external_id": "2027", "url": self.row["source_url"]}]}
+        self.item["payload"]["schedule_evidence"] = {}
         with patch.dict(sys.modules, {"psycopg.types.json": psycopg_json, "scripts.stage_global_batch": batch_module}), \
              patch.dict(os.environ, {"DATABASE_URL": "not-a-real-database"}), \
              patch.object(weekly_inventory, "SQLiteAdapter", return_value=SimpleNamespace(connect=lambda **kw: LocalView())), \
              patch.object(weekly_inventory, "PostgreSQLAdapter", return_value=SimpleNamespace(raw=lambda: nullcontext(sink))), \
              patch.object(weekly_inventory, "stored_global", return_value=[]), \
-             patch.object(weekly_inventory, "audit_rows", return_value={}), \
+             patch.object(weekly_inventory, "audit_rows", return_value={"records": [evidence]}), \
              patch.object(weekly_inventory, "save_audit"), \
              patch.object(weekly_inventory, "export_audit"), \
              patch.object(weekly_inventory, "staging_batch", return_value=[self.item]):

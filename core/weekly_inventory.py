@@ -85,6 +85,37 @@ def row_matches_verified_candidate(row, item):
         return False
 
 
+def verified_inventory_row(row, payload, evidence):
+    """Bind the exact audited identity and application route to the inserted row."""
+    key = (row["source"], row["external_id"])
+    normalized = json.loads(row["normalized_json"])
+    if any((item.get("source"), item.get("external_id")) != key
+           for item in (normalized, payload, evidence)):
+        return None
+    origin_keys = {(link["id"], link["external_id"]) for link in evidence["sources"]
+                   if link["url"] == row["source_url"]}
+    if origin_keys != {key}:
+        return None
+    application = payload["application"]
+    official = payload["official_url"]
+    if (application["status"] != "reachable" or not application.get("url")
+            or evidence["official"] != {"status": "verified", "url": official}
+            or evidence["application"] != application or evidence["schedule"] != payload["schedule"]
+            or evidence["source_url"] != row["source_url"]
+            or normalized.get("source_url") != row["source_url"]):
+        return None
+    details = normalized["global_details"]
+    schedule = payload["schedule"]
+    details["sources"] = evidence["sources"]
+    details.update(official_url=official, official_verified=True, application_url=application["url"],
+                   application_verified=True, status=payload["status"], schedule=schedule,
+                   evidence_url=official, last_verified_date=payload["last_verified_date"])
+    details.setdefault("evidence", {})["schedule"] = payload["schedule_evidence"]
+    normalized.update(original_publisher_url=official, canonical_source_url=canonicalize_url(official),
+                      application_url=application["url"], deadline=schedule.get("deadline_at"))
+    return normalized
+
+
 def sync_weekly_inventory(outcomes, entries):
     from psycopg.types.json import Jsonb
     from scripts.stage_global_batch import batches
@@ -95,6 +126,7 @@ def sync_weekly_inventory(outcomes, entries):
     audit = audit_rows(stored_global(sources), entries)
     save_audit(audit)
     candidates = staging_batch(export_audit(audit, active_only=True))
+    evidence = {(r["source"], r["external_id"]): r for r in audit["records"]}
     plan = list(batches(candidates, 100))
     counts = Counter(verified=len(candidates), inserted=0, held=0, held_mismatch=0, preserved=0)
     columns = ("source", "external_id", "title", "organization", "source_url", "normalized_json",
@@ -124,11 +156,16 @@ def sync_weekly_inventory(outcomes, entries):
                     counts["held"] += 1
                     counts["held_mismatch"] += 1
                     continue
+                normalized = verified_inventory_row(row, item["payload"], evidence[key])
+                if normalized is None:
+                    counts["held_mismatch"] += 1
+                    continue
                 aliases = verified_links(row["source_url"], json.loads(row["normalized_json"])["global_details"])
                 if not aliases or links.intersection(aliases):
                     counts["preserved"] += 1
                     continue
                 values = [Jsonb(json.loads(row[k])) if k in ("normalized_json","raw_json","validation_errors") else row[k] for k in columns]
+                values[columns.index("normalized_json")] = Jsonb(normalized)
                 db.execute("INSERT INTO opportunity_inventory.opportunities (" + ",".join(columns) +
                            ") VALUES (" + ",".join(["%s"] * len(columns)) + ")", values)
                 existing.add(key)
