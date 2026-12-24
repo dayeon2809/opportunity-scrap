@@ -99,6 +99,8 @@ def main():
     parser.add_argument("--delay", type=float, default=0.8)
     parser.add_argument("--workers", type=int, default=4, help="Concurrent independent global sources.")
     parser.add_argument("--apply", action="store_true", help="Write validated domestic rows to the legacy POPOK table.")
+    parser.add_argument("--sync-verified-inventory", action="store_true",
+                        help="Append verified global opportunities to the existing Office PostgreSQL inventory.")
     parser.add_argument("--insert-only", action="store_true", help="Preserve all existing domestic records and insert only new review drafts.")
     parser.add_argument("--dry-run", action="store_true", help="Use SQLite and report planned database changes (default).")
     parser.add_argument("--status-only", action="store_true", help="Recompute known global statuses without scraping.")
@@ -111,6 +113,8 @@ def main():
     if (not 1 <= args.max_pages <= 20 or not 1 <= args.limit <= 200 or not 0.2 <= args.delay <= 60
             or not 1 <= args.workers <= 8 or not 0 <= args.enrichment_limit <= 1000):
         parser.error("Invalid page, item, worker, delay or enrichment limit.")
+    if args.sync_verified_inventory and (not args.apply or args.source != "all" or not args.insert_only):
+        parser.error("--sync-verified-inventory requires --source all --apply --insert-only")
     if args.apply and args.dry_run:
         parser.error("--apply and --dry-run are mutually exclusive.")
     if args.apply and not (
@@ -171,6 +175,9 @@ def main():
         report["refreshed_domestic"] = refresh_domestic_candidates(sources, datetime.now(timezone.utc))
     if args.source in ("all", "global", *entries):
         report["global"] = run_global(selected, entries, args)
+    if args.sync_verified_inventory:
+        from core.weekly_inventory import sync_weekly_inventory
+        report["office_inventory"] = sync_weekly_inventory(report["global"]["sources"], entries)
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     save_report(report, payload, args.output)
     print(payload)
