@@ -179,7 +179,8 @@ def _record(http, document, entry, hint, errors):
             application_url = application.url
             application_verified = True
     opening = official_source or data
-    stable_url = canonicalize_url(document.url)
+    identity_url = entry.get("previous_detail_url") if entry.get("method") == "html_detail" else None
+    stable_url = canonicalize_url(identity_url or document.url)
     external_id = hashlib.sha256(stable_url.encode()).hexdigest()[:32]
     return {
         "source": entry["id"], "external_id": external_id, "source_url": document.url,
