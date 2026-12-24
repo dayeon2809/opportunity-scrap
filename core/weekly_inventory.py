@@ -10,12 +10,79 @@ from core.global_audit import audit_rows
 from core.global_stage import export_audit, staging_batch
 from core.global_store import save_audit, stored_global
 from core.inventory_adapter import PostgreSQLAdapter, SQLiteAdapter
-from core.normalize import canonicalize_url
+from core.normalize import canonicalize_url, clean_text
+from core.global_opportunity import ACTIVE
 
 
 def verified_links(source_url, details):
     values = [source_url, details.get("official_url"), *(details.get("official_aliases") or [])]
     return {canonicalize_url(value) for value in values if isinstance(value, str) and value.startswith("https://")}
+
+
+def _https_identity(value):
+    """A missing or non-HTTPS route is not proof of identity."""
+    if not isinstance(value, str) or not value.startswith("https://"):
+        return ""
+    return canonicalize_url(value)
+
+
+def row_matches_verified_candidate(row, item):
+    """Do not promote an old SQLite row merely because its ID passed an audit.
+
+    The export can choose another duplicate's route while preserving the
+    incumbent ID; the audit also revalidates dates independently of SQLite.
+    Hold rather than overwrite any row whose publish-critical fields disagree.
+    """
+    try:
+        candidate = item["payload"]
+        normalized = json.loads(row["normalized_json"])
+        detail = normalized["global_details"]
+        if (row["source"], row["external_id"]) != (item["source"], item["external_id"]):
+            return False
+        if any(normalized.get(key) != row[key] for key in ("source", "external_id", "title", "organization", "source_url")):
+            return False
+        if any(candidate.get(key) != item[key] for key in ("source", "external_id", "official_key")):
+            return False
+        if candidate["quality"]["official"] != "verified" or candidate["status"] not in ACTIVE:
+            return False
+        application = candidate["application"]
+        # The local schema can represent a verified direct URL, not every
+        # audit route type. Unknown, closed, portal-only and email-only
+        # records must remain held for manual review.
+        if application["status"] != "reachable" or detail.get("application_verified") is not True:
+            return False
+        official = _https_identity(candidate["official_url"])
+        apply = _https_identity(application["url"])
+        if not official or not apply or detail.get("official_verified") is not True:
+            return False
+        if any(_https_identity(value) != official for value in
+               (detail.get("official_url"), normalized.get("original_publisher_url"), normalized.get("canonical_source_url"))):
+            return False
+        if any(_https_identity(value) != apply for value in
+               (detail.get("application_url"), normalized.get("application_url"))):
+            return False
+        if detail.get("status") != candidate["status"]:
+            return False
+        # An absent optional field and an explicit null are equivalent; all
+        # actual dates, boundary, flags and rolling information must agree.
+        def populated(schedule):
+            return {key: value for key, value in schedule.items() if value is not None}
+        if populated(detail["schedule"]) != populated(candidate["schedule"]):
+            return False
+        if normalized.get("deadline") != candidate["schedule"].get("deadline_at"):
+            return False
+        for local, audited in (("title_original", "title"), ("organizer", "organizer"),
+                               ("country", "country"), ("opportunity_type", "type")):
+            if clean_text(detail.get(local)) != clean_text(candidate.get(audited)):
+                return False
+        eligibility = candidate["matching"]["korea_eligibility"]
+        if eligibility == "ineligible" or detail["eligibility"].get("korea_status") != eligibility:
+            return False
+        if detail.get("last_verified_date") != candidate.get("last_verified_date"):
+            return False
+        return True
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError):
+        return False
 
 
 def sync_weekly_inventory(outcomes, entries):
@@ -29,7 +96,7 @@ def sync_weekly_inventory(outcomes, entries):
     save_audit(audit)
     candidates = staging_batch(export_audit(audit, active_only=True))
     plan = list(batches(candidates, 100))
-    counts = Counter(verified=len(candidates), inserted=0)
+    counts = Counter(verified=len(candidates), inserted=0, held=0, held_mismatch=0, preserved=0)
     columns = ("source", "external_id", "title", "organization", "source_url", "normalized_json",
                "raw_json", "validation_errors", "first_seen_at", "last_seen_at")
     with closing(SQLiteAdapter(SQLITE_PATH).connect(read_only=True)) as local, PostgreSQLAdapter(os.environ["DATABASE_URL"]).raw() as db:
@@ -50,8 +117,15 @@ def sync_weekly_inventory(outcomes, entries):
                 if not row or key[0] not in registered or json.loads(row["validation_errors"]):
                     counts["held"] += 1
                     continue
+                if key in existing:
+                    counts["preserved"] += 1
+                    continue
+                if not row_matches_verified_candidate(row, item):
+                    counts["held"] += 1
+                    counts["held_mismatch"] += 1
+                    continue
                 aliases = verified_links(row["source_url"], json.loads(row["normalized_json"])["global_details"])
-                if key in existing or not aliases or links.intersection(aliases):
+                if not aliases or links.intersection(aliases):
                     counts["preserved"] += 1
                     continue
                 values = [Jsonb(json.loads(row[k])) if k in ("normalized_json","raw_json","validation_errors") else row[k] for k in columns]
