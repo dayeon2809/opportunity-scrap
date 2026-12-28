@@ -13,3 +13,20 @@ __pycache__/
 *.db
 *.db-*
 reports/
+
+# Local Mac mini runtime (never commit a release or an operator's secrets)
+.venv*/
+.env.*
+!.env.example
+*.py[cod]
+*.log
+*.sqlite*
+*.db
+*.db-*
+.pytest_cache/
+.DS_Store
+node_modules/
+reports/
+scratch/*.txt
+scratch/*.json
+scratch/*.csv
