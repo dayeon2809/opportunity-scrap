@@ -30,6 +30,14 @@ def domestic_status(row, now=None):
     period = (row.get("raw_data") or {}).get("period_text", "")
     title = row.get("title") or ""
     label = f"{title} {period}"
+    if row.get("source") == "artmore":
+        badge = re.sub(r"\s+", "", (row.get("raw_data") or {}).get("listing_status") or "")
+        if badge in {"종료", "마감", "채용마감", "접수마감", "접수종료"}:
+            return "closed"
+        if badge in {"취소", "채용취소"}:
+            return "cancelled"
+        if badge and badge not in {"진행중", "모집중", "접수중"}:
+            return "unknown"
     if re.search(r"\[(?:접수|신청|모집)\s*마감\]|^(?:접수|신청|모집)\s*마감$", title.strip()) or re.fullmatch(r"(?:접수|신청|모집)\s*마감", str(period).strip()):
         return "closed"
     if re.search(r"(?:모집|접수|공고|사업)\s*취소|취소\s*공고", label):

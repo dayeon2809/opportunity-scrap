@@ -4,6 +4,7 @@ import importlib
 import json
 import os
 import tempfile
+from time import monotonic, thread_time
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -152,9 +153,9 @@ def main():
         for source in sources:
             if args.retry_failed and not health.get(source, {}).get("consecutive_failures"):
                 continue
+            start, cpu = monotonic(), thread_time()
             try:
                 report = run_source(source, args)
-                reports.append(report)
                 outcome = "collected" if report["fetched"] else "failed"
                 finish_source(source, outcome, report["fetched"], "no domestic rows matched" if outcome == "failed" else None)
                 if outcome == "failed":
@@ -162,7 +163,10 @@ def main():
             except Exception as error:
                 problem = f"{type(error).__name__}: {error}"
                 finish_source(source, "failed", error=problem)
-                reports.append({"source": source, "error": problem})
+                report = {"source": source, "error": problem}
+            report.update(fetch_ms=round((monotonic() - start) * 1000),
+                          thread_cpu_ms=round((thread_time() - cpu) * 1000))
+            reports.append(report)
 
     selected = sorted(
         (entry for key, entry in entries.items() if entry["enabled"] and args.source in ("all", "global", key)

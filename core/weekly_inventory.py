@@ -190,6 +190,7 @@ def sync_weekly_inventory(outcomes, entries):
                     continue
                 normalized = verified_inventory_row(row, item["payload"], evidence[key])
                 if normalized is None:
+                    counts["held"] += 1
                     counts["held_mismatch"] += 1
                     continue
                 aliases = verified_links(row["source_url"], json.loads(row["normalized_json"])["global_details"])

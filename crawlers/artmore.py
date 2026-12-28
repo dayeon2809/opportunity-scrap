@@ -19,7 +19,11 @@ def parse_list(html: str) -> list[dict]:
         external_id = (parse_qs(urlsplit(url).query).get("rec_idx") or [""])[0]
         title = clean(anchor.get_text(" "))
         if external_id and title:
-            rows[external_id] = {"external_id": external_id, "title": title, "source_url": url}
+            # The detail page also lists other vacancies. Only the badge on
+            # this exact listing belongs to the requested recruitment ID.
+            badge = anchor.select_one(".jobs_list_state")
+            rows[external_id] = {"external_id": external_id, "title": title, "source_url": url,
+                                 "listing_status": clean(badge.get_text(" ")) if badge else ""}
     return list(rows.values())
 
 
@@ -75,7 +79,7 @@ def parse_detail(html: str, item: dict) -> dict:
         "thumbnail_url": urljoin(item["source_url"], image.get("src")) if image and image.get("src") else None,
         "published_at": None, "application_start_at": application_start_at,
         "deadline": deadline,
-        "raw_data": {"deadline_date_only": bool(deadline_dates) and not re.search(r"\d{1,2}:\d{2}", deadline_cell.get_text(" ")), "parser_version": 2, "period_text": clean(deadline_cell.get_text(" ")) if deadline_cell else "", "scraped_at": datetime.now(timezone.utc).isoformat()},
+        "raw_data": {"listing_status": item.get("listing_status", ""), "deadline_date_only": bool(deadline_dates) and not re.search(r"\d{1,2}:\d{2}", deadline_cell.get_text(" ")), "parser_version": 2, "period_text": clean(deadline_cell.get_text(" ")) if deadline_cell else "", "scraped_at": datetime.now(timezone.utc).isoformat()},
     }
 
 
@@ -84,7 +88,7 @@ def fetch_opportunities(max_pages=1, max_items=20, delay=0.8) -> list[dict]:
     discovered = {}
     for page in range(1, max_pages + 1):
         separator = "&" if "?" in LIST_URL else "?"
-        rows = parse_list(fetch_text(client, f"{LIST_URL}{separator}pageIndex={page}", delay=delay if page > 1 else 0))
+        rows = parse_list(fetch_text(client, f"{LIST_URL}{separator}page={page}", delay=delay if page > 1 else 0))
         before = len(discovered)
         for row in rows:
             discovered[row["external_id"]] = row

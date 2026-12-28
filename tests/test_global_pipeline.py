@@ -221,6 +221,10 @@ class GlobalPipelineTests(unittest.TestCase):
             ]):
                 report = run_global([ENTRY, other], {"host": ENTRY, "error": other}, args)
             self.assertEqual(report["enrichment"]["cached"], 1)
+            self.assertEqual(len(report["sources"]), 2)
+            for outcome in report["sources"]:
+                for metric in ("fetch_ms", "thread_cpu_ms"):
+                    self.assertGreaterEqual(outcome[metric], 0)
             stored = stored_global(["host"])
             self.assertEqual(stored[0]["title"], "페스티벌 작품 공모")
             self.assertEqual(source_states()["error"]["consecutive_failures"], 1)

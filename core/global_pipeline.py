@@ -1,5 +1,6 @@
 from collections import Counter
 from functools import partial
+from time import monotonic, thread_time
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 
@@ -21,6 +22,15 @@ def _crawl(entry, args, blocked_sites=()):
         return entry, None, f"{type(error).__name__}: {error}"
     finally:
         http.close()
+
+
+def timed_fetch(fetch, *args, **kwargs):
+    # Measure in the worker. Results are consumed in registry order, which
+    # can be much later than the end of a request.
+    start, cpu = monotonic(), thread_time()
+    result = fetch(*args, **kwargs)
+    return result, {"fetch_ms": round((monotonic() - start) * 1000),
+                    "thread_cpu_ms": round((thread_time() - cpu) * 1000)}
 
 
 def _source_report(entry, result, error, enricher, counters, enrichment_limit):
@@ -129,8 +139,8 @@ def run_global(selected, entries, args):
     if selected and not args.status_only:
         blocked_sites = {site(entry["url"]) for entry in entries.values() if entry["verification"] == "policy_restricted"}
         with ThreadPoolExecutor(max_workers=min(args.workers, len(selected))) as executor:
-            for entry, result, error in executor.map(partial(_crawl, args=args, blocked_sites=blocked_sites), selected):
-                reports.append(_source_report(entry, result, error, enricher, counters, args.enrichment_limit))
+            for (entry, result, error), timing in executor.map(partial(timed_fetch, _crawl, args=args, blocked_sites=blocked_sites), selected):
+                reports.append({**_source_report(entry, result, error, enricher, counters, args.enrichment_limit), **timing})
 
     rows = stored_global(tuple(key for key, entry in entries.items() if entry["enabled"]))
     changed = [row for row in rows if refresh_status(row)]

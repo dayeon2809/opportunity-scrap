@@ -132,6 +132,14 @@ class WeeklyInventoryVerificationTest(unittest.TestCase):
             self.assertEqual(result["held_mismatch"], 1)
             self.assertEqual(saved, [])
             self.item["payload"]["official_url"] = "https://example.org/call"
+            # A matching payload with conflicting source evidence must count as
+            # one hold, even though it passes the first comparison.
+            with patch.dict(evidence, {"sources": []}):
+                conflict = weekly_inventory.sync_weekly_inventory(outcomes, {})
+                self.assertEqual(conflict["held_mismatch"], 1)
+                self.assertEqual(conflict["held"], 1)
+                self.assertEqual(conflict["verified"], conflict["inserted"] + conflict["preserved"] + conflict["held"])
+                self.assertEqual(saved, [])
             self.assertEqual(weekly_inventory.sync_weekly_inventory(outcomes, {})["inserted"], 1)
             self.assertEqual(weekly_inventory.sync_weekly_inventory(outcomes, {})["inserted"], 0)
             self.assertEqual(len(saved), 1)
